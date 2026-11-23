@@ -20,11 +20,6 @@
                 dan ikhtisar kas operasional cabang utama.
             </p>
         </div>
-        <a href="{{ route('admin.dashboard', ['export' => 'csv']) }}"
-                class="inline-flex shrink-0 items-center gap-2 self-start rounded-xl bg-espresso px-5 py-3 text-[13px] font-semibold text-white transition hover:bg-bark-800 md:self-end">
-            @include('layouts.partials.icon', ['name' => 'download', 'class' => 'h-4 w-4'])
-            Unduh Rekap Harian (CSV)
-        </a>
     </div>
 
     {{-- Ringkasan metrik --}}
