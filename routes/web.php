@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\ManajemenJadwalController;
 use App\Http\Controllers\Admin\ManajemenMateriController;
 use App\Http\Controllers\Admin\PendaftaranController;
 use App\Http\Controllers\Admin\PengaturanController;
+use App\Http\Controllers\Admin\PengaturanWebsiteController;
 use App\Http\Controllers\Admin\QualifixController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
@@ -29,7 +30,7 @@ use App\Http\Controllers\Ortu\XenditInvoiceController;
 use App\Http\Controllers\Owner\DashboardController as OwnerDashboardController;
 use App\Http\Controllers\Owner\LaporanAbsensiController;
 use App\Http\Controllers\Owner\PemantauanMateriController;
-use App\Http\Controllers\Owner\PengaturanWebsiteController;
+use App\Http\Controllers\Owner\PengaturanWebsiteController as OwnerPengaturanWebsiteController;
 use App\Http\Controllers\PendaftaranBuatAkunController;
 use App\Http\Controllers\PendaftaranPembayaranController;
 use App\Http\Controllers\Student\DashboardController as StudentDashboardController;
@@ -136,6 +137,9 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
 
     Route::get('/pengaturan', [PengaturanController::class, 'index'])->name('pengaturan');
     Route::post('/pengaturan', [PengaturanController::class, 'update'])->name('pengaturan.update');
+
+    Route::get('/pengaturan-website', [PengaturanWebsiteController::class, 'index'])->name('pengaturanWebsite');
+    Route::post('/pengaturan-website', [PengaturanWebsiteController::class, 'update'])->name('pengaturanWebsite.update');
 });
 
 Route::get('/registrasi', [RegistrasiController::class, 'create'])
@@ -242,9 +246,9 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/pemantauan-materi', [PemantauanMateriController::class, 'index'])->name('pemantauanMateri');
 
-        Route::get('/pengaturan-website', [PengaturanWebsiteController::class, 'index'])->name('pengaturanWebsite');
+        Route::get('/pengaturan-website', [OwnerPengaturanWebsiteController::class, 'index'])->name('pengaturanWebsite');
 
-        Route::post('/pengaturan-website', [PengaturanWebsiteController::class, 'update'])->name('pengaturanWebsite.update');
+        Route::post('/pengaturan-website', [OwnerPengaturanWebsiteController::class, 'update'])->name('pengaturanWebsite.update');
     });
 
     // Manager routes

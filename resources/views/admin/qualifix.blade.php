@@ -111,7 +111,7 @@
                             @php
                                 $isActive = $filters['status'] === $key;
                                 $tabQuery = array_filter(array_merge($filters, ['status' => $key, 'page' => null]));
-                                $tabUrl = request()->path().'?'.http_build_query($tabQuery);
+                                $tabUrl = route('admin.qualifix') . '?' . http_build_query($tabQuery);
                             @endphp
                             <a href="{{ $tabUrl }}"
                                 aria-pressed="{{ $isActive ? 'true' : 'false' }}"
@@ -203,13 +203,12 @@
                                              @method('PATCH')
                                              <select name="status" class="rounded-lg border border-line bg-white px-3 py-2 text-[12px] text-bark-800 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold">
                                                  <option value="menunggu_tentor" {{ $t->status === 'menunggu_tentor' ? 'selected' : '' }}>Kembalikan ke Menunggu</option>
-                                                 <option value="sedang_dibahas" {{ $t->status === 'sedang_dibahas' ? 'selected' : '' }}>Tandai Sedang Dibahas</option>
+                                                 
                                                  <option value="selesai" {{ $t->status === 'selesai' ? 'selected' : '' }}>Tandai Selesai</option>
                                              </select>
                                              <button type="submit" class="inline-flex items-center justify-center rounded-lg px-3.5 py-2.5 text-[12px] font-bold leading-none bg-espresso text-white transition hover:bg-bark-800">
                                                  @php
                                                      $aksiLabel = match ($t->status) {
-                                                         'sedang_dibahas' => 'Lihat Detail',
                                                          'selesai' => 'Lihat Solusi',
                                                          default => 'Ubah Status',
                                                      };
