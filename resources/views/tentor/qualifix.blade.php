@@ -138,6 +138,18 @@
                                             <span>Dijawab: <strong class="font-bold">{{ $pemberiJawaban }}</strong></span>
                                         </span>
                                     @endif
+
+                                    {{-- Indikator pesan lanjutan dari siswa --}}
+                                    @php
+                                        $itemFollowupCount = $item['followup_count'] ?? 0;
+                                        $itemLatestFollowupAt = $item['latest_followup_at'] ?? null;
+                                    @endphp
+                                    @if ($itemFollowupCount > 0)
+                                        <span class="inline-flex items-center gap-1 text-[11px] font-bold text-rose-700">
+                                            @include('layouts.partials.icon', ['name' => 'message-circle', 'class' => 'h-3 w-3 text-rose-500'])
+                                            <span>{{ $itemFollowupCount }} Pesan Lanjutan{{ $itemLatestFollowupAt ? ' • ' . $itemLatestFollowupAt : '' }}</span>
+                                        </span>
+                                    @endif
                                 </div>
                             </a>
                         </li>
@@ -464,6 +476,45 @@
                                             </div>
                                         </div>
                                     @endif
+                                </div>
+                            @endforeach
+                        </div>
+                    </section>
+                @endif
+
+                {{-- Pesan lanjutan dari siswa (follow-up) yang belum dibalas --}}
+                @if ($selectedTicket->messages->isNotEmpty())
+                    <section class="rounded-2xl border border-bark-100 bg-white shadow-sm">
+                        <header class="flex items-center justify-between border-b border-bark-100 px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <div class="grid h-8 w-8 place-items-center rounded-full bg-ember-100 text-[12px] font-bold text-ember-700">
+                                    @include('layouts.partials.icon', ['name' => 'message-circle', 'class' => 'h-4 w-4'])
+                                </div>
+                                <div>
+                                    <h3 class="text-[14px] font-bold text-bark-800">Pesan Lanjutan dari Siswa</h3>
+                                    <p class="text-[11px] text-bark-400">{{ $selectedTicket->messages->count() }} pesan yang menunggu tanggapan Anda</p>
+                                </div>
+                            </div>
+                        </header>
+                        <div class="divide-y divide-bark-100 p-6 space-y-4">
+                            @foreach ($selectedTicket->messages->sortBy('created_at') as $pesan)
+                                @php
+                                    $pSender = $pesan->sender;
+                                    $pName = $pSender?->name ?? 'Siswa';
+                                    $pInitial = Str::upper(Str::substr($pName, 0, 2));
+                                    $pTime = $pesan->created_at?->translatedFormat('d M Y, H:i') ?? $pesan->updated_at?->translatedFormat('d M Y, H:i');
+                                @endphp
+                                <div class="flex items-start gap-3">
+                                    <div class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-bark-100 text-[11px] font-bold text-bark-600">
+                                        {{ $pInitial }}
+                                    </div>
+                                    <div class="min-w-0 flex-1">
+                                        <div class="flex items-center gap-2">
+                                            <p class="text-[12px] font-bold text-bark-800">{{ $pName }}</p>
+                                            <span class="text-[10px] text-bark-400">{{ $pTime }}</span>
+                                        </div>
+                                        <p class="mt-1 text-[13px] leading-relaxed text-bark-700 whitespace-pre-line">{{ $pesan->body }}</p>
+                                    </div>
                                 </div>
                             @endforeach
                         </div>

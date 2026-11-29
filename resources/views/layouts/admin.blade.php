@@ -97,15 +97,6 @@
                 @include('layouts.partials.icon', ['name' => 'menu', 'class' => 'h-5 w-5'])
             </button>
 
-            {{-- Pencarian global --}}
-            <form role="search" action="#" class="block min-w-0 flex-1">
-                <div class="relative w-full max-w-xl">
-                    <span class="pointer-events-none absolute inset-y-0 left-0 grid w-9 place-items-center text-bark-300">
-                        @include('layouts.partials.icon', ['name' => 'search', 'class' => 'h-4 w-4'])
-                    </span>
-                </div>
-            </form>
-
             <div class="ml-auto flex min-w-0 shrink items-center justify-end gap-2 sm:gap-3">
 
                 <span class="hidden h-5 w-px bg-line sm:block"></span>

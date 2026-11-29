@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class QualifixTicket extends Model
 {
@@ -56,5 +57,10 @@ class QualifixTicket extends Model
     public function attachments()
     {
         return $this->hasMany(QualifixAttachment::class, 'ticket_id');
+    }
+
+    public function messages(): HasMany
+    {
+        return $this->hasMany(QualifixMessage::class, 'ticket_id');
     }
 }

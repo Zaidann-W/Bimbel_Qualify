@@ -42,6 +42,7 @@ class TentorQualifixService
                 'attachments.file',
                 'answers.staff.user',
                 'answers.attachments.file',
+                'messages.sender',
             ])
             ->orderByDesc('submitted_at')
             ->get();
@@ -177,6 +178,11 @@ class TentorQualifixService
             ?? $latestAnswer?->staff?->user?->name
             ?? null;
 
+        // Pesan lanjutan dari siswa (follow-up) yang masih belum mendapat respons.
+        $followupMessages = $ticket->messages->sortBy('created_at');
+        $followupCount = $followupMessages->count();
+        $latestFollowup = $followupMessages->last();
+
         $statusLabel = match ($ticket->status) {
             'selesai' => 'Selesai',
             'sedang_dibahas' => 'Sudah Dijawab',
@@ -217,6 +223,9 @@ class TentorQualifixService
             'active' => $isSelected,
             'ticket_number' => $ticket->ticket_number,
             'pemberi_jawaban' => $pemberiJawaban,
+            'followup_count' => $followupCount,
+            'latest_followup_body' => $latestFollowup?->body,
+            'latest_followup_at' => $latestFollowup?->created_at?->diffForHumans(),
             'ticket' => $ticket,
         ];
     }

@@ -232,6 +232,10 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/qualifix', [StudentController::class, 'qualifix'])->name('qualifix');
         Route::post('/qualifix', [StudentController::class, 'storeQualifix'])->name('qualifix.store');
+        Route::get('/qualifix/file/{file}', [StudentController::class, 'lihatBerkasQualifix'])->whereNumber('file')->name('qualifix.file');
+        Route::get('/qualifix/{ticket}', [StudentController::class, 'showQualifix'])->whereNumber('ticket')->name('qualifix.show');
+        Route::post('/qualifix/{ticket}/paham', [StudentController::class, 'tandaiPaham'])->whereNumber('ticket')->name('qualifix.paham');
+        Route::post('/qualifix/{ticket}/pesan', [StudentController::class, 'kirimPesanQualifix'])->whereNumber('ticket')->name('qualifix.pesan');
 
         Route::get('/profil', [StudentController::class, 'profil'])->name('profil');
     });

@@ -122,10 +122,11 @@
                                 <p class="text-[11px] text-bark-400">{{ $ticket->created_at?->diffForHumans() ?? '-' }}</p>
                             </div>
                         </div>
-                        <button type="button" class="inline-flex items-center gap-2 rounded-lg border border-bark-200 bg-white px-3.5 py-2 text-[12px] font-bold text-bark-600 transition hover:bg-bark-50">
+                        <a href="{{ route('siswa.qualifix.show', $ticket->id) }}"
+                           class="inline-flex items-center gap-2 rounded-lg border border-bark-200 bg-white px-3.5 py-2 text-[12px] font-bold text-bark-600 transition hover:bg-bark-50">
                             {{ in_array($ticket->status, ['menunggu_tentor', 'sedang_dibahas']) ? 'Lihat Detail Soal' : 'Lihat Coretan Pembahasan' }}
                             @include('layouts.partials.icon', ['name' => 'chevron-right', 'class' => 'h-3.5 w-3.5'])
-                        </button>
+                        </a>
                     </div>
                 </article>
             @empty
