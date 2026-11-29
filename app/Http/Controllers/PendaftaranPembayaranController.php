@@ -15,8 +15,10 @@ class PendaftaranPembayaranController extends Controller
     /**
      * Show the payment page for an approved application.
      */
-    public function show(string $kode): View|RedirectResponse
+    public function show(?string $kode = null): View|RedirectResponse
     {
+        // Ambil kode dari route parameter atau query string
+        $kode = $kode ?? request()->query('kode');
         $application = Application::where('registration_number', $kode)->firstOrFail();
 
         if ($application->status !== 'diterima') {

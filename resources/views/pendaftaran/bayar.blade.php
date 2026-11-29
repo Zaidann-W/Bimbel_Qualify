@@ -121,10 +121,6 @@
             const urlStatus = @json(route('pendaftaran.status', $application->registration_number));
             const urlBuatAkun = @json(route('pendaftaran.buatAkun', $application->registration_number));
 
-            if (!document.querySelector('a[href*="checkout-staging"], a[href*="checkout.xendit"], a[href*="xen.to"]')) {
-                return;
-            }
-
             let sedangMemuat = false;
 
             const periksaStatus = function () {
@@ -151,6 +147,7 @@
                     });
             };
 
+            // Mulai polling status pembayaran setiap 4 detik
             window.setInterval(periksaStatus, 4000);
         })();
     </script>

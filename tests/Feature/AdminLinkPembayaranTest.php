@@ -46,7 +46,7 @@ test('admin membuat link pembayaran xendit dan menyimpan url invoice', function 
     Http::assertSent(function (Request $request) {
         return $request->url() === 'https://api.xendit.co/v2/invoices'
             && $request['payer_email'] === 'wali@example.com'
-            && $request['redirect_url'] === route('pendaftaran.buatAkun', 'REG-2026-0001');
+            && $request['redirect_url'] === route('pendaftaran.bayar', 'REG-2026-0001').'?from_xendit=true';
     });
 });
 

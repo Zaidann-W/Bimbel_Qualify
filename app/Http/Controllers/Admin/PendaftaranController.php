@@ -292,7 +292,7 @@ class PendaftaranController extends Controller
                 'description' => 'Biaya Pendaftaran - '.$application->registration_number.' - '.$application->full_name,
                 'invoice_duration' => 86400,
                 'callback_url' => config('xendit.callback_url'),
-                'redirect_url' => $this->redirectUrlPendaftaran($application),
+                'redirect_url' => route('pendaftaran.bayar', $application->registration_number).'?from_xendit=true',
             ]);
 
         if ($response->failed()) {
