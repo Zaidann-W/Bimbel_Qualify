@@ -6,6 +6,7 @@
     @include('partials.hero')
     @include('partials.about')
     @include('partials.features')
+    @include('partials.programs')
     @include('partials.graduation')
     @include('partials.testimonials')
     @include('partials.cta')
