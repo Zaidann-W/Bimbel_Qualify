@@ -45,7 +45,6 @@
                     ['Absensi Siswa', 'clipboard-check', route('tentor.absensi'), request()->routeIs('tentor.absensi'), null],
                     ['Qualifix', 'message-circle', route('tentor.qualifix'), request()->routeIs('tentor.qualifix'), 3],
                     ['Materi Pembelajaran', 'book-open', route('tentor.materi'), request()->routeIs('tentor.materi'), null],
-                    ['Profil Saya', 'users', route('tentor.profil'), request()->routeIs('tentor.profil'), null],
                 ];
             @endphp
             @foreach ($nav as [$label, $icon, $href, $active, $count])

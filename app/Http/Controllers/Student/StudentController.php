@@ -268,25 +268,4 @@ class StudentController extends Controller
 
         return Storage::disk('local')->response($file->path, $file->original_name);
     }
-
-    public function profil(Request $request): View
-    {
-        $student = $request->user()->student;
-
-        abort_if($student === null, 403, 'Akun ini belum terhubung ke data siswa.');
-
-        $classGroup = $student->enrollments()->where('status', 'aktif')->first()?->classGroup;
-        $guardian = $student->guardians()->wherePivot('is_primary_contact', true)->first();
-
-        $dataDiri = [
-            ['label' => 'Nama Lengkap', 'value' => $student->full_name, 'slug' => 'nama-lengkap'],
-            ['label' => 'Nama Panggilan', 'value' => $student->nickname ?? '-', 'slug' => 'nama-panggilan'],
-            ['label' => 'Asal Sekolah', 'value' => $student->school_name ?? '-', 'slug' => 'asal-sekolah'],
-            ['label' => 'Tanggal Lahir', 'value' => $student->birth_date?->locale('id')->translatedFormat('j F Y') ?? '-', 'slug' => 'tanggal-lahir'],
-            ['label' => 'No. WhatsApp Siswa', 'value' => $student->phone_wa ?? '-', 'slug' => 'no-whatsapp-siswa'],
-            ['label' => 'Alamat Domisili', 'value' => $student->address ?? '-', 'slug' => 'alamat-domisili'],
-        ];
-
-        return view('siswa.profil', compact('student', 'classGroup', 'guardian', 'dataDiri'));
-    }
 }

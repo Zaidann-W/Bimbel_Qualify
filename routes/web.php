@@ -35,7 +35,6 @@ use App\Http\Controllers\Student\DashboardController as StudentDashboardControll
 use App\Http\Controllers\Student\SessionController;
 use App\Http\Controllers\Student\StudentController;
 use App\Http\Controllers\Tentor\AbsensiController;
-use App\Http\Controllers\Tentor\ProfilController;
 use App\Http\Controllers\Tentor\TentorDashboardController;
 use App\Http\Controllers\Tentor\TentorMateriController;
 use App\Http\Controllers\Tentor\TentorQualifixController;
@@ -199,10 +198,6 @@ Route::middleware('auth')->group(function () {
         Route::get('/materi', [TentorMateriController::class, 'index'])->name('materi');
         Route::get('/materi/{material}/buka', [TentorMateriController::class, 'buka'])->name('materi.buka');
         Route::get('/materi/{material}/unduh', [TentorMateriController::class, 'buka'])->name('materi.unduh');
-
-        Route::get('/profil', [ProfilController::class, 'index'])->name('profil');
-        Route::put('/profil', [ProfilController::class, 'update'])->name('profil.update');
-        Route::put('/profil/password', [ProfilController::class, 'updatePassword'])->name('profil.password');
     });
 
     // Siswa routes
@@ -230,7 +225,6 @@ Route::middleware('auth')->group(function () {
         Route::post('/qualifix/{ticket}/paham', [StudentController::class, 'tandaiPaham'])->whereNumber('ticket')->name('qualifix.paham');
         Route::post('/qualifix/{ticket}/pesan', [StudentController::class, 'kirimPesanQualifix'])->whereNumber('ticket')->name('qualifix.pesan');
 
-        Route::get('/profil', [StudentController::class, 'profil'])->name('profil');
     });
 
     // Owner routes
