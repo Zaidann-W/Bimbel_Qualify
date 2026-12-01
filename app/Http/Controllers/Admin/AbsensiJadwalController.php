@@ -26,8 +26,15 @@ class AbsensiJadwalController extends Controller
     {
         $tanggal = $this->tanggalDariRequest($request);
 
+        $shift = $request->query('sesi');
+
         $sesi = $jadwal->sesiPadaTanggal($tanggal);
         $sesiAktif = $sesi->where('status', '!=', 'dibatalkan');
+
+        if ($shift) {
+            $sesiAktif = $sesiAktif->filter(fn (ClassSession $item) => $jadwal->shiftKey($item) === $shift);
+        }
+
         $sessionIds = $sesiAktif->pluck('id');
 
         $jumlahSore = $sesiAktif->filter(fn (ClassSession $item) => $jadwal->shiftKey($item) === 'sore')->count();
@@ -36,6 +43,7 @@ class AbsensiJadwalController extends Controller
         $pengajuan = $this->pengajuanIzin();
 
         return view('admin.absensi-jadwal', [
+            'request' => $request,
             'tanggal' => $tanggal,
             'jadwal' => $this->barisJadwal($sesi, $jadwal),
             'jumlahSore' => $jumlahSore,
@@ -72,6 +80,8 @@ class AbsensiJadwalController extends Controller
 
     /**
      * Tanggal aktif dari query string, default-nya hari ini.
+     * Jika ada parameter tanggal, gunakan itulih; kalau tidak, tetap hari ini
+     * namun tetap load data sesi sesuai tanggal tersebut di server-side.
      */
     private function tanggalDariRequest(Request $request): Carbon
     {
@@ -81,6 +91,7 @@ class AbsensiJadwalController extends Controller
             return Carbon::parse($tanggal)->startOfDay();
         }
 
+        // Jika tidak ada parameter, tetap gunakan hari ini tapi pastikan data refresh
         return Carbon::today();
     }
 

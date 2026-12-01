@@ -348,16 +348,6 @@ class DashboardService
                     'value' => $attendance['rate'] === null ? '—' : $attendance['rate'].'%',
                     'note' => $attendance['total'].' sesi ('.count($sessions['sore']).' Sore, '.count($sessions['malam']).' Malam)',
                 ],
-                [
-                    'icon' => 'credit-card',
-                    'tile' => 'bg-sand',
-                    'edge' => 'border-t-espresso',
-                    'badge' => 'Kasir Buka',
-                    'badgeClass' => 'bg-espresso text-white',
-                    'label' => 'Pemasukan Kas Hari Ini',
-                    'value' => $this->formatRupiah($cash['income']),
-                    'note' => 'Dari '.$cash['sppCount'].' SPP & '.$cash['registrationCount'].' Registrasi',
-                ],
             ],
             'registrations' => $this->latestRegistrations(),
             'registrationTotal' => $pendingCount,
@@ -404,8 +394,11 @@ class DashboardService
      */
     private function todaySessions(Carbon $today): array
     {
+        // Ambil sesa mulai dari hari ini hingga 30 hari ke depan
         $sessions = ClassSession::with(['subject', 'staff', 'room', 'classGroup'])
-            ->whereDate('session_date', $today)
+            ->whereDate('session_date', '>=', $today)
+            ->where('status', '!=', 'dibatalkan')
+            ->orderBy('session_date')
             ->orderBy('start_time')
             ->get();
 

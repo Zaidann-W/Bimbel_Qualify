@@ -147,7 +147,6 @@ test('admin dashboard menampilkan angka dari database', function () {
     $response->assertOk();
     $response->assertSee('Total Siswa Aktif');
     $response->assertSee('1 Rombel Kelas Aktif');
-    $response->assertSee('Rp 500.000');
     $response->assertSee('100%');
     $response->assertSee('Matematika Wajib');
     $response->assertSee('Dimas Wahyu, S.Pd');

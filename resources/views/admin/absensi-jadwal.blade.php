@@ -48,22 +48,6 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
-            <form method="GET" action="{{ route('admin.absensiJadwal') }}" class="flex items-center gap-2.5">
-                <label class="flex items-center gap-2 rounded-lg border border-line bg-white px-3 py-2.5 text-[12.5px] font-semibold text-ink">
-                    @include('layouts.partials.icon', ['name' => 'calendar', 'class' => 'h-4 w-4 text-bronze'])
-                    <input type="date" name="tanggal" value="{{ $tanggal->toDateString() }}"
-                           onchange="this.form.submit()"
-                           aria-label="Pilih tanggal jadwal"
-                           class="bg-transparent text-[12.5px] font-semibold text-ink focus:outline-none">
-                </label>
-                @if (! $tanggal->isToday())
-                    <a href="{{ route('admin.absensiJadwal') }}"
-                       class="rounded-lg border border-line bg-white px-3.5 py-2.5 text-[12.5px] font-semibold text-espresso transition hover:bg-sand">
-                        Hari ini
-                    </a>
-                @endif
-            </form>
-
             <a href="{{ route('admin.manajemenJadwal') }}"
                class="inline-flex items-center justify-center gap-2 rounded-lg bg-espresso px-4 py-2.5 text-[13px] font-semibold text-white transition hover:bg-bark-800">
                 @include('layouts.partials.icon', ['name' => 'calendar', 'class' => 'h-4 w-4 text-gold'])
@@ -171,10 +155,15 @@
                         @endforeach
                     </div>
 
-                    <p class="flex shrink-0 items-center gap-2 rounded-lg border border-line bg-white px-3 py-2.5 text-[12.5px] font-semibold text-ink">
-                        @include('layouts.partials.icon', ['name' => 'calendar', 'class' => 'h-4 w-4 text-bronze'])
-                        <time datetime="{{ $tanggal->toDateString() }}">{{ $tanggal->translatedFormat('l, d/m/Y') }}</time>
-                    </p>
+                    <form method="GET" action="{{ route('admin.absensiJadwal') }}" class="flex shrink-0">
+                        <label class="flex items-center gap-2 rounded-lg border border-line bg-white px-3 py-2.5 text-[12.5px] font-semibold text-ink">
+                            @include('layouts.partials.icon', ['name' => 'calendar', 'class' => 'h-4 w-4 text-bronze'])
+                            <input type="date" name="tanggal" value="{{ $tanggal->toDateString() }}"
+                                   onchange="this.form.submit()"
+                                   aria-label="Pilih tanggal jadwal"
+                                   class="bg-transparent text-[12.5px] font-semibold text-ink focus:outline-none">
+                        </label>
+                    </form>
                 </div>
             </section>
 
