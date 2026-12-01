@@ -83,10 +83,6 @@
             </div>
 
             <div class="ml-auto flex items-center gap-3">
-                <button type="button" class="relative grid h-9 w-9 place-items-center rounded-lg text-bark-500 hover:bg-bark-100" aria-label="Notifikasi">
-                    @include('layouts.partials.icon', ['name' => 'bell', 'class' => 'h-5 w-5'])
-                    <span class="absolute right-2 top-2 h-2 w-2 rounded-full bg-ember-400 ring-2 ring-bark-50"></span>
-                </button>
                 <div class="flex items-center gap-2">
                     <div class="grid h-9 w-9 place-items-center rounded-full bg-ember-100 text-[12px] font-bold text-ember-700">AP</div>
                     <div class="hidden leading-tight sm:block">

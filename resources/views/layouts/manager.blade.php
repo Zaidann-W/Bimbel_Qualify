@@ -99,13 +99,6 @@
             </form>
 
             <div class="ml-auto flex min-w-0 shrink items-center justify-end gap-2 sm:gap-3">
-                <button type="button" class="relative grid h-9 w-9 shrink-0 place-items-center rounded-lg text-bark-500 transition hover:bg-bark-50" aria-label="Notifikasi">
-                    @include('layouts.partials.icon', ['name' => 'bell', 'class' => 'h-5 w-5'])
-                    <span class="absolute right-2 top-2 h-2 w-2 rounded-full bg-ember-500 ring-2 ring-white"></span>
-                </button>
-
-                <span class="hidden h-5 w-px bg-line sm:block"></span>
-
                 <div class="flex shrink-0 items-center gap-2.5">
                     <div class="hidden leading-tight sm:block">
                         <p class="whitespace-nowrap text-[12.5px] font-semibold text-ink">Ir. Rahmat Hidayat, M.M.</p>
