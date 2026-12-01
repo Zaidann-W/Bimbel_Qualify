@@ -5,8 +5,6 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DataSiswaController;
 use App\Http\Controllers\Admin\IzinController;
 use App\Http\Controllers\Admin\KelasController;
-use App\Http\Controllers\Admin\KeuanganController;
-use App\Http\Controllers\Admin\LaporanKeuanganController;
 use App\Http\Controllers\Admin\LaporanPendaftaranController;
 use App\Http\Controllers\Admin\LaporanPengaturanController;
 use App\Http\Controllers\Admin\LaporanPresensiController;
@@ -87,8 +85,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::put('/kelas/{classGroup}', [KelasController::class, 'update'])->name('kelas.update');
     Route::delete('/kelas/{classGroup}', [KelasController::class, 'destroy'])->name('kelas.destroy');
 
-    Route::get('/keuangan', [KeuanganController::class, 'index'])->name('keuangan');
-
     Route::get('/manajemen-materi', [ManajemenMateriController::class, 'index'])->name('manajemenMateri');
     Route::post('/manajemen-materi', [ManajemenMateriController::class, 'store'])->name('manajemenMateri.store');
     Route::get('/manajemen-materi/{materi}/edit', [ManajemenMateriController::class, 'edit'])
@@ -122,9 +118,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::patch('/qualifix/{ticket}/status', [QualifixController::class, 'updateStatus'])->name('qualifix.status');
 
     Route::get('/laporan-pengaturan', [LaporanPengaturanController::class, 'index'])->name('laporanPengaturan');
-
-    Route::get('/laporan-keuangan', [LaporanKeuanganController::class, 'index'])->name('laporanKeuangan');
-    Route::get('/laporan-keuangan/export', [LaporanKeuanganController::class, 'export'])->name('laporanKeuangan.export');
 
     Route::get('/laporan-presensi', [LaporanPresensiController::class, 'index'])->name('laporanPresensi');
     Route::get('/laporan-presensi/export', [LaporanPresensiController::class, 'export'])->name('laporanPresensi.export');

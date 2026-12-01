@@ -36,7 +36,6 @@
                     ['Dashboard Overview', 'layout-grid', route('admin.dashboard'), 'admin.dashboard', null],
                     ['Pendaftaran Siswa', 'user-plus', route('admin.pendaftaran'), 'admin.pendaftaran*', '12'],
                     ['Data Siswa & Kelas', 'users', route('admin.dataSiswa'), 'admin.dataSiswa', null],
-                    ['Keuangan & Transaksi', 'wallet', route('admin.keuangan'), 'admin.keuangan', null],
                     ['Manajemen Materi Ajar', 'book-open', route('admin.manajemenMateri'), 'admin.manajemenMateri', null],
                     ['Absensi & Jadwal', 'clipboard-check', route('admin.absensiJadwal'), 'admin.absensiJadwal', null],
                     ['QualiFix', 'graduation-cap', route('admin.qualifix'), 'admin.qualifix*', '5'],
