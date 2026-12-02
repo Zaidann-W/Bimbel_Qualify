@@ -138,7 +138,7 @@
                 <span data-status-pratinjau class="font-semibold normal-case tracking-normal text-muted">Live Preview Terhubung</span>
             </p>
             <h1 class="mt-2.5 text-[28px] font-extrabold leading-[1.12] tracking-tight text-ink sm:text-[32px]">
-                Pengaturan Website Publik
+                Manajemen Testimoni
             </h1>
             <p class="mt-3 max-w-xl text-[13.5px] leading-relaxed text-muted">
                 Kelola identitas bimbel, kontak resmi cabang, informasi kelulusan, siswa, dan testimoni yang tampil pada landing page pengunjung.

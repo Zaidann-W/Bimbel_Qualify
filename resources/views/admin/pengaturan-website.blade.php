@@ -12,10 +12,10 @@
         <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div class="max-w-2xl">
                 <h1 class="text-[28px] font-extrabold leading-[1.12] tracking-tight text-ink sm:text-[32px]">
-                    Pengaturan Website Publik
+                    Manajemen Testimoni
                 </h1>
                 <p class="mt-2.5 max-w-xl text-[13.5px] leading-relaxed text-muted">
-                    Kelola identitas bimbel, kontak resmi cabang, informasi kelulusan siswa, dan testimoni yang tampil pada landing page pengunjung.
+                    Kelola ulasan testimoni siswa & wali murid yang tampil pada halaman beranda website pengunjung.
                 </p>
             </div>
 
@@ -29,109 +29,7 @@
 
     <div class="space-y-5 px-4 py-5 sm:px-6">
 
-        {{-- Bagian 01 — identitas & kontak --}}
-        <section class="overflow-hidden rounded-2xl border border-line bg-white shadow-[0_1px_3px_rgba(20,20,20,0.05)]">
-            <div class="flex flex-wrap items-start justify-between gap-3 px-5 pb-3 pt-4">
-                <div class="flex items-start gap-3">
-                    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-espresso text-gold">
-                        @include('layouts.partials.icon', ['name' => 'building', 'class' => 'h-5 w-5'])
-                    </span>
-                    <div class="min-w-0">
-                        <h2 class="text-[16px] font-extrabold leading-snug tracking-tight text-ink">Identitas &amp; Kontak Resmi Bimbel</h2>
-                        <p class="mt-1 max-w-md text-[12px] leading-relaxed text-muted">Pengaturan informasi utama yang tampil di beranda, header, dan footer.</p>
-                    </div>
-                </div>
-                <span class="shrink-0 whitespace-nowrap rounded-md border border-line bg-shell px-2.5 py-1.5 text-[10.5px] font-bold text-bark-500">Bagian 01</span>
-            </div>
-
-            <div class="px-5 pb-5 pt-2">
-                <div class="grid gap-x-6 gap-y-5 sm:grid-cols-2">
-                    @foreach ($identitas as $field)
-                        <div @class(['sm:col-span-2' => $field['penuh']])>
-                            <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                                <label for="{{ $field['id'] }}" class="flex items-center gap-1.5 text-[12.5px] font-bold leading-snug text-ink">
-                                    @if ($field['ikon'])
-                                        @include('layouts.partials.icon', ['name' => $field['ikon'], 'class' => 'h-4 w-4 text-bark-500'])
-                                    @endif
-                                    {{ $field['label'] }}
-                                </label>
-                                @if ($field['verifikasi'])
-                                    <span class="inline-flex items-center gap-1 whitespace-nowrap text-[10.5px] font-bold text-bronze">
-                                        @include('layouts.partials.icon', ['name' => 'check-circle', 'class' => 'h-3.5 w-3.5 text-gold'])
-                                        Terverifikasi
-                                    </span>
-                                @endif
-                            </div>
-
-                            <div class="relative mt-2">
-                                @if ($field['tipe'] === 'textarea')
-                                    <textarea id="{{ $field['id'] }}" name="{{ $field['id'] }}" rows="3" data-field
-                                              class="min-h-[86px] w-full resize-y rounded-lg border border-line bg-white px-3.5 py-2.5 text-[13.5px] font-medium leading-relaxed text-ink transition focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/40">{{ old($field['id'], $field['nilai']) }}</textarea>
-                                @else
-                                    <input id="{{ $field['id'] }}" name="{{ $field['id'] }}" type="{{ $field['tipe'] }}"
-                                           value="{{ old($field['id'], $field['nilai']) }}" @readonly($field['terkunci']) data-field
-                                           @class([
-                                               'w-full rounded-lg border border-line px-3.5 py-2.5 pr-10 text-[13.5px] font-medium text-ink transition focus:outline-none focus:ring-2 focus:ring-gold/40',
-                                               'bg-sand text-bark-600 cursor-not-allowed' => $field['terkunci'],
-                                               'bg-white hover:bg-bark-50 focus:border-gold' => ! $field['terkunci'],
-                                           ])>
-                                    @if ($field['terkunci'])
-                                        @include('layouts.partials.icon', ['name' => 'lock', 'class' => 'pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-bark-400'])
-                                    @endif
-                                @endif
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-        </section>
-
-        {{-- Bagian 02 — foto & media --}}
-        <section class="overflow-hidden rounded-2xl border border-line bg-white shadow-[0_1px_3px_rgba(20,20,20,0.05)]">
-            <div class="flex flex-wrap items-start justify-between gap-3 px-5 pb-3 pt-4">
-                <div class="flex items-start gap-3">
-                    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gold text-espresso">
-                        @include('layouts.partials.icon', ['name' => 'image', 'class' => 'h-5 w-5'])
-                    </span>
-                    <div class="min-w-0">
-                        <h2 class="text-[16px] font-extrabold leading-snug tracking-tight text-ink">Foto &amp; Media Landing Page</h2>
-                        <p class="mt-1 max-w-md text-[12px] leading-relaxed text-muted">Kelola foto utama yang ditampilkan pada website publik.</p>
-                    </div>
-                </div>
-                <span class="shrink-0 whitespace-nowrap rounded-md border border-line bg-shell px-2.5 py-1.5 text-[10.5px] font-bold text-bark-500">Bagian 02</span>
-            </div>
-
-            <div class="px-5 pb-5 pt-2">
-                <div class="grid gap-4 sm:grid-cols-3">
-                    @foreach ($foto as $slot)
-                        @php
-                            $src = str_starts_with($slot['nilai'], 'http') ? $slot['nilai'] : asset('storage/'.$slot['nilai']);
-                        @endphp
-                        <div data-foto-kartu class="overflow-hidden rounded-xl border border-line bg-white">
-                            <div class="relative">
-                                <img data-foto-preview src="{{ $src }}" alt="{{ $slot['judul'] }}" loading="lazy"
-                                     class="h-36 w-full object-cover">
-                                <span class="absolute left-2 top-2 rounded-md bg-espresso/85 px-2 py-1 text-[10px] font-bold text-white">
-                                    {{ $slot['chip'] }}
-                                </span>
-                            </div>
-                            <div class="p-3.5">
-                                <p class="text-[13.5px] font-bold leading-snug text-ink">{{ $slot['judul'] }}</p>
-                                <p class="mt-1.5 text-[12px] leading-relaxed text-muted">{{ $slot['deskripsi'] }}</p>
-                                <button type="button" data-ganti-foto
-                                        class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-line bg-white px-3 py-2 text-[12px] font-bold text-espresso transition hover:bg-sand">
-                                    @include('layouts.partials.icon', ['name' => 'camera', 'class' => 'h-4 w-4'])
-                                    Ganti Foto
-                                </button>
-                                <input type="file" name="{{ $slot['id'] }}" accept="image/*" hidden data-foto-input>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-        </section>
-
-        {{-- Bagian 03 — testimoni --}}
+        {{-- Bagian 01 — testimoni --}}
         <section class="overflow-hidden rounded-2xl border border-line bg-white shadow-[0_1px_3px_rgba(20,20,20,0.05)]">
             <div class="flex flex-wrap items-start justify-between gap-3 px-5 pb-3 pt-4">
                 <div class="flex items-start gap-3">
@@ -149,7 +47,7 @@
                         @include('layouts.partials.icon', ['name' => 'plus', 'class' => 'h-3.5 w-3.5'])
                         Tambah Testimoni
                     </button>
-                    <span class="shrink-0 whitespace-nowrap rounded-md border border-line bg-shell px-2.5 py-1.5 text-[10.5px] font-bold text-bark-500">Bagian 03</span>
+                    <span class="shrink-0 whitespace-nowrap rounded-md border border-line bg-shell px-2.5 py-1.5 text-[10.5px] font-bold text-bark-500">Bagian 01</span>
                 </div>
             </div>
 
@@ -387,19 +285,6 @@
                 kartu.dataset.kategori = event.target.value;
                 perbaruiAvatar(kartu);
             }
-        });
-
-        form.querySelectorAll('[data-foto-kartu]').forEach((kartu) => {
-            const input = kartu.querySelector('[data-foto-input]');
-            const tombol = kartu.querySelector('[data-ganti-foto]');
-            tombol.addEventListener('click', () => input.click());
-            input.addEventListener('change', () => {
-                const berkas = input.files && input.files[0];
-                if (!berkas) {
-                    return;
-                }
-                kartu.querySelector('[data-foto-preview]').src = URL.createObjectURL(berkas);
-            });
         });
 
         form.addEventListener('submit', (event) => {
