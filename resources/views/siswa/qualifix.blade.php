@@ -66,21 +66,24 @@
         <header class="flex flex-wrap items-center justify-between gap-3 border-b border-bark-100 px-5 py-4">
             <div class="flex flex-wrap gap-1.5">
                 @foreach ($tabs as $tab)
-                    <button type="button" aria-pressed="{{ $tab['active'] ? 'true' : 'false' }}"
-                            @class([
-                                'flex items-center gap-1 rounded-lg px-3.5 py-2 text-[12.5px] font-semibold transition',
-                                'bg-bark-800 text-white' => $tab['active'],
-                                'border border-bark-200 bg-white text-bark-500 hover:bg-bark-50' => ! $tab['active'],
-                            ])>
+                    <a href="{{ $tab['url'] ?? route('siswa.qualifix') }}"
+                       aria-pressed="{{ $tab['active'] ? 'true' : 'false' }}"
+                       @class([
+                           'flex items-center gap-1 rounded-lg px-3.5 py-2 text-[12.5px] font-semibold transition',
+                           'bg-bark-800 text-white' => $tab['active'],
+                           'border border-bark-200 bg-white text-bark-500 hover:bg-bark-50' => ! $tab['active'],
+                       ])>
                         {{ $tab['label'] }}({{ $tab['count'] }})
-                    </button>
+                    </a>
                 @endforeach
             </div>
-            <div class="relative min-w-[220px] flex-1">
+            <form action="{{ route('siswa.qualifix') }}" method="GET" class="relative min-w-[220px] flex-1">
+                <input type="hidden" name="status" value="{{ $statusFilter ?? 'semua' }}">
                 <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-bark-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
-                <input type="search" placeholder="Cari judul soal, topik atau bab…"
+                <input type="search" name="q" placeholder="Cari judul soal, topik atau bab…"
+                       value="{{ $search ?? '' }}"
                        class="w-full rounded-lg border border-bark-200 bg-white py-2.5 pl-9 pr-3 text-[13px] text-bark-800 placeholder:text-bark-300 focus:border-ember-300 focus:outline-none focus:ring-2 focus:ring-ember-100">
-            </div>
+            </form>
         </header>
 
         {{-- Cards --}}
@@ -100,9 +103,8 @@
                         <span @class([
                             'shrink-0 rounded-full px-2.5 py-1 text-[10.5px] font-bold',
                             'bg-ember-100 text-ember-700' => in_array($ticket->status, ['menunggu_tentor', 'sedang_dibahas']),
-                            'bg-bark-100 text-bark-600' => $ticket->status === 'dijawab',
                             'bg-emerald-50 text-emerald-600' => $ticket->status === 'selesai',
-                        ])>{{ $ticket->status === 'menunggu_tentor' ? 'Menunggu Jawaban' : ($ticket->status === 'sedang_dibahas' ? 'Sedang Dibahas' : ($ticket->status === 'dijawab' ? 'Sudah Dijawab' : 'Selesai / Dipahami')) }}</span>
+                        ])>{{ $ticket->status === 'menunggu_tentor' ? 'Menunggu Jawaban' : ($ticket->status === 'sedang_dibahas' ? 'Sedang Dibahas' : 'Selesai / Dipahami') }}</span>
                     </div>
 
                     {{-- Judul + deskripsi --}}

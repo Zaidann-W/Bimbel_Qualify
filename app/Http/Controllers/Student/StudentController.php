@@ -85,6 +85,16 @@ class StudentController extends Controller
         $student = $request->user()->student;
         $studentId = $student?->id;
 
+        $statusFilter = $request->query('status', 'semua'); // semua | menunggu | dijawab | selesai
+        $search = trim((string) $request->query('q', ''));
+
+        $dbStatus = [
+            'menunggu' => 'menunggu_tentor',
+            'dijawab' => 'sedang_dibahas',
+            'selesai' => 'selesai',
+        ];
+
+        // Base query: semua tiket milik siswa (digunakan untuk statistik, tidak difilter status)
         $tickets = $studentId !== null
             ? QualifixTicket::query()->where('student_id', $studentId)
             : QualifixTicket::query()->whereRaw('1=0');
@@ -96,18 +106,44 @@ class StudentController extends Controller
             ['label' => 'Selesai / Dipahami', 'value' => (clone $tickets)->where('status', 'selesai')->count(), 'unit' => 'Arsip', 'icon' => 'check-circle', 'tone' => 'bg-emerald-50 text-emerald-600', 'active' => false],
         ];
 
+        // Query untuk daftar (diterapkan filter status dan pencarian)
+        $daftar = clone $tickets;
+        if ($statusFilter !== 'semua') {
+            $daftar->where('status', $dbStatus[$statusFilter] ?? $statusFilter);
+        }
+        if ($search !== '') {
+            $keyword = '%'.$search.'%';
+            $daftar->where(function ($query) use ($keyword) {
+                $query->where('ticket_number', 'like', $keyword)
+                    ->orWhere('title', 'like', $keyword)
+                    ->orWhere('question', 'like', $keyword);
+            });
+        }
+
+        $filters = ['status' => $statusFilter, 'q' => $search];
+
         $tabs = [
-            ['label' => 'Semua', 'count' => $stats[0]['value'], 'active' => true],
-            ['label' => 'Menunggu', 'count' => $stats[1]['value'], 'active' => false],
-            ['label' => 'Dijawab', 'count' => $stats[2]['value'], 'active' => false],
-            ['label' => 'Selesai', 'count' => $stats[3]['value'], 'active' => false],
+            ['label' => 'Semua', 'count' => $stats[0]['value'], 'active' => $statusFilter === 'semua', 'url' => $this->qualifixTabUrl($filters, 'semua')],
+            ['label' => 'Menunggu', 'count' => $stats[1]['value'], 'active' => $statusFilter === 'menunggu', 'url' => $this->qualifixTabUrl($filters, 'menunggu')],
+            ['label' => 'Dijawab', 'count' => $stats[2]['value'], 'active' => $statusFilter === 'dijawab', 'url' => $this->qualifixTabUrl($filters, 'dijawab')],
+            ['label' => 'Selesai', 'count' => $stats[3]['value'], 'active' => $statusFilter === 'selesai', 'url' => $this->qualifixTabUrl($filters, 'selesai')],
         ];
 
-        $soal = $tickets->with(['subject', 'student'])->orderByDesc('created_at')->paginate(10);
+        $soal = $daftar->with(['subject', 'student'])->orderByDesc('created_at')->paginate(10)->withQueryString();
 
         $subjects = Subject::orderBy('name')->get();
 
-        return view('siswa.qualifix', compact('stats', 'tabs', 'soal', 'subjects'));
+        return view('siswa.qualifix', compact('stats', 'tabs', 'soal', 'subjects', 'filters', 'statusFilter', 'search'));
+    }
+
+    /**
+     * Bangun URL tab filter yang mempertahankan parameter filter lain (status, q).
+     */
+    private function qualifixTabUrl(array $filters, string $statusKey): string
+    {
+        $query = array_filter(array_merge($filters, ['status' => $statusKey, 'page' => null]));
+
+        return route('siswa.qualifix').'?'.http_build_query($query);
     }
 
     /**
