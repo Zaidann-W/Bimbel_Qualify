@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Testimonial;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -69,6 +70,26 @@ class PengaturanWebsiteController extends Controller
         }
 
         return back()->with('success', 'Perubahan testimoni berhasil disimpan dan langsung tampil di website publik.');
+    }
+
+    /**
+     * Toggle status tayang testimoni secara instan (tanpa perlu klik simpan).
+     */
+    public function toggleTayang(Request $request, Testimonial $testimoni): JsonResponse
+    {
+        $request->validate([
+            'tayang' => 'required|boolean',
+        ]);
+
+        $testimoni->update(['tayang' => (bool) $request->tayang]);
+
+        return response()->json([
+            'success' => true,
+            'tayang' => $testimoni->tayang,
+            'pesan' => $testimoni->tayang
+                ? 'Testimoni sudah ditampilkan di website.'
+                : 'Testimoni sudah disembunyikan dari website.',
+        ]);
     }
 
     /**

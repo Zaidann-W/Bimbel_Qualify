@@ -273,13 +273,52 @@
             }
         });
 
+        const tokenInput = form.querySelector('input[name="_token"]');
+        const csrfToken = tokenInput ? tokenInput.value : '';
+
+        const simpanTayang = async (kartu, tayang) => {
+            const id = kartu.dataset.id;
+            if (!id) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/admin/pengaturan-website/testimoni/${id}/tayang`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': csrfToken,
+                    },
+                    body: JSON.stringify({ tayang }),
+                });
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(data.pesan || 'Gagal menyimpan status tayang.');
+                }
+
+                beriToast(data.pesan);
+            } catch (error) {
+                beriToast(error.message || 'Gagal menyimpan status tayang. Silakan coba lagi.');
+                // Kembalikan toggle ke posisi semula jika gagal
+                const switchInput = kartu.querySelector('[data-tayang-switch]');
+                if (switchInput) {
+                    switchInput.checked = !tayang;
+                }
+            }
+        };
+
         daftar.addEventListener('change', (event) => {
             const kartu = event.target.closest('[data-testimoni]');
             if (!kartu) {
                 return;
             }
+            event.stopPropagation();
             if (event.target.matches('[data-tayang-switch]')) {
                 kartu.dataset.tayang = event.target.checked ? '1' : '0';
+                simpanTayang(kartu, event.target.checked);
             }
             if (event.target.matches('[data-edit-kategori]')) {
                 kartu.dataset.kategori = event.target.value;

@@ -40,6 +40,7 @@ use App\Http\Controllers\Tentor\TentorMateriController;
 use App\Http\Controllers\Tentor\TentorQualifixController;
 use App\Http\Controllers\TestimoniController;
 use App\Http\Controllers\XenditWebhookController;
+use App\Models\Testimonial;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -49,7 +50,9 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('welcome', [
+        'testimoni' => Testimonial::where('tayang', true)->orderBy('id')->get(),
+    ]);
 })->name('home');
 
 Route::post('/testimoni', [TestimoniController::class, 'store'])->name('testimoni.simpan');
@@ -135,6 +138,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
 
     Route::get('/pengaturan-website', [PengaturanWebsiteController::class, 'index'])->name('pengaturanWebsite');
     Route::post('/pengaturan-website', [PengaturanWebsiteController::class, 'update'])->name('pengaturanWebsite.update');
+    Route::patch('/pengaturan-website/testimoni/{testimoni}/tayang', [PengaturanWebsiteController::class, 'toggleTayang'])->name('pengaturanWebsite.toggleTayang');
 });
 
 Route::get('/registrasi', [RegistrasiController::class, 'create'])
