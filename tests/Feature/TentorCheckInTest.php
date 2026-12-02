@@ -435,8 +435,8 @@ test('sesi yang telah disimpan absensinya dapat diedit saat jam pembelajaran ber
     ]);
 });
 
-test('sesi yang telah disimpan absensinya tidak dapat diedit di luar jam pembelajaran', function () {
-    // Sesi 15:30 - 17:30, uji coba waktu pukul 18:00 (sudah lewat jam pembelajaran)
+test('sesi yang telah disimpan absensinya masih dapat diedit dalam jendela H+1 meski di luar jam pembelajaran', function () {
+    // Sesi 15:30 - 17:30, uji coba waktu pukul 18:00 (lewat jam pembelajaran tetapi masih dalam jendela H+1)
     Carbon::setTestNow(Carbon::parse(today()->toDateString().' 18:00:00'));
 
     $studentId = DB::table('students')->insertGetId([
@@ -466,10 +466,69 @@ test('sesi yang telah disimpan absensinya tidak dapat diedit di luar jam pembela
 
     $this->get(route('tentor.absensi', ['session_id' => $this->sessionId]))
         ->assertOk()
-        ->assertSee('Edit Hanya Saat Jam Pembelajaran')
-        ->assertSee('Terkunci di Luar Jam Sesi');
+        ->assertSee('Absensi Telah Tersimpan')
+        ->assertSee('Edit Absensi')
+        ->assertDontSee('Jendela Pengisian Sudah Tutup');
 
-    // Coba kirim request edit absensi di luar jam pembelajaran
+    // Coba kirim request edit absensi dalam jendela H+1 (harus berhasil)
+    $response = $this->post(route('tentor.absensi.store'), [
+        'session_id' => $this->sessionId,
+        'attendances' => [
+            $studentId => [
+                'student_id' => $studentId,
+                'status' => 'alpa',
+            ],
+        ],
+    ]);
+
+    $response->assertRedirect(route('tentor.absensi', ['session_id' => $this->sessionId]));
+    $response->assertSessionHas('success', 'Absensi berhasil disimpan.');
+
+    // Data di database sudah berubah menjadi 'alpa'
+    $this->assertDatabaseHas('student_attendance', [
+        'class_session_id' => $this->sessionId,
+        'student_id' => $studentId,
+        'status' => 'alpa',
+    ]);
+});
+
+test('sesi yang telah melewati jendela H+1 tidak dapat diedit lagi', function () {
+    // Sesi tanggal hari ini, uji coba waktu pukul 00:01 lusa (sudah melewati H+1 = besok 23:59)
+    Carbon::setTestNow(Carbon::parse(today()->addDays(2)->toDateString().' 00:01:00'));
+
+    $studentId = DB::table('students')->insertGetId([
+        'full_name' => 'Gita Permata',
+        'status' => 'aktif',
+        'created_at' => now(),
+        'updated_at' => now(),
+    ]);
+
+    DB::table('enrollments')->insert([
+        'student_id' => $studentId,
+        'class_group_id' => $this->classId,
+        'started_on' => '2026-07-01',
+        'status' => 'aktif',
+        'created_at' => now(),
+        'updated_at' => now(),
+    ]);
+
+    // Gunakan sesi yang sudah ada (session_date = hari ini)
+    DB::table('student_attendance')->insert([
+        'class_session_id' => $this->sessionId,
+        'student_id' => $studentId,
+        'status' => 'hadir',
+        'recorded_by' => auth()->id(),
+        'created_at' => now(),
+        'updated_at' => now(),
+    ]);
+
+    $this->get(route('tentor.absensi', ['session_id' => $this->sessionId]))
+        ->assertOk()
+        ->assertSee('Absensi Telah Terkunci')
+        ->assertSee('Jendela Pengisian Sudah Tutup')
+        ->assertDontSee('Edit Absensi');
+
+    // Coba kirim request edit absensi setelah H+1 lewat (harus ditolak)
     $response = $this->post(route('tentor.absensi.store'), [
         'session_id' => $this->sessionId,
         'attendances' => [

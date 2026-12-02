@@ -96,7 +96,7 @@ class AbsensiController extends Controller
         }
 
         $isSaved = $attendances->isNotEmpty();
-        $isDuringClassHours = $session ? $session->isDuringClassHours() : false;
+        $isWithinAbsensiWindow = $session ? $session->isWithinAbsensiWindow() : false;
 
         return view('tentor.absensi', [
             'sessions' => $sessions,
@@ -105,7 +105,7 @@ class AbsensiController extends Controller
             'students' => $students,
             'attendances' => $attendances,
             'isSaved' => $isSaved,
-            'isDuringClassHours' => $isDuringClassHours,
+            'isWithinAbsensiWindow' => $isWithinAbsensiWindow,
             'staffProfile' => $staffProfile,
             'dari' => $dari,
             'sampai' => $sampai,
@@ -287,15 +287,12 @@ class AbsensiController extends Controller
             return back()->withErrors(['error' => 'Anda tidak berhak menginput absensi untuk sesi ini.']);
         }
 
-        // Cek apakah ini aksi edit (absensi untuk sesi ini sudah pernah disimpan)
-        $isEditing = StudentAttendance::where('class_session_id', $session->id)->exists();
-
-        if ($isEditing && ! $session->isDuringClassHours()) {
-            $jamMulai = substr((string) $session->start_time, 0, 5);
-            $jamSelesai = substr((string) $session->end_time, 0, 5);
+        // Batasi pengisian absensi dalam jendela H+1 (sampai hari berikutnya pukul 23.59 WIB)
+        if (! $session->isWithinAbsensiWindow()) {
+            $tanggal = $session->tanggal->locale('id')->translatedFormat('d M Y');
 
             return back()->withErrors([
-                'error' => "Edit absensi hanya dapat dilakukan saat jam pembelajaran berlangsung ({$jamMulai} – {$jamSelesai} WIB).",
+                'error' => "Batas pengisian absensi untuk sesi {$tanggal} telah lewat (sampai hari berikutnya pukul 23.59 WIB).",
             ]);
         }
 

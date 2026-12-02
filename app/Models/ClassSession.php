@@ -121,4 +121,17 @@ class ClassSession extends Model
 
         return now()->between($mulai, $selesai);
     }
+
+    /**
+     * Apakah pengisian absensi siswa masih dalam jendela H+1.
+     *
+     * Absensi untuk sesi tanggal tertentu bisa diisi sampai
+     * hari berikutnya pukul 23.59 WIB.
+     */
+    public function isWithinAbsensiWindow(): bool
+    {
+        $batas = $this->tanggal->copy()->addDay()->setTime(23, 59, 59);
+
+        return now()->lessThanOrEqualTo($batas);
+    }
 }
