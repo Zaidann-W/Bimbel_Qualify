@@ -325,14 +325,19 @@ class ManajemenJadwalController extends Controller
     }
 
     /**
-     * Rentang tanggal aktif dari query string, defaultnya bulan berjalan.
+     * Rentang tanggal aktif dari query string, defaultnya satu minggu penuh
+     * (Senin–Minggu) supaya generate sesi langsung mencakup semua hari,
+     * bukan hanya satu tanggal saja.
      *
      * @return array{0: Carbon, 1: Carbon}
      */
     private function rentangDariRequest(Request $request): array
     {
-        $dari = $this->tanggalDariQuery($request, 'dari') ?? Carbon::today()->startOfMonth();
-        $sampai = $this->tanggalDariQuery($request, 'sampai') ?? Carbon::today()->endOfMonth();
+        $awalMinggu = Carbon::today()->startOfWeek();
+        $akhirMinggu = Carbon::today()->endOfWeek();
+
+        $dari = $this->tanggalDariQuery($request, 'dari') ?? $awalMinggu;
+        $sampai = $this->tanggalDariQuery($request, 'sampai') ?? $akhirMinggu;
 
         if ($dari->greaterThan($sampai)) {
             [$dari, $sampai] = [$sampai, $dari];

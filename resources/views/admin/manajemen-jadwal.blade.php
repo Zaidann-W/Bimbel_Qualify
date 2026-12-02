@@ -407,13 +407,9 @@
 
                 <div class="flex flex-wrap items-center gap-2 sm:col-span-2 lg:col-span-4">
                     <span class="text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted">Preset</span>
-                    <button type="button" data-preset="harian"
+                    <button type="button" data-preset="semua-hari"
                             class="rounded-lg border border-line bg-white px-3 py-1.5 text-[11.5px] font-semibold text-espresso transition hover:bg-sand">
-                        Harian ini
-                    </button>
-                    <button type="button" data-preset="minggu"
-                            class="rounded-lg border border-line bg-white px-3 py-1.5 text-[11.5px] font-semibold text-espresso transition hover:bg-sand">
-                        Minggu ini
+                        Semua Hari (Senin–Minggu)
                     </button>
                     <button type="button" data-preset="bulan"
                             class="rounded-lg border border-line bg-white px-3 py-1.5 text-[11.5px] font-semibold text-espresso transition hover:bg-sand">
@@ -614,14 +610,7 @@
                 tombol.addEventListener('click', () => {
                     const sekarang = new Date();
 
-                    if (tombol.dataset.preset === 'harian') {
-                        dari.value = format(sekarang);
-                        sampai.value = format(sekarang);
-
-                        return;
-                    }
-
-                    if (tombol.dataset.preset === 'minggu') {
+                    if (tombol.dataset.preset === 'semua-hari') {
                         const awal = awalMinggu(sekarang);
                         const akhir = new Date(awal);
                         akhir.setDate(awal.getDate() + 6);
