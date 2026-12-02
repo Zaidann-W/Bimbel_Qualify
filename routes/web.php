@@ -38,6 +38,7 @@ use App\Http\Controllers\Tentor\AbsensiController;
 use App\Http\Controllers\Tentor\TentorDashboardController;
 use App\Http\Controllers\Tentor\TentorMateriController;
 use App\Http\Controllers\Tentor\TentorQualifixController;
+use App\Http\Controllers\TestimoniController;
 use App\Http\Controllers\XenditWebhookController;
 use Illuminate\Support\Facades\Route;
 
@@ -50,6 +51,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 })->name('home');
+
+Route::post('/testimoni', [TestimoniController::class, 'store'])->name('testimoni.simpan');
 
 /*
 |--------------------------------------------------------------------------

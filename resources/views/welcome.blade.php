@@ -8,6 +8,7 @@
     @include('partials.features')
     @include('partials.programs')
     @include('partials.graduation')
+    @include('partials.testimoni-form')
     @include('partials.testimonials')
     @include('partials.cta')
 @endsection
