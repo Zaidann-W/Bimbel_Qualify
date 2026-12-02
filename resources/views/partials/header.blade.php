@@ -50,6 +50,14 @@
                             Informasi Kelulusan
                         </a>
                     </li>
+                    <li>
+                        <a
+                            href="{{ route('cek.status') }}"
+                            class="block px-5 py-2.5 rounded-full text-[15px] font-medium text-ink/75 hover:text-ink transition-colors"
+                        >
+                            Cek Status Pendaftaran
+                        </a>
+                    </li>
                 </ul>
             </nav>
 
@@ -88,6 +96,7 @@
             <a href="{{ url('/#keunggulan') }}" class="py-2.5 text-[15px] text-muted hover:text-ink">Keunggulan</a>
             <a href="{{ url('/#testimoni') }}" class="py-2.5 text-[15px] text-muted hover:text-ink">Testimoni</a>
             <a href="{{ url('/#informasi-kelulusan') }}" class="py-2.5 text-[15px] text-muted hover:text-ink">Informasi Kelulusan</a>
+            <a href="{{ route('cek.status') }}" class="py-2.5 text-[15px] text-muted hover:text-ink">Cek Status Pendaftaran</a>
             <div class="mt-3 flex items-center gap-4">
                 <a href="{{ route('login') }}" class="text-[15px] font-semibold text-ink">Masuk / Login</a>
                 <a href="{{ route('registrasi') }}" class="inline-flex items-center bg-gold text-espresso font-bold text-[15px] px-5 py-3 rounded-xl">

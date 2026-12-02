@@ -11,6 +11,8 @@
                 <span class="font-semibold text-ink" aria-current="page">Pembayaran Pendaftaran</span>
             </nav>
 
+            @include('pendaftaran.partials.status-banner', ['application' => $application])
+
             <div class="mt-8 max-w-[720px] mx-auto">
                 <div class="bg-paper border border-line/60 rounded-[24px] p-8 sm:p-12 shadow-[0_10px_30px_-22px_rgba(42,26,14,0.35)]">
                     <h2 class="text-[28px] sm:text-[32px] font-extrabold leading-tight text-ink mb-2">
@@ -20,7 +22,8 @@
                         Nomor registrasi: <span class="font-bold text-gold">{{ $application->registration_number }}</span>
                     </p>
 
-                    @if ($application->payment_status === 'menunggu_verifikasi')
+                    @if ($application->status === 'diterima')
+                        @if ($application->payment_status === 'menunggu_verifikasi')
                         <div class="mb-6 p-4 rounded-xl bg-gold/10 border border-gold/30 text-bronze">
                             <span class="font-semibold text-ink">Status:</span>
                             Pembayaran sudah dikirim, menunggu verifikasi admin.
@@ -85,6 +88,7 @@
                             </div>
                         </div>
                     </form>
+                    @endif
 
                     @if ($errors->any())
                         <div class="mt-4 p-4 rounded-xl bg-ember-50 border border-ember-100 text-ember-700">
@@ -137,6 +141,20 @@
                     .then(function (data) {
                         if (data.lunas || data.accounts_created) {
                             window.location.href = urlBuatAkun;
+                            return;
+                        }
+
+                        // Jika admin menolak atau meminta perbaikan, tampilkan
+                        // alasan dan hentikan polling.
+                        if (data.status === 'ditolak' || data.status === 'perlu_perbaikan') {
+                            var banner = document.getElementById('status-banner');
+                            var reasonEl = document.getElementById('status-reason');
+                            if (banner && reasonEl) {
+                                banner.classList.remove('hidden');
+                                reasonEl.textContent = data.status_reason || 'Tidak ada catatan tambahan.';
+                            }
+                            clearInterval(intervalId);
+                            return;
                         }
                     })
                     .catch(function () {
@@ -148,7 +166,7 @@
             };
 
             // Mulai polling status pembayaran setiap 4 detik
-            window.setInterval(periksaStatus, 4000);
+            var intervalId = window.setInterval(periksaStatus, 4000);
         })();
     </script>
 @endpush

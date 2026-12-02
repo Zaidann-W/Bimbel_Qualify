@@ -11,6 +11,8 @@
                 <span class="font-semibold text-ink" aria-current="page">Menunggu Pembayaran</span>
             </nav>
 
+            @include('pendaftaran.partials.status-banner', ['application' => $application])
+
             <div class="mt-8 max-w-[800px] mx-auto">
                 <div class="bg-paper border border-line/60 rounded-[24px] p-8 sm:p-12 shadow-[0_10px_30px_-22px_rgba(42,26,14,0.35)]">
                     <div class="flex items-start gap-4">
@@ -99,6 +101,20 @@
 
                         if (data.lunas) {
                             window.location.reload();
+                            return;
+                        }
+
+                        // Jika admin menolak atau meminta perbaikan, tampilkan
+                        // alasan dan hentikan polling agar user tidak menangguhkan.
+                        if (data.status === 'ditolak' || data.status === 'perlu_perbaikan') {
+                            var banner = document.getElementById('status-banner');
+                            var reasonEl = document.getElementById('status-reason');
+                            if (banner && reasonEl) {
+                                banner.classList.remove('hidden');
+                                reasonEl.textContent = data.status_reason || 'Tidak ada catatan tambahan.';
+                            }
+                            clearInterval(intervalId);
+                            return;
                         }
                     })
                     .catch(function () {
@@ -113,7 +129,7 @@
                 tombol.addEventListener('click', periksaStatus);
             }
 
-            window.setInterval(periksaStatus, 4000);
+            var intervalId = window.setInterval(periksaStatus, 4000);
         })();
     </script>
 @endpush

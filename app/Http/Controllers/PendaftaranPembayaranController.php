@@ -4,8 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\PendaftaranPembayaranRequest;
 use App\Models\Application;
+use App\Models\ApplicationDocument;
+use App\Models\ApplicationStatusHistory;
+use App\Models\File;
 use App\Services\XenditInvoiceService;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class PendaftaranPembayaranController extends Controller
@@ -21,22 +26,114 @@ class PendaftaranPembayaranController extends Controller
         $kode = $kode ?? request()->query('kode');
         $application = Application::where('registration_number', $kode)->firstOrFail();
 
-        if ($application->status !== 'diterima') {
-            abort(403, 'Pendaftaran belum disetujui admin.');
-        }
-
         // Callback Xendit mungkin belum sampai (mis. aplikasi belum punya URL
         // publik), jadi status dicek langsung ke Xendit.
         $this->xenditInvoiceService->sinkronkanPendaftaran($application);
+
+        // Jika ditolak atau perlu perbaikan, tetap tampilkan halaman pembayaran
+        // dengan banner status + alasan agar user tahu kenapa diblokir.
+        if (in_array($application->status, ['ditolak', 'perlu_perbaikan'], true)) {
+            return view('pendaftaran.bayar', [
+                'application' => $application,
+            ]);
+        }
 
         if ($application->payment_status === 'lunas') {
             // Pembayaran sudah selesai, arahkan wali ke pembuatan akun.
             return redirect()->route('pendaftaran.buatAkun', $kode);
         }
 
+        if ($application->status !== 'diterima') {
+            abort(403, 'Pendaftaran belum disetujui admin.');
+        }
+
         return view('pendaftaran.bayar', [
             'application' => $application,
         ]);
+    }
+
+    /**
+     * Show the document re-upload form for applications needing revision.
+     */
+    public function editDocuments(string $kode): View|RedirectResponse
+    {
+        $application = Application::where('registration_number', $kode)->firstOrFail();
+
+        if ($application->status !== 'perlu_perbaikan') {
+            abort(403, 'Halaman ini hanya untuk pendaftaran yang perlu perbaikan berkas.');
+        }
+
+        return view('pendaftaran.edit-documents', [
+            'application' => $application,
+        ]);
+    }
+
+    /**
+     * Store re-uploaded documents and return application to review queue.
+     */
+    public function updateDocuments(Request $request, string $kode): RedirectResponse
+    {
+        $application = Application::where('registration_number', $kode)->firstOrFail();
+
+        if ($application->status !== 'perlu_perbaikan') {
+            abort(403, 'Halaman ini hanya untuk pendaftaran yang perlu perbaikan berkas.');
+        }
+
+        $request->validate([
+            'rapor_ganjil' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
+            'rapor_genap' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
+        ]);
+
+        DB::transaction(function () use ($application, $request) {
+            // Tandai dokumen lama sebagai tidak current
+            $application->documents()->where('is_current', true)->update(['is_current' => false]);
+
+            $typeMap = [
+                'rapor_ganjil' => 'rapor',
+                'rapor_genap' => 'rapor',
+            ];
+
+            foreach ($typeMap as $inputName => $docType) {
+                $file = $request->file($inputName);
+
+                $path = $file->store('applications/documents', 'private');
+
+                $fileModel = File::create([
+                    'original_name' => $file->getClientOriginalName(),
+                    'path' => $path,
+                    'mime_type' => $file->getMimeType() ?: 'application/octet-stream',
+                    'size_bytes' => $file->getSize(),
+                    'uploaded_by' => null,
+                ]);
+
+                ApplicationDocument::create([
+                    'application_id' => $application->id,
+                    'type' => $docType,
+                    'file_id' => $fileModel->id,
+                    'status' => 'menunggu',
+                    'is_current' => true,
+                ]);
+            }
+
+            // Kembalikan ke antrian review agar admin bisa meninjau ulang
+            $oldStatus = $application->status;
+            $application->update([
+                'status' => 'menunggu_review',
+                'status_reason' => null,
+            ]);
+
+            ApplicationStatusHistory::create([
+                'application_id' => $application->id,
+                'old_status' => $oldStatus,
+                'new_status' => 'menunggu_review',
+                'reason' => 'Berkas telah diupload ulang oleh wali.',
+                'changed_by' => null,
+            ]);
+        });
+
+        return redirect()
+            ->route('cek-status.result', $application->registration_number)
+            ->with('success', 'Berkas berhasil diupload ulang. Admin akan meninjau kembali pendaftaran Anda.');
     }
 
     /**

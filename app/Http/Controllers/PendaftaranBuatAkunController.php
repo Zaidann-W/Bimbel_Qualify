@@ -27,10 +27,6 @@ class PendaftaranBuatAkunController extends Controller
     {
         $application = Application::where('registration_number', $kode)->firstOrFail();
 
-        if ($application->status !== 'diterima') {
-            abort(403, 'Pendaftaran belum disetujui admin.');
-        }
-
         if ($application->accounts_created) {
             abort(403, 'Akun sudah telah dibuat untuk pendaftaran ini.');
         }
@@ -38,6 +34,19 @@ class PendaftaranBuatAkunController extends Controller
         // Callback Xendit belum tentu sampai (mis. aplikasi belum punya URL
         // publik), jadi status dicek langsung ke Xendit.
         $this->xenditInvoiceService->sinkronkanPendaftaran($application);
+
+        // Jika ditolak atau perlu perbaikan, tampilkan halaman menunggu
+        // pembayaran dengan banner status + alasan agar user tahu kenapa
+        // pendaftarannya diblokir.
+        if (in_array($application->status, ['ditolak', 'perlu_perbaikan'], true)) {
+            return view('pendaftaran.menunggu-pembayaran', [
+                'application' => $application,
+            ]);
+        }
+
+        if ($application->status !== 'diterima') {
+            abort(403, 'Pendaftaran belum disetujui admin.');
+        }
 
         if ($application->payment_status !== 'lunas') {
             return view('pendaftaran.menunggu-pembayaran', [
@@ -62,6 +71,8 @@ class PendaftaranBuatAkunController extends Controller
         $this->xenditInvoiceService->sinkronkanPendaftaran($application);
 
         return response()->json([
+            'status' => $application->status,
+            'status_reason' => $application->status_reason,
             'payment_status' => $application->payment_status,
             'lunas' => $application->payment_status === 'lunas',
             'accounts_created' => $application->accounts_created,

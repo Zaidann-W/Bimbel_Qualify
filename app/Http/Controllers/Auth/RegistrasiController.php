@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\RegistrasiRequest;
 use App\Models\AcademicPeriod;
 use App\Models\AdmissionBatch;
+use App\Models\Application;
 use App\Services\PilihanPendaftaranService;
 use App\Services\RegistrationService;
 use Illuminate\Http\RedirectResponse;
@@ -61,8 +62,11 @@ class RegistrasiController extends Controller
             return redirect()->route('registrasi');
         }
 
+        $application = Application::where('registration_number', $registrationNumber)->first();
+
         return view('auth.registrasi-konfirmasi', [
             'registration_number' => $registrationNumber,
+            'application' => $application,
         ]);
     }
 }

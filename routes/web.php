@@ -31,6 +31,7 @@ use App\Http\Controllers\Owner\PemantauanMateriController;
 use App\Http\Controllers\Owner\PengaturanWebsiteController as OwnerPengaturanWebsiteController;
 use App\Http\Controllers\PendaftaranBuatAkunController;
 use App\Http\Controllers\PendaftaranPembayaranController;
+use App\Http\Controllers\StatusCekController;
 use App\Http\Controllers\Student\DashboardController as StudentDashboardController;
 use App\Http\Controllers\Student\SessionController;
 use App\Http\Controllers\Student\StudentController;
@@ -150,6 +151,12 @@ Route::post('/registrasi', [RegistrasiController::class, 'store'])
 Route::get('/registrasi/konfirmasi', [RegistrasiController::class, 'konfirmasi'])
     ->name('registrasi.konfirmasi');
 
+// Public application status check
+Route::get('/cek-status', [StatusCekController::class, 'show'])->name('cek.status');
+Route::post('/cek-status', [StatusCekController::class, 'check'])->name('cek.status.check');
+Route::get('/cek-status/{registrationNumber}', [StatusCekController::class, 'result'])
+    ->name('cek-status.result');
+
 // Payment & account creation after admin approval
 Route::get('/pendaftaran/{kode}/bayar', [PendaftaranPembayaranController::class, 'show'])
     ->name('pendaftaran.bayar');
@@ -163,6 +170,12 @@ Route::get('/pendaftaran/{kode}/status', [PendaftaranBuatAkunController::class, 
     ->name('pendaftaran.status');
 Route::get('/pendaftaran/{kode}/berhasil', [PendaftaranBuatAkunController::class, 'berhasil'])
     ->name('pendaftaran.berhasil');
+
+// Document re-upload for applications needing revision
+Route::get('/pendaftaran/{kode}/perbaiki-berkas', [PendaftaranPembayaranController::class, 'editDocuments'])
+    ->name('pendaftaran.edit-documents');
+Route::post('/pendaftaran/{kode}/perbaiki-berkas', [PendaftaranPembayaranController::class, 'updateDocuments'])
+    ->name('pendaftaran.update-documents');
 
 // Login routes
 Route::middleware('guest')->group(function () {

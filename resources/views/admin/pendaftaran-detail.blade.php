@@ -129,7 +129,7 @@
                     @csrf
                     @method('PATCH')
                     <input type="hidden" name="status" value="ditolak">
-                    <textarea name="review_note" placeholder="Alasan penolakan..." class="hidden"></textarea>
+                    <textarea name="review_note" placeholder="Alasan penolakan (wajib diisi)..." class="mt-2 w-full rounded-lg border border-line bg-sand px-3 py-2 text-[12px] text-ink focus:ring-2 focus:ring-gold focus:border-gold outline-none"></textarea>
                     <button type="submit"
                             onclick="return confirm('Yakin ingin menolak pendaftaran ini?')"
                             class="inline-flex items-center gap-2 rounded-lg border border-line bg-white px-3.5 py-2.5 text-[12.5px] font-semibold text-espresso transition hover:bg-sand">
@@ -142,7 +142,7 @@
                     @csrf
                     @method('PATCH')
                     <input type="hidden" name="status" value="perlu_perbaikan">
-                    <textarea name="review_note" placeholder="Apa yang perlu diperbaiki..." class="hidden"></textarea>
+                    <textarea name="review_note" placeholder="Apa yang perlu diperbaiki (wajib diisi)..." class="mt-2 w-full rounded-lg border border-line bg-sand px-3 py-2 text-[12px] text-ink focus:ring-2 focus:ring-gold focus:border-gold outline-none"></textarea>
                     <button type="submit"
                             onclick="return confirm('Yakin ingin meminta perbaikan berkas?')"
                             class="inline-flex items-center gap-2 rounded-lg border border-gold bg-sandgold px-3.5 py-2.5 text-[12.5px] font-semibold text-bronze transition hover:bg-palegold">
