@@ -3,13 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\PendaftaranPembayaranRequest;
+use App\Http\Requests\PendaftaranPerbaikanDataRequest;
 use App\Models\Application;
 use App\Models\ApplicationDocument;
 use App\Models\ApplicationStatusHistory;
 use App\Models\File;
 use App\Services\XenditInvoiceService;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
@@ -70,19 +70,16 @@ class PendaftaranPembayaranController extends Controller
 
     /**
      * Store re-uploaded documents and return application to review queue.
+     * Data pribadi pendaftar yang dikoreksi juga disimpan ke aplikasi agar
+     * admin melihat data terbaru (bukan data lama yang salah).
      */
-    public function updateDocuments(Request $request, string $kode): RedirectResponse
+    public function updateDocuments(PendaftaranPerbaikanDataRequest $request, string $kode): RedirectResponse
     {
         $application = Application::where('registration_number', $kode)->firstOrFail();
 
         if ($application->status !== 'perlu_perbaikan') {
             abort(403, 'Halaman ini hanya untuk pendaftaran yang perlu perbaikan berkas.');
         }
-
-        $request->validate([
-            'rapor_ganjil' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
-            'rapor_genap' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
-        ]);
 
         DB::transaction(function () use ($application, $request) {
             // Tandai dokumen lama sebagai tidak current
@@ -115,6 +112,33 @@ class PendaftaranPembayaranController extends Controller
                 ]);
             }
 
+            // Simpan data pribadi yang dikoreksi wali (hanya field yang diisi).
+            $dataPerbaikan = [];
+
+            $fieldMap = [
+                'nama_lengkap' => 'full_name',
+                'nama_panggilan' => 'nickname',
+                'tanggal_lahir' => 'birth_date',
+                'asal_sekolah' => 'school_name',
+                'wa_siswa' => 'phone_wa',
+                'email' => 'email',
+                'alamat' => 'address',
+                'nisn' => 'nisn',
+                'nama_wali' => 'guardian_name',
+                'wa_wali' => 'guardian_phone',
+                'wa_grup' => 'group_wa',
+            ];
+
+            foreach ($fieldMap as $inputName => $column) {
+                if ($request->filled($inputName)) {
+                    $dataPerbaikan[$column] = $request->input($inputName);
+                }
+            }
+
+            if (! empty($dataPerbaikan)) {
+                $application->update($dataPerbaikan);
+            }
+
             // Kembalikan ke antrian review agar admin bisa meninjau ulang
             $oldStatus = $application->status;
             $application->update([
@@ -126,14 +150,14 @@ class PendaftaranPembayaranController extends Controller
                 'application_id' => $application->id,
                 'old_status' => $oldStatus,
                 'new_status' => 'menunggu_review',
-                'reason' => 'Berkas telah diupload ulang oleh wali.',
+                'reason' => 'Berkas dan data pendaftaran telah diperbarui oleh wali.',
                 'changed_by' => null,
             ]);
         });
 
         return redirect()
             ->route('cek-status.result', $application->registration_number)
-            ->with('success', 'Berkas berhasil diupload ulang. Admin akan meninjau kembali pendaftaran Anda.');
+            ->with('success', 'Berkas dan data pendaftaran berhasil diperbarui. Admin akan meninjau kembali pendaftaran Anda.');
     }
 
     /**

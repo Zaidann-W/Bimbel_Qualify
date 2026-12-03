@@ -489,3 +489,73 @@ test('cannot create account twice (accounts_created already true)', function () 
     $this->get(route('pendaftaran.buatAkun', $app->registration_number))
         ->assertStatus(403);
 });
+
+/* ============================================================
+   User correction (perbaikan) updates application data
+   ============================================================ */
+
+test('wali dapat memperbarui berkas dan data pribadi saat perbaikan', function () {
+    $app = pendingApplication([
+        'status' => 'perlu_perbaikan',
+        'status_reason' => 'Nama dan alamat salah.',
+        'full_name' => 'Budi Lama',
+        'email' => 'budi.lama@example.com',
+        'address' => 'Jl. Lama No. 1',
+    ]);
+
+    $this->post(route('pendaftaran.update-documents', $app->registration_number), [
+        'nama_lengkap' => 'Budi Santoso Benar',
+        'email' => 'budi.baru@example.com',
+        'alamat' => 'Jl. Pendidikan Baru No. 5',
+        'rapor_ganjil' => UploadedFile::fake()->image('rapor-ganjil.jpg'),
+        'rapor_genap' => UploadedFile::fake()->image('rapor-genap.jpg'),
+    ])->assertRedirect(route('cek-status.result', $app->registration_number))
+        ->assertSessionHas('success');
+
+    $app->refresh();
+    expect($app->full_name)->toBe('Budi Santoso Benar')
+        ->and($app->email)->toBe('budi.baru@example.com')
+        ->and($app->address)->toBe('Jl. Pendidikan Baru No. 5')
+        ->and($app->status)->toBe('menunggu_review')
+        ->and($app->status_reason)->toBeNull();
+
+    // Dokumen baru menjadi current.
+    expect($app->documents()->where('is_current', true)->count())->toBe(2);
+});
+
+test('field yang tidak diisi tidak diupdate saat perbaikan', function () {
+    $app = pendingApplication([
+        'status' => 'perlu_perbaikan',
+        'full_name' => 'Budi Lama',
+        'email' => 'budi.lama@example.com',
+    ]);
+
+    $this->post(route('pendaftaran.update-documents', $app->registration_number), [
+        'email' => 'budi.baru@example.com',
+        'rapor_ganjil' => UploadedFile::fake()->image('rapor-ganjil.jpg'),
+        'rapor_genap' => UploadedFile::fake()->image('rapor-genap.jpg'),
+    ])->assertRedirect(route('cek-status.result', $app->registration_number));
+
+    $app->refresh();
+    expect($app->full_name)->toBe('Budi Lama')
+        ->and($app->email)->toBe('budi.baru@example.com');
+});
+
+test('admin melihat data terbaru di halaman detail setelah perbaikan wali', function () {
+    $app = pendingApplication([
+        'status' => 'perlu_perbaikan',
+        'full_name' => 'Nama Lama',
+    ]);
+
+    $this->post(route('pendaftaran.update-documents', $app->registration_number), [
+        'nama_lengkap' => 'Nama Baru',
+        'rapor_ganjil' => UploadedFile::fake()->image('rapor-ganjil.jpg'),
+        'rapor_genap' => UploadedFile::fake()->image('rapor-genap.jpg'),
+    ]);
+
+    $this->actingAs(User::factory()->create(['role' => 'admin', 'status' => 'aktif']))
+        ->get(route('admin.pendaftaran.detail', $app->registration_number))
+        ->assertStatus(200)
+        ->assertSee('Nama Baru')
+        ->assertDontSee('Nama Lama');
+});
