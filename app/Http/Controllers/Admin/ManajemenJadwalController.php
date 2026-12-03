@@ -47,6 +47,8 @@ class ManajemenJadwalController extends Controller
                 ->orderBy('start_time')
                 ->get(),
             'kelas' => ClassGroup::orderBy('code')->get(),
+            'mapel' => Subject::orderBy('name')->get(),
+            'tentor' => StaffProfile::active()->orderBy('full_name_with_title')->get(),
             'ruangan' => Room::withCount('classSessions')->orderBy('name')->get(),
         ]);
     }
@@ -148,22 +150,47 @@ class ManajemenJadwalController extends Controller
     }
 
     /**
-     * Bangun sesi terjadwal dari aturan mingguan untuk rentang tanggal tertentu.
-     *
-     * Permintaan dengan tombol "simulasi" hanya menghitung dampaknya tanpa
-     * menyimpan sesi baru, supaya admin bisa melihat dulu berapa sesi yang
-     * akan dibuat sebelum benar-benar dijalankan.
+     * Buat aturan jadwal mingguan dan langsung generate sesi untuk rentang tanggal
+     * dalam satu proses, tanpa harus pindah tab.
      */
-    public function generate(Request $request, JadwalSesiService $jadwal): RedirectResponse
+    public function storeAturanDanSesi(Request $request, JadwalSesiService $jadwal): RedirectResponse
     {
         $validated = $request->validate([
+            'class_group_id' => ['required', 'exists:class_groups,id'],
+            'subject_ids' => ['required', 'string'],
+            'week_of_month' => ['nullable', 'array'],
+            'week_of_month.*' => ['integer', 'between:1,5'],
+            'staff_id' => ['required', 'exists:staff_profiles,id'],
+            'room_id' => ['nullable', 'exists:rooms,id'],
+            'weekday' => ['required', 'integer', 'between:1,7'],
+            'start_time' => ['required', 'date_format:H:i'],
+            'end_time' => ['required', 'date_format:H:i', 'after:start_time'],
             'from_date' => ['required', 'date'],
             'to_date' => ['required', 'date', 'after_or_equal:from_date'],
-            'class_group_ids' => ['nullable', 'array'],
-            'class_group_ids.*' => ['integer', 'exists:class_groups,id'],
+            'topic' => ['nullable', 'string', 'max:255'],
         ], [
+            'end_time.after' => 'Jam selesai harus lebih besar dari jam mulai.',
             'to_date.after_or_equal' => 'Tanggal akhir tidak boleh lebih awal dari tanggal mulai.',
+            'subject_ids.required' => 'Pilih minimal satu mata pelajaran.',
         ]);
+
+        $subjectIds = array_filter(array_map('intval', explode(',', $validated['subject_ids'])));
+
+        if (empty($subjectIds)) {
+            return back()
+                ->withInput()
+                ->withErrors(['subject_ids' => 'Pilih minimal satu mata pelajaran.']);
+        }
+
+        $subjectExists = Subject::whereIn('id', $subjectIds)->count();
+
+        if ($subjectExists !== count($subjectIds)) {
+            return back()
+                ->withInput()
+                ->withErrors(['subject_ids' => 'Salah satu mata pelajaran tidak valid.']);
+        }
+
+        $weekOfMonth = $validated['week_of_month'] ?? null;
 
         $dari = Carbon::parse($validated['from_date'])->startOfDay();
         $sampai = Carbon::parse($validated['to_date'])->endOfDay();
@@ -177,25 +204,31 @@ class ManajemenJadwalController extends Controller
                 ]);
         }
 
-        $simulasi = $request->boolean('preview');
-        $ringkasan = $jadwal->generateSessions(
-            $dari,
-            $sampai,
-            $validated['class_group_ids'] ?? null,
-            $simulasi,
-        );
+        $rules = collect();
+
+        foreach ($subjectIds as $subjectId) {
+            $rule = ScheduleRule::create([
+                'class_group_id' => $validated['class_group_id'],
+                'subject_id' => $subjectId,
+                'staff_id' => $validated['staff_id'],
+                'room_id' => $validated['room_id'] ?? null,
+                'weekday' => $validated['weekday'],
+                'week_of_month' => $weekOfMonth,
+                'start_time' => $validated['start_time'].':00',
+                'end_time' => $validated['end_time'].':00',
+                'topic' => $validated['topic'] ?? null,
+            ]);
+
+            $rules->push($rule->load(['classGroup', 'staff', 'room']));
+        }
+
+        $ringkasan = $jadwal->generateSessionsFromRules($rules, $dari, $sampai);
 
         $parameter = [
             'tab' => 'sesi',
             'dari' => $validated['from_date'],
             'sampai' => $validated['to_date'],
         ];
-
-        if ($simulasi) {
-            return redirect()
-                ->route('admin.manajemenJadwal', $parameter)
-                ->with('simulasi', $ringkasan);
-        }
 
         if ($ringkasan['dibuat'] === 0) {
             return redirect()
@@ -204,10 +237,20 @@ class ManajemenJadwalController extends Controller
                 ->with('error', $ringkasan['alasan_kosong'] ?? 'Tidak ada sesi yang bisa dibuat dari aturan jadwal.');
         }
 
+        $pesan = count($subjectIds).' mata pelajaran, '.$ringkasan['dibuat'].' sesi terjadwal dibuat.';
+
+        if ($ringkasan['dilewati'] > 0) {
+            $pesan .= ' '.$ringkasan['dilewati'].' dilewati (sudah ada).';
+        }
+
+        if ($ringkasan['bentrok'] > 0) {
+            $pesan .= ' '.$ringkasan['bentrok'].' dilewati (bentrok jadwal).';
+        }
+
         return redirect()
             ->route('admin.manajemenJadwal', $parameter)
             ->with('generate', $ringkasan)
-            ->with('status', $ringkasan['dibuat'].' sesi terjadwal dibuat dari aturan jadwal.');
+            ->with('status', $pesan);
     }
 
     /**

@@ -68,48 +68,6 @@
         </div>
     @endif
 
-    {{-- Hasil simulasi generate (tanpa menyimpan sesi) --}}
-    @php($simulasi = session('simulasi'))
-    @if ($simulasi)
-        <section class="rounded-2xl border border-gold/40 bg-sandgold px-4 py-4">
-            <div class="flex flex-wrap items-start justify-between gap-3">
-                <div class="min-w-0">
-                    <p class="text-[13.5px] font-bold text-bronze">
-                        Simulasi: {{ $simulasi['dibuat'] }} sesi akan dibuat dari aturan jadwal.
-                    </p>
-                    <p class="mt-1 text-[12px] font-medium text-bark-700">
-                        Belum ada sesi yang disimpan. Tekan Generate Sesi untuk membetulkan.
-                        @if ($simulasi['dilewati'] > 0)
-                            {{ $simulasi['dilewati'] }} dilewati karena sesinya sudah ada.
-                        @endif
-                        @if ($simulasi['bentrok'] > 0)
-                            {{ $simulasi['bentrok'] }} dilewati karena bentrok jadwal.
-                        @endif
-                    </p>
-                </div>
-
-                @if ($simulasi['butuh_aturan'])
-                    <a href="{{ route('admin.manajemenJadwal.aturan.create') }}"
-                       class="inline-flex shrink-0 items-center gap-2 rounded-lg bg-espresso px-3.5 py-2 text-[12px] font-semibold text-white transition hover:bg-bark-800">
-                        @include('layouts.partials.icon', ['name' => 'plus', 'class' => 'h-4 w-4 text-gold'])
-                        Buat Aturan Jadwal
-                    </a>
-                @endif
-            </div>
-
-            @if ($simulasi['detail'] !== [])
-                <details class="mt-3">
-                    <summary class="cursor-pointer text-[12px] font-bold text-bronze">Lihat rincian ({{ count($simulasi['detail']) }} sesi dilewati)</summary>
-                    <ul class="mt-2 space-y-1.5 border-t border-bronze/20 pt-2.5">
-                        @foreach ($simulasi['detail'] as $baris)
-                            <li class="text-[11.5px] font-medium leading-snug text-bark-700">{{ $baris }}</li>
-                        @endforeach
-                    </ul>
-                </details>
-            @endif
-        </section>
-    @endif
-
     {{-- Ringkasan hasil generate sesi --}}
     @php($ringkasan = session('generate'))
     @if ($ringkasan)
@@ -365,52 +323,167 @@
             </div>
         </section>
     @else
-        {{-- Formulir generate sesi --}}
+        {{-- Formulir buat aturan mingguan & generate sesi sekaligus --}}
         <section class="rounded-2xl border border-line bg-white p-5">
-            <h2 class="text-[14.5px] font-bold text-ink">Generate Sesi Terjadwal</h2>
+            <h2 class="text-[14.5px] font-bold text-ink">Buat Aturan &amp; Generate Sesi</h2>
             <p class="mt-1.5 text-[12.5px] leading-relaxed text-muted">
-                Setiap aturan mingguan akan menghasilkan satu sesi pada tiap tanggal yang cocok. Sesi yang sudah ada
-                dan sesi yang bentrok dengan jadwal lain akan dilewati.
+                Isi aturan jadwal mingguan dan rentang tanggal. Sesi akan langsung dibuat
+                dari aturan ini pada tiap tanggal yang cocok hari-nya. Ruang belajar boleh dikosongkan.
             </p>
 
-            <form method="POST" action="{{ route('admin.manajemenJadwal.sesi.generate') }}" class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <form method="POST" action="{{ route('admin.manajemenJadwal.aturan.sesi') }}" class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 @csrf
+
                 <label class="block">
-                    <span class="{{ $labelClass }}">Dari Tanggal *</span>
-                    <input type="date" id="generate-dari" name="from_date" value="{{ old('from_date', $dari->toDateString()) }}" required class="{{ $inputClass }}">
-                </label>
-                <label class="block">
-                    <span class="{{ $labelClass }}">Sampai Tanggal *</span>
-                    <input type="date" id="generate-sampai" name="to_date" value="{{ old('to_date', $sampai->toDateString()) }}" required class="{{ $inputClass }}">
-                </label>
-                <label class="block lg:col-span-2">
-                    <span class="{{ $labelClass }}">Rombel (kosongkan untuk semua)</span>
-                    <select name="class_group_ids[]" multiple size="4" class="{{ $inputClass }}">
+                    <span class="{{ $labelClass }}">Rombel *</span>
+                    <select name="class_group_id" required class="{{ $inputClass }}">
+                        <option value="">Pilih rombel</option>
                         @foreach ($kelas as $item)
-                            <option value="{{ $item->id }}" @selected(in_array($item->id, old('class_group_ids', [])))>{{ $item->code }}</option>
+                            <option value="{{ $item->id }}">{{ $item->code }}</option>
                         @endforeach
                     </select>
                 </label>
 
-                <div class="flex flex-wrap items-center gap-2.5 sm:col-span-2 lg:col-span-4">
-                    <button type="submit"
-                            class="inline-flex items-center justify-center gap-2 rounded-lg bg-espresso px-5 py-2.5 text-[13px] font-semibold text-white transition hover:bg-bark-800">
-                        @include('layouts.partials.icon', ['name' => 'refresh', 'class' => 'h-4 w-4 text-gold'])
-                        Generate Sesi
-                    </button>
+                <label class="block lg:col-span-2">
+                    <span class="{{ $labelClass }}">Mata Pelajaran *</span>
+                    <div class="mt-1.5 relative" id="subject-multi-select">
+                        @php($selectedSubjectIds = array_map('intval', old('subject_ids', [])))
+                        <!-- Hidden input untuk form submission (dikontrol JS) -->
+                        <input type="hidden" name="subject_ids" value="" />
+
+                        <!-- Trigger tombol -->
+                        <button type="button" id="subject-select-trigger"
+                                class="w-full flex items-center justify-between gap-2 rounded-lg border border-line bg-white px-3 py-2.5 text-[13px] text-ink transition focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30"
+                                aria-expanded="false" aria-haspopup="listbox">
+                            <span id="subject-select-display" class="flex-1 min-w-0 text-left overflow-hidden text-ellipsis whitespace-nowrap text-muted">Pilih mata pelajaran</span>
+                            <span id="subject-select-count" class="hidden shrink-0 text-[10px] font-bold bg-bronze/10 text-bronze px-1.5 py-0.5 rounded">0</span>
+                            @include('layouts.partials.icon', ['name' => 'chevron-down', 'class' => 'h-4 w-4 text-bark-300 shrink-0 transition-transform duration-200', 'aria-hidden' => 'true'])
+                        </button>
+
+                        <!-- Panel dropdown -->
+                        <div id="subject-select-dropdown"
+                             class="hidden absolute z-50 mt-1 w-full rounded-lg border border-line bg-white shadow-xl max-h-80 overflow-hidden flex flex-col">
+                            <!-- Search -->
+                            <div class="px-3 py-2 border-b border-line">
+                                <input type="search" id="subject-select-search"
+                                       placeholder="Cari mata pelajaran..."
+                                       class="w-full rounded-lg border border-line bg-white px-3 py-2 text-[12.5px] text-ink focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30">
+                            </div>
+                            <!-- Opsi -->
+                            <div id="subject-select-options" class="max-h-64 overflow-y-auto">
+                                @foreach ($mapel as $item)
+                                    @php($isChecked = in_array($item->id, $selectedSubjectIds))
+                                    <label class="flex items-center gap-3 px-3 py-2.5 cursor-pointer hover:bg-sand border-b border-line/50 last:border-0 group"
+                                           data-subject-id="{{ $item->id }}">
+                                        <input type="checkbox" name="subject_ids[]" value="{{ $item->id }}"
+                                               {{ $isChecked ? 'checked' : '' }}
+                                               class="subject-checkbox sr-only peer" />
+                                        <div class="shrink-0 relative h-5 w-5 rounded border border-line checked:border-gold checked:bg-gold peer-checked:bg-gold peer-checked:border-gold after:content-[''] after:absolute after:h-2.5 after:w-2.5 after:bg-white after:opacity-0 peer-checked:after:opacity-100 after:left-[50%] after:top-[50%] after:-translate-x-1/2 after:-translate-y-1/2"></div>
+                                        <span class="text-[12.5px] text-ink group-hover:text-bronze">{{ $item->name }}</span>
+                                    </label>
+                                @endforeach
+                                @if ($mapel->isEmpty())
+                                    <div class="px-3 py-3 text-[12px] text-center text-muted">Tidak ada mata pelajaran</div>
+                                @endif
+                            </div>
+                        </div>
+
+                        <!-- Chip pilihan -->
+                        <div id="subject-selected-chips" class="flex flex-wrap gap-1.5 mt-2"></div>
+                    </div>
+                </label>
+
+                <label class="block">
+                    <span class="{{ $labelClass }}">Tentor *</span>
+                    <select name="staff_id" required class="{{ $inputClass }}">
+                        <option value="">Pilih tentor</option>
+                        @foreach ($tentor as $item)
+                            <option value="{{ $item->id }}">{{ $item->full_name_with_title }}</option>
+                        @endforeach
+                    </select>
+                </label>
+
+                <label class="block">
+                    <span class="{{ $labelClass }}">Ruang (opsional)</span>
+                    <select name="room_id" class="{{ $inputClass }}">
+                        <option value="">Tanpa ruang</option>
+                        @foreach ($ruangan as $item)
+                            <option value="{{ $item->id }}">{{ $item->name }}</option>
+                        @endforeach
+                    </select>
+                </label>
+
+                <label class="block">
+                    <span class="{{ $labelClass }}">Hari *</span>
+                    <select name="weekday" required class="{{ $inputClass }}">
+                        @foreach ([1 => 'Senin', 2 => 'Selasa', 3 => 'Rabu', 4 => 'Kamis', 5 => 'Jumat', 6 => 'Sabtu', 7 => 'Minggu'] as $value => $label)
+                            <option value="{{ $value }}">{{ $label }}</option>
+                        @endforeach
+                    </select>
+                </label>
+
+                <label class="block">
+                    <span class="{{ $labelClass }}">Minggu Ke- (kosongkan untuk semua)</span>
+                    <div class="mt-1.5 flex flex-wrap gap-2">
+                        @foreach ([1 => 'Minggu 1', 2 => 'Minggu 2', 3 => 'Minggu 3', 4 => 'Minggu 4', 5 => 'Minggu 5'] as $value => $label)
+                            @php($isChecked = in_array($value, old('week_of_month', [])))
+                            <label class="flex items-center gap-1.5 cursor-pointer">
+                                <input type="checkbox" name="week_of_month[]" value="{{ $value }}"
+                                       {{ $isChecked ? 'checked' : '' }}
+                                       class="rounded border border-line text-gold focus:ring-gold">
+                                <span class="text-[12px] text-bark-600">{{ $label }}</span>
+                            </label>
+                        @endforeach
+                    </div>
+                    <p class="mt-1 text-[11px] text-muted">Kosongkan jika jadwal berlaku setiap minggu.</p>
+                </label>
+
+                <label class="block">
+                    <span class="{{ $labelClass }}">Jam Mulai *</span>
+                    <input type="time" name="start_time" value="15:30" required class="{{ $inputClass }}">
+                </label>
+
+                <label class="block">
+                    <span class="{{ $labelClass }}">Jam Selesai *</span>
+                    <input type="time" name="end_time" value="17:30" required class="{{ $inputClass }}">
+                </label>
+
+                <label class="block">
+                    <span class="{{ $labelClass }}">Topik Pertemuan</span>
+                    <input type="text" name="topic" maxlength="255" placeholder="Contoh: Persamaan Kuadrat" class="{{ $inputClass }}">
+                </label>
+
+                <label class="block lg:col-span-2">
+                    <span class="{{ $labelClass }}">Dari Tanggal *</span>
+                    <input type="date" id="aturan-dari" name="from_date" value="{{ old('from_date', $dari->toDateString()) }}" required class="{{ $inputClass }}">
+                </label>
+
+                <label class="block lg:col-span-2">
+                    <span class="{{ $labelClass }}">Sampai Tanggal *</span>
+                    <input type="date" id="aturan-sampai" name="to_date" value="{{ old('to_date', $sampai->toDateString()) }}" required class="{{ $inputClass }}">
+                </label>
+
+                <div class="lg:col-span-4">
+                    <p class="text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted mb-2">Preset rentang tanggal</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" data-preset="minggu-ini"
+                                class="rounded-lg border border-line bg-white px-3 py-1.5 text-[11.5px] font-semibold text-espresso transition hover:bg-sand">
+                            Minggu Ini
+                        </button>
+                        <button type="button" data-preset="bulan-ini"
+                                class="rounded-lg border border-line bg-white px-3 py-1.5 text-[11.5px] font-semibold text-espresso transition hover:bg-sand">
+                            Bulan Ini
+                        </button>
+                        <p class="text-[11.5px] font-medium text-muted self-end">Rentang maksimal 92 hari (1 kuartal) per proses.</p>
+                    </div>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2 sm:col-span-2 lg:col-span-4">
-                    <span class="text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted">Preset</span>
-                    <button type="button" data-preset="semua-hari"
-                            class="rounded-lg border border-line bg-white px-3 py-1.5 text-[11.5px] font-semibold text-espresso transition hover:bg-sand">
-                        Semua Hari (Senin–Minggu)
+                <div class="lg:col-span-4 flex items-end">
+                    <button type="submit"
+                            class="inline-flex items-center justify-center gap-2 rounded-lg bg-espresso px-5 py-2.5 text-[13px] font-semibold text-white transition hover:bg-bark-800">
+                        @include('layouts.partials.icon', ['name' => 'calendar', 'class' => 'h-4 w-4 text-gold'])
+                        Buat Aturan &amp; Generate Sesi
                     </button>
-                    <button type="button" data-preset="bulan"
-                            class="rounded-lg border border-line bg-white px-3 py-1.5 text-[11.5px] font-semibold text-espresso transition hover:bg-sand">
-                        Bulan ini
-                    </button>
-                    <p class="text-[11.5px] font-medium text-muted">Rentang maksimal 92 hari (1 kuartal) per proses.</p>
                 </div>
             </form>
         </section>
@@ -577,8 +650,8 @@
 @if ($tab === 'sesi')
     <script>
         (() => {
-            const dari = document.getElementById('generate-dari');
-            const sampai = document.getElementById('generate-sampai');
+            const dari = document.getElementById('aturan-dari');
+            const sampai = document.getElementById('aturan-sampai');
 
             if (! dari || ! sampai) {
                 return;
@@ -605,7 +678,7 @@
                 tombol.addEventListener('click', () => {
                     const sekarang = new Date();
 
-                    if (tombol.dataset.preset === 'semua-hari') {
+                    if (tombol.dataset.preset === 'minggu-ini') {
                         const awal = awalMinggu(sekarang);
                         const akhir = new Date(awal);
                         akhir.setDate(awal.getDate() + 6);
@@ -616,12 +689,126 @@
                         return;
                     }
 
-                    const akhir = new Date(sekarang.getFullYear(), sekarang.getMonth() + 1, 0);
+                    if (tombol.dataset.preset === 'bulan-ini') {
+                        const akhir = new Date(sekarang.getFullYear(), sekarang.getMonth() + 1, 0);
 
-                    dari.value = format(new Date(sekarang.getFullYear(), sekarang.getMonth(), 1));
-                    sampai.value = format(akhir);
+                        dari.value = format(new Date(sekarang.getFullYear(), sekarang.getMonth(), 1));
+                        sampai.value = format(akhir);
+
+                        return;
+                    }
                 });
             });
+        })();
+
+        // Multi-select dropdown untuk Mata Pelajaran
+        (() => {
+            const wadah = document.getElementById('subject-multi-select');
+            const trigger = document.getElementById('subject-select-trigger');
+            const dropdown = document.getElementById('subject-select-dropdown');
+            const search = document.getElementById('subject-select-search');
+            const options = document.getElementById('subject-select-options');
+            const display = document.getElementById('subject-select-display');
+            const countBadge = document.getElementById('subject-select-count');
+            const chips = document.getElementById('subject-selected-chips');
+            const hiddenInput = wadah.querySelector('input[name="subject_ids"]');
+            const checkboxes = options.querySelectorAll('.subject-checkbox');
+            const icon = trigger.querySelector('svg');
+
+            let selected = new Set(Array.from(checkboxes)
+                .filter((cb) => cb.checked)
+                .map((cb) => cb.value));
+
+            const updateUI = () => {
+                // Update hidden input (form submission)
+                hiddenInput.value = Array.from(selected).join(',');
+
+                // Update trigger display
+                if (selected.size === 0) {
+                    display.textContent = 'Pilih mata pelajaran';
+                    display.className = 'flex-1 min-w-0 text-left overflow-hidden text-ellipsis whitespace-nowrap text-muted';
+                    countBadge.classList.add('hidden');
+                } else {
+                    const pertama = options.querySelector(`input[value="${Array.from(selected)[0]}"]`).closest('label').querySelector('span:last-child').textContent;
+                    display.textContent = selected.size > 1
+                        ? `${pertama} + ${selected.size - 1} lainnya`
+                        : pertama;
+                    display.className = 'flex-1 min-w-0 text-left overflow-hidden text-ellipsis whitespace-nowrap text-ink font-semibold';
+                    countBadge.textContent = selected.size;
+                    countBadge.classList.remove('hidden');
+                }
+
+                // Rotate icon
+                icon.style.transform = dropdown.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+
+                // Rebuild chips
+                chips.innerHTML = '';
+                Array.from(selected).forEach((id) => {
+                    const cb = options.querySelector(`input[value="${id}"]`);
+                    const label = cb.closest('label');
+                    const nama = label.querySelector('span:last-child').textContent;
+                    const chip = document.createElement('span');
+                    chip.className = 'inline-flex items-center gap-1.5 rounded-lg bg-sandgold px-2 py-1 text-[11px] font-bold text-bronze';
+                    chip.innerHTML = `
+                        ${nama}
+                        <button type="button" data-remove="${id}" class="ml-1 shrink-0 h-5 w-5 rounded-full bg-white/50 flex items-center justify-center text-[10px] font-bold text-bronze hover:bg-white/70 hover:text-ember-600" aria-label="Hapus ${nama}">
+                            ×
+                        </button>
+                    `;
+                    chips.appendChild(chip);
+                });
+
+                // Sync checkbox checked state
+                checkboxes.forEach((cb) => {
+                    cb.checked = selected.has(cb.value);
+                });
+            };
+
+            const toggleDropdown = () => {
+                const terbuka = !dropdown.classList.contains('hidden');
+                dropdown.classList.toggle('hidden', terbuka);
+                trigger.setAttribute('aria-expanded', String(!terbuka));
+                if (!terbuka) search.focus();
+            };
+
+            trigger.addEventListener('click', toggleDropdown);
+
+            search.addEventListener('input', (e) => {
+                const kata = e.target.value.toLowerCase();
+                options.querySelectorAll('label').forEach((label) => {
+                    label.classList.toggle('hidden', !label.textContent.toLowerCase().includes(kata));
+                });
+            });
+
+            options.addEventListener('change', (e) => {
+                if (e.target.classList.contains('subject-checkbox')) {
+                    if (e.target.checked) {
+                        selected.add(e.target.value);
+                    } else {
+                        selected.delete(e.target.value);
+                    }
+                    updateUI();
+                }
+            });
+
+            chips.addEventListener('click', (e) => {
+                const btn = e.target.closest('button[data-remove]');
+                if (btn) {
+                    selected.delete(btn.dataset.remove);
+                    updateUI();
+                }
+            });
+
+            // Klik di luar untuk menutup
+            document.addEventListener('click', (e) => {
+                if (!wadah.contains(e.target)) {
+                    dropdown.classList.add('hidden');
+                    trigger.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // Inisialisasi chip dari old input
+            updateUI();
         })();
     </script>
 @endif

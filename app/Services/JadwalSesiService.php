@@ -25,10 +25,44 @@ class JadwalSesiService
      * atau ruang yang sama) juga dilewati.
      *
      * @param  array<int, int>|null  $classGroupIds  Batasi ke beberapa rombel, null berarti semua.
-     * @param  bool  $dryRun  Hitung saja tanpa menyimpan sesi baru.
      * @return array{dibuat: int, dilewati: int, bentrok: int, detail: array<int, string>, tanggal_dibuat: array<int, string>, alasan_kosong: ?string, butuh_aturan: bool}
      */
-    public function generateSessions(Carbon $from, Carbon $to, ?array $classGroupIds = null, bool $dryRun = false): array
+    public function generateSessions(Carbon $from, Carbon $to, ?array $classGroupIds = null): array
+    {
+        return $this->generateSessionsFromRules(
+            ScheduleRule::query()
+                ->when($classGroupIds, fn ($query) => $query->whereIn('class_group_id', $classGroupIds))
+                ->with(['classGroup', 'staff', 'room'])
+                ->orderBy('weekday')
+                ->orderBy('start_time')
+                ->get(),
+            $from,
+            $to,
+        );
+    }
+
+    /**
+     * Bangun sesi terjadwal dari satu aturan jadwal tunggal dalam rentang tanggal.
+     * Digunakan untuk alur "buat aturan dan generate sesi sekaligus".
+     *
+     * @return array{dibuat: int, dilewati: int, bentrok: int, detail: array<int, string>, tanggal_dibuat: array<int, string>, alasan_kosong: ?string}
+     */
+    public function generateSessionsForRule(ScheduleRule $rule, Carbon $from, Carbon $to): array
+    {
+        return $this->generateSessionsFromRules(
+            collect([$rule->load(['classGroup', 'staff', 'room'])]),
+            $from,
+            $to,
+        );
+    }
+
+    /**
+     * Inti proses generate sesi dari koleksi aturan.
+     *
+     * @param  Collection<int, ScheduleRule>  $rules
+     * @return array{dibuat: int, dilewati: int, bentrok: int, detail: array<int, string>, tanggal_dibuat: array<int, string>, alasan_kosong: ?string, butuh_aturan: bool}
+     */
+    public function generateSessionsFromRules(Collection $rules, Carbon $from, Carbon $to): array
     {
         $ringkasan = [
             'dibuat' => 0,
@@ -40,15 +74,8 @@ class JadwalSesiService
             'butuh_aturan' => false,
         ];
 
-        $rules = ScheduleRule::query()
-            ->when($classGroupIds, fn ($query) => $query->whereIn('class_group_id', $classGroupIds))
-            ->with(['classGroup', 'staff', 'room'])
-            ->orderBy('weekday')
-            ->orderBy('start_time')
-            ->get();
-
         if ($rules->isEmpty()) {
-            $ringkasan['alasan_kosong'] = 'Belum ada aturan jadwal mingguan. Buat aturan di tab Aturan Mingguan terlebih dahulu.';
+            $ringkasan['alasan_kosong'] = 'Belum ada aturan jadwal mingguan. Buat aturan terlebih dahulu.';
             $ringkasan['butuh_aturan'] = true;
 
             return $ringkasan;
@@ -74,7 +101,16 @@ class JadwalSesiService
         $tanggal = $from->copy();
 
         while ($tanggal->lessThanOrEqualTo($to)) {
+            $weekOfMonth = (int) ceil($tanggal->day / 7);
+
             foreach ($rules->where('weekday', $tanggal->isoWeekday()) as $rule) {
+                // Aturan tanpa week_of_month (null) berlaku untuk semua minggu.
+                // Jika diisi, hanya generate saat tanggal jatuh pada minggu yang cocok.
+                $ruleWeeks = $rule->week_of_month ?? null;
+                if ($ruleWeeks !== null && ! in_array($weekOfMonth, $ruleWeeks, true)) {
+                    continue;
+                }
+
                 $kunci = $rule->id.'|'.$tanggal->toDateString();
 
                 if (isset($terisi[$kunci])) {
@@ -98,23 +134,21 @@ class JadwalSesiService
 
                 $terisi[$kunci] = true;
 
-                if (! $dryRun) {
-                    $sesiBaru = ClassSession::create([
-                        'schedule_rule_id' => $rule->id,
-                        'class_group_id' => $rule->class_group_id,
-                        'subject_id' => $rule->subject_id,
-                        'staff_id' => $rule->staff_id,
-                        'room_id' => $rule->room_id,
-                        'study_shift_id' => $rule->study_shift_id,
-                        'session_date' => $tanggal->toDateString(),
-                        'start_time' => $rule->start_time,
-                        'end_time' => $rule->end_time,
-                        'topic' => $rule->topic,
-                        'status' => 'terjadwal',
-                    ]);
+                $sesiBaru = ClassSession::create([
+                    'schedule_rule_id' => $rule->id,
+                    'class_group_id' => $rule->class_group_id,
+                    'subject_id' => $rule->subject_id,
+                    'staff_id' => $rule->staff_id,
+                    'room_id' => $rule->room_id,
+                    'study_shift_id' => $rule->study_shift_id,
+                    'session_date' => $tanggal->toDateString(),
+                    'start_time' => $rule->start_time,
+                    'end_time' => $rule->end_time,
+                    'topic' => $rule->topic,
+                    'status' => 'terjadwal',
+                ]);
 
-                    $sesiTanggal->push($sesiBaru);
-                }
+                $sesiTanggal->push($sesiBaru);
 
                 $ringkasan['dibuat']++;
                 $ringkasan['tanggal_dibuat'][] = $tanggal->toDateString();

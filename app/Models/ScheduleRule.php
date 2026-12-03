@@ -20,9 +20,14 @@ class ScheduleRule extends Model
         'room_id',
         'study_shift_id',
         'weekday',
+        'week_of_month',
         'start_time',
         'end_time',
         'topic',
+    ];
+
+    protected $casts = [
+        'week_of_month' => 'array',
     ];
 
     public function classGroup(): BelongsTo

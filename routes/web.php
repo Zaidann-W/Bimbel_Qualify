@@ -110,7 +110,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::put('/manajemen-jadwal/aturan/{scheduleRule}', [ManajemenJadwalController::class, 'updateAturan'])->name('manajemenJadwal.aturan.update');
     Route::delete('/manajemen-jadwal/aturan/{scheduleRule}', [ManajemenJadwalController::class, 'destroyAturan'])->name('manajemenJadwal.aturan.destroy');
 
-    Route::post('/manajemen-jadwal/sesi/generate', [ManajemenJadwalController::class, 'generate'])->name('manajemenJadwal.sesi.generate');
+    Route::post('/manajemen-jadwal/aturan-sesi', [ManajemenJadwalController::class, 'storeAturanDanSesi'])->name('manajemenJadwal.aturan.sesi');
     Route::get('/manajemen-jadwal/sesi/{classSession}/edit', [ManajemenJadwalController::class, 'editSesi'])->name('manajemenJadwal.sesi.edit');
     Route::put('/manajemen-jadwal/sesi/{classSession}', [ManajemenJadwalController::class, 'updateSesi'])->name('manajemenJadwal.sesi.update');
     Route::post('/manajemen-jadwal/sesi/{classSession}/batalkan', [ManajemenJadwalController::class, 'batalkanSesi'])->name('manajemenJadwal.sesi.batalkan');

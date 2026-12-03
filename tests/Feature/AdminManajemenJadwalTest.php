@@ -415,28 +415,192 @@ test('generate ditolak kalau rentang tanggal melebihi 92 hari', function () {
     $this->assertDatabaseCount('class_sessions', 0);
 });
 
-test('simulasi menampilkan estimasi tanpa membuat sesi', function () {
-    $this->post(route('admin.manajemenJadwal.sesi.generate'), [
+test('buat aturan dan generate sesi sekaligus tanpa preview', function () {
+    $this->post(route('admin.manajemenJadwal.aturan.sesi'), [
+        'class_group_id' => $this->classId,
+        'subject_ids' => (string) $this->subjectId,
+        'staff_id' => $this->staffId,
+        'room_id' => null,
+        'weekday' => 4,
+        'start_time' => '15:30',
+        'end_time' => '17:30',
         'from_date' => '2026-10-01',
         'to_date' => '2026-10-31',
-        'preview' => '1',
     ])->assertRedirect(route('admin.manajemenJadwal', [
         'tab' => 'sesi',
         'dari' => '2026-10-01',
         'sampai' => '2026-10-31',
     ]));
 
-    $this->assertDatabaseCount('class_sessions', 0);
+    // Oktober 2026 punya lima Kamis: 1, 8, 15, 22, dan 29.
+    $this->assertDatabaseCount('class_sessions', 5);
+    $this->assertDatabaseHas('schedule_rules', [
+        'class_group_id' => $this->classId,
+        'subject_id' => $this->subjectId,
+        'weekday' => 4,
+        'start_time' => '15:30:00',
+        'end_time' => '17:30:00',
+        'room_id' => null,
+    ]);
+    $this->assertDatabaseHas('class_sessions', [
+        'class_group_id' => $this->classId,
+        'session_date' => '2026-10-08',
+        'start_time' => '15:30:00',
+        'status' => 'terjadwal',
+    ]);
+});
 
-    $this->followingRedirects()
-        ->post(route('admin.manajemenJadwal.sesi.generate'), [
-            'from_date' => '2026-10-01',
-            'to_date' => '2026-10-31',
-            'preview' => '1',
-        ])
-        ->assertOk()
-        ->assertSee('Simulasi: 5 sesi akan dibuat dari aturan jadwal.')
-        ->assertSee('Belum ada sesi yang disimpan.');
+test('buat aturan dan generate sesi dengan multi mapel', function () {
+    $subjectId2 = DB::table('subjects')->insertGetId([
+        'code' => 'BING',
+        'name' => 'Bahasa Inggris',
+        'created_at' => now(),
+        'updated_at' => now(),
+    ]);
+
+    $this->post(route('admin.manajemenJadwal.aturan.sesi'), [
+        'class_group_id' => $this->classId,
+        'subject_ids' => $this->subjectId.','.$subjectId2,
+        'staff_id' => $this->staffId,
+        'room_id' => null,
+        'weekday' => 4,
+        'start_time' => '15:30',
+        'end_time' => '17:30',
+        'from_date' => '2026-10-01',
+        'to_date' => '2026-10-31',
+    ])->assertRedirect(route('admin.manajemenJadwal', [
+        'tab' => 'sesi',
+        'dari' => '2026-10-01',
+        'sampai' => '2026-10-31',
+    ]));
+
+    // 2 aturan dibuat (1 per mapel), tapi hanya 5 sesi yang tergenerate karena
+    // kedua mapel pakai staff yang sama pada jam yang sama → satunya bentrok.
+    $this->assertDatabaseCount('schedule_rules', 3); // 1 dari setUp + 2 baru
+    $this->assertDatabaseHas('schedule_rules', [
+        'subject_id' => $this->subjectId,
+        'weekday' => 4,
+    ]);
+    $this->assertDatabaseHas('schedule_rules', [
+        'subject_id' => $subjectId2,
+        'weekday' => 4,
+    ]);
+    $this->assertDatabaseCount('class_sessions', 5); // hanya subject pertama
+    $this->assertDatabaseHas('class_sessions', [
+        'class_group_id' => $this->classId,
+        'session_date' => '2026-10-08',
+        'start_time' => '15:30:00',
+        'status' => 'terjadwal',
+    ]);
+});
+
+test('buat aturan dan generate sesi dengan ruang opsional', function () {
+    $this->post(route('admin.manajemenJadwal.aturan.sesi'), [
+        'class_group_id' => $this->classId,
+        'subject_ids' => (string) $this->subjectId,
+        'staff_id' => $this->staffId,
+        'room_id' => $this->roomId,
+        'weekday' => 4,
+        'start_time' => '15:30',
+        'end_time' => '17:30',
+        'from_date' => '2026-10-01',
+        'to_date' => '2026-10-31',
+    ])->assertRedirect(route('admin.manajemenJadwal', [
+        'tab' => 'sesi',
+        'dari' => '2026-10-01',
+        'sampai' => '2026-10-31',
+    ]));
+
+    $this->assertDatabaseHas('schedule_rules', [
+        'room_id' => $this->roomId,
+    ]);
+    $this->assertDatabaseCount('class_sessions', 5);
+});
+
+test('buat aturan tanpa mapel ditolak', function () {
+    $this->post(route('admin.manajemenJadwal.aturan.sesi'), [
+        'class_group_id' => $this->classId,
+        'subject_ids' => '',
+        'staff_id' => $this->staffId,
+        'room_id' => null,
+        'weekday' => 4,
+        'start_time' => '15:30',
+        'end_time' => '17:30',
+        'from_date' => '2026-10-01',
+        'to_date' => '2026-10-31',
+    ])->assertSessionHasErrors('subject_ids');
+});
+
+test('generate dengan week_of_month hanya membuat sesi pada minggu yang dipilih', function () {
+    // Oktober 2026 Kamis: 1 (minggu 1), 8 (minggu 2), 15 (minggu 3), 22 (minggu 4), 29 (minggu 5)
+    $this->post(route('admin.manajemenJadwal.aturan.sesi'), [
+        'class_group_id' => $this->classId,
+        'subject_ids' => (string) $this->subjectId,
+        'week_of_month' => [1, 3],
+        'staff_id' => $this->staffId,
+        'room_id' => null,
+        'weekday' => 4,
+        'start_time' => '15:30',
+        'end_time' => '17:30',
+        'from_date' => '2026-10-01',
+        'to_date' => '2026-10-31',
+    ])->assertRedirect(route('admin.manajemenJadwal', [
+        'tab' => 'sesi',
+        'dari' => '2026-10-01',
+        'sampai' => '2026-10-31',
+    ]));
+
+    // Hanya minggu 1 (01 Okt) dan minggu 3 (15 Okt) = 2 sesi
+    $this->assertDatabaseCount('class_sessions', 2);
+    $this->assertDatabaseHas('class_sessions', [
+        'session_date' => '2026-10-01',
+    ]);
+    $this->assertDatabaseHas('class_sessions', [
+        'session_date' => '2026-10-15',
+    ]);
+    $this->assertDatabaseMissing('class_sessions', [
+        'session_date' => '2026-10-08',
+    ]);
+    $this->assertDatabaseMissing('class_sessions', [
+        'session_date' => '2026-10-22',
+    ]);
+    $this->assertDatabaseMissing('class_sessions', [
+        'session_date' => '2026-10-29',
+    ]);
+
+    $rule = ScheduleRule::where('subject_id', $this->subjectId)
+        ->where('weekday', 4)
+        ->where('week_of_month', '!=', null)
+        ->first();
+    expect($rule)->not->toBeNull();
+    expect($rule->week_of_month)->toBe([1, 3]);
+});
+
+test('generate tanpa week_of_month membuat sesi setiap minggu', function () {
+    // Oktober 2026 Kamis: 1, 8, 15, 22, 29 = 5 sesi
+    $this->post(route('admin.manajemenJadwal.aturan.sesi'), [
+        'class_group_id' => $this->classId,
+        'subject_ids' => (string) $this->subjectId,
+        'staff_id' => $this->staffId,
+        'room_id' => null,
+        'weekday' => 4,
+        'start_time' => '15:30',
+        'end_time' => '17:30',
+        'from_date' => '2026-10-01',
+        'to_date' => '2026-10-31',
+    ])->assertRedirect(route('admin.manajemenJadwal', [
+        'tab' => 'sesi',
+        'dari' => '2026-10-01',
+        'sampai' => '2026-10-31',
+    ]));
+
+    $this->assertDatabaseCount('class_sessions', 5);
+    $this->assertDatabaseHas('class_sessions', [
+        'session_date' => '2026-10-01',
+    ]);
+    $this->assertDatabaseHas('class_sessions', [
+        'session_date' => '2026-10-29',
+    ]);
 });
 
 test('halaman manajemen jadwal tidak bisa dibuka oleh selain admin', function () {
@@ -574,7 +738,7 @@ test('generate tanpa aturan jadwal menjelaskan bahwa aturan harus dibuat dulu', 
         ])
         ->assertOk()
         ->assertSee('Belum ada aturan jadwal mingguan')
-        ->assertSee('Buat Aturan Jadwal');
+        ->assertSee('Buat aturan terlebih dahulu');
 });
 
 test('ringkasan generate menampilkan rincian sesi yang dilewati', function () {
