@@ -103,18 +103,14 @@
 
                 <span class="hidden h-5 w-px bg-line sm:block"></span>
 
-                <button type="button" class="flex shrink-0 items-center gap-2.5 rounded-lg pr-1 text-left transition hover:bg-bark-50"
-                        aria-label="Menu akun Farhan Kamil">
+                <span class="flex shrink-0 items-center gap-2.5 rounded-lg pr-1 text-left">
                     <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-palegold text-[11.5px] font-bold text-espresso"
-                          title="Ust. Farhan Kamil — Branch Director / Admin">
-                        FK
-                    </span>
+                          title="Ust. Farhan Kamil — Branch Director / Admin">FK</span>
                     <span class="hidden leading-tight sm:block">
                         <span class="block whitespace-nowrap text-[12.5px] font-semibold text-ink">Ust. Farhan Kamil</span>
                         <span class="block text-[10.5px] text-muted">Branch Director / Admin</span>
                     </span>
-                    @include('layouts.partials.icon', ['name' => 'chevron-down', 'class' => 'hidden h-3.5 w-3.5 text-bark-400 sm:block'])
-                </button>
+                </span>
             </div>
         </header>
 
