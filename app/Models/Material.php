@@ -69,22 +69,6 @@ class Material extends Model
     }
 
     /**
-     * Label akses berdasarkan flag allow_download dari DB.
-     */
-    public function getAccessLabelAttribute(): string
-    {
-        return $this->allow_download ? 'Boleh Unduh' : 'Hanya Baca';
-    }
-
-    /**
-     * Kelas CSS badge akses berdasarkan flag allow_download dari DB.
-     */
-    public function getAccessClassAttribute(): string
-    {
-        return $this->allow_download ? 'bg-sand text-muted' : 'bg-sandgold text-bronze';
-    }
-
-    /**
      * Tipe berkas (PDF / PPTX / DOCX) dari mime_type berkas terkait.
      */
     public function getFileTypeAttribute(): string

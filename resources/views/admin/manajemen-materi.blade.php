@@ -157,11 +157,7 @@
                                         </p>
                                     </td>
                                     <td class="px-5 py-4">
-                                        <span class="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-bold leading-tight {{ $materiItem->access_class }}">
-                                            @include('layouts.partials.icon', ['name' => 'eye', 'class' => 'h-3.5 w-3.5'])
-                                            {{ $materiItem->access_label }}
-                                        </span>
-                                        <p class="mt-1.5 text-[11px] leading-snug text-muted">
+                                        <p class="text-[11px] font-bold leading-tight {{ $materiItem->status === 'terbit' ? 'text-espresso' : 'text-muted' }}">
                                             {{ $materiItem->status === 'terbit' ? 'Aktif' : 'Draf' }}
                                         </p>
                                     </td>

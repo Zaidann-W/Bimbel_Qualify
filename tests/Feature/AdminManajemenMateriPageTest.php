@@ -87,7 +87,7 @@ test('manajemen materi lists repository files with access mode', function () {
     $response->assertStatus(200);
     $response->assertSee('Bank Soal TPS UTBK SNBT — Penalaran Matematika');
     $response->assertSee('12-IPA-1');
-    $response->assertSee('Boleh Unduh');
+    $response->assertSee('Aktif');
 });
 
 test('form unggah menampilkan pilihan mata pelajaran dan target kelas dari database', function () {
