@@ -28,6 +28,7 @@ class PendaftaranBuatAkunRequest extends FormRequest
             'siswa_phone' => ['nullable', 'string', 'max:20', 'regex:/^[0-9]{8,15}$/'],
             'siswa_password' => ['required', 'string', 'min:8'],
             'siswa_password_confirmation' => ['required', 'string', 'same:siswa_password'],
+            'class_group_id' => ['required', 'integer', 'exists:class_groups,id'],
         ];
     }
 
@@ -51,6 +52,8 @@ class PendaftaranBuatAkunRequest extends FormRequest
             'siswa_password.required' => 'Password siswa wajib diisi.',
             'siswa_password.min' => 'Password siswa minimal 8 karakter.',
             'siswa_password_confirmation.same' => 'Konfirmasi password siswa tidak cocok.',
+            'class_group_id.required' => 'Rombel / kelas siswa wajib dipilih.',
+            'class_group_id.exists' => 'Rombel / kelas yang dipilih tidak tersedia.',
         ];
     }
 }

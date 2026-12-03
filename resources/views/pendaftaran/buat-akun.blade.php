@@ -87,6 +87,23 @@
                                                class="block w-full rounded-lg border border-line bg-white px-4 py-2.5 text-ink focus:border-gold focus:ring-1 focus:ring-gold">
                                     </div>
                                     <div class="space-y-2">
+                                        <label class="block text-[12.5px] font-semibold text-muted">Rombel / Kelas Siswa</label>
+                                        <select name="class_group_id"
+                                               class="block w-full rounded-lg border border-line bg-white px-4 py-2.5 text-ink focus:border-gold focus:ring-1 focus:ring-gold">
+                                            <option value="">-- Pilih Rombel / Kelas --</option>
+                                            @foreach ($classGroups as $kelas)
+                                                <option value="{{ $kelas->id }}"
+                                                        {{ old('class_group_id') == $kelas->id ? 'selected' : '' }}>
+                                                    {{ $kelas->code }}
+                                                    @if ($kelas->academicPeriod)
+                                                        ({{ $kelas->academicPeriod->academic_year }})
+                                                    @endif
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                        <p class="text-[11px] text-muted">Pilih rombel tempat siswa akan mengikuti pembelajaran.</p>
+                                    </div>
+                                    <div class="space-y-2">
                                         <label class="block text-[12.5px] font-semibold text-muted">Password Siswa</label>
                                         <input type="password" name="siswa_password"
                                                class="block w-full rounded-lg border border-line bg-white px-4 py-2.5 text-ink focus:border-gold focus:ring-1 focus:ring-gold">

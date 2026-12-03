@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\PendaftaranBuatAkunRequest;
 use App\Models\Application;
+use App\Models\ClassGroup;
+use App\Models\Enrollment;
 use App\Models\Student;
 use App\Models\User;
 use App\Services\XenditInvoiceService;
@@ -56,6 +58,7 @@ class PendaftaranBuatAkunController extends Controller
 
         return view('pendaftaran.buat-akun', [
             'application' => $application,
+            'classGroups' => ClassGroup::active()->orderBy('code')->get(),
         ]);
     }
 
@@ -144,6 +147,22 @@ class PendaftaranBuatAkunController extends Controller
                 }
             }
 
+            // Tetapkan rombel (kelas) siswa melalui Enrollment agar siswa
+            // sudah tergabung ke rombel tertentu saat akun dibuat, bukan
+            // setelahnya melalui halaman Data Siswa admin.
+            $studentRecord = $application->student;
+            if ($studentRecord) {
+                $studentRecord->enrollments()->where('status', 'aktif')
+                    ->update(['status' => 'pindah', 'ended_on' => now()->toDateString()]);
+
+                Enrollment::create([
+                    'student_id' => $studentRecord->id,
+                    'class_group_id' => (int) $request->validated('class_group_id'),
+                    'started_on' => now()->toDateString(),
+                    'status' => 'aktif',
+                ]);
+            }
+
             $application->update(['accounts_created' => true]);
         });
 
@@ -156,14 +175,20 @@ class PendaftaranBuatAkunController extends Controller
      */
     public function berhasil(string $kode): View|RedirectResponse
     {
-        $application = Application::where('registration_number', $kode)->firstOrFail();
+        $application = Application::where('registration_number', $kode)
+            ->with(['student.enrollments.classGroup'])
+            ->firstOrFail();
 
         if (! $application->accounts_created) {
             return redirect()->route('pendaftaran.buatAkun', $kode);
         }
 
+        $enrollmentAktif = $application->student?->enrollments->firstWhere('status', 'aktif');
+        $rombel = $enrollmentAktif?->classGroup?->code;
+
         return view('pendaftaran.berhasil', [
             'application' => $application,
+            'rombel' => $rombel,
         ]);
     }
 }

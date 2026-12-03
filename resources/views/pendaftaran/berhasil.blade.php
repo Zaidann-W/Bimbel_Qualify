@@ -21,6 +21,20 @@
                         berhasil dibuat.
                     </p>
 
+                    @if ($rombel)
+                        <div class="mb-8 p-4 rounded-xl border border-gold/40 bg-gold/5">
+                            <p class="text-[11px] font-bold uppercase tracking-[0.1em] text-bronze mb-1">Rombel / Kelas Siswa</p>
+                            <p class="text-[15px] font-bold text-ink">{{ $rombel }}</p>
+                            <p class="text-[11px] text-muted mt-1">Siswa sudah tergabung ke rombel ini dan dapat mengikuti jadwal pembelajaran.</p>
+                        </div>
+                    @else
+                        <div class="mb-8 p-4 rounded-xl border border-ember-100 bg-ember-50">
+                            <p class="text-[11px] font-bold uppercase tracking-[0.1em] text-ember-700 mb-1">Rombel / Kelas Siswa</p>
+                            <p class="text-[15px] font-bold text-ember-700">Belum ditetapkan</p>
+                            <p class="text-[11px] text-muted mt-1">Hubungi admin untuk menetapkan rombel siswa melalui halaman Data Siswa.</p>
+                        </div>
+                    @endif
+
                     <div class="mt-8 pt-8 border-t border-line/60">
                         <a href="{{ route('login') }}"
                            class="inline-flex items-center bg-espresso hover:bg-[#3a2515] text-paper font-bold text-[15px] px-6 py-3.5 rounded-xl transition-colors w-full sm:w-auto justify-center">

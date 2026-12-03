@@ -4,6 +4,7 @@ use App\Models\AcademicPeriod;
 use App\Models\AdmissionBatch;
 use App\Models\Application;
 use App\Models\ApplicationStatusHistory;
+use App\Models\ClassGroup;
 use App\Models\Guardian;
 use App\Models\Student;
 use App\Models\StudyShift;
@@ -41,6 +42,17 @@ beforeEach(function () {
         'name' => 'Sesi Sore',
         'starts_at' => '15:30:00',
         'ends_at' => '17:30:00',
+    ]);
+
+    $this->kelas = ClassGroup::create([
+        'academic_period_id' => $this->period->id,
+        'code' => 'SMP-7-A',
+        'education_level' => 'SMP',
+        'grade' => '7',
+        'major' => null,
+        'curriculum' => null,
+        'capacity' => 30,
+        'status' => 'aktif',
     ]);
 });
 
@@ -345,6 +357,15 @@ test('account creation creates ortu and siswa users with correct roles', functio
         'payment_status' => 'lunas',
     ]);
 
+    // Buat data siswa induk agar ada student_id yang dapat ditetapkan rombelnya.
+    $student = Student::create([
+        'full_name' => 'Budi Santoso',
+        'education_level' => 'SMP',
+        'school_grade' => '7',
+        'status' => 'aktif',
+    ]);
+    $app->update(['student_id' => $student->id]);
+
     $this->post(route('pendaftaran.buatAkun.simpan', $app->registration_number), [
         'ortu_name' => 'Siti Aminah',
         'ortu_email' => 'ortu@example.com',
@@ -355,6 +376,7 @@ test('account creation creates ortu and siswa users with correct roles', functio
         'siswa_email' => 'siswa@example.com',
         'siswa_password' => 'rahasia123',
         'siswa_password_confirmation' => 'rahasia123',
+        'class_group_id' => $this->kelas->id,
     ])->assertRedirect(route('pendaftaran.berhasil', $app->registration_number))
         ->assertSessionHas('success');
 
@@ -371,6 +393,10 @@ test('account creation creates ortu and siswa users with correct roles', functio
 
     $app->refresh();
     expect($app->accounts_created)->toBeTrue();
+
+    $student->refresh();
+    expect($student->enrollments()->where('status', 'aktif')->exists())->toBeTrue();
+    expect($student->enrollments()->where('status', 'aktif')->value('class_group_id'))->toBe($this->kelas->id);
 });
 
 test('pembuatan akun menautkan user orang tua ke data wali siswa', function () {
@@ -399,6 +425,7 @@ test('pembuatan akun menautkan user orang tua ke data wali siswa', function () {
         'siswa_email' => 'siswa@example.com',
         'siswa_password' => 'rahasia123',
         'siswa_password_confirmation' => 'rahasia123',
+        'class_group_id' => $this->kelas->id,
     ])->assertRedirect(route('pendaftaran.berhasil', $app->registration_number));
 
     $ortu = User::where('email', 'ortu@example.com')->firstOrFail();

@@ -454,6 +454,50 @@
                 </div>
             </section>
 
+            <?php /*  Rombel / Kelas */ ?>
+            <section class="rounded-2xl border border-line bg-white p-5">
+                <header class="flex min-w-0 items-start gap-3">
+                    <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-sandgold text-bronze">
+                        @include('layouts.partials.icon', ['name' => 'layout-grid', 'class' => 'h-4.5 w-4.5'])
+                    </span>
+                    <div class="min-w-0">
+                        <h2 class="text-[15px] font-bold leading-snug text-ink">Rombel / Kelas Siswa</h2>
+                        <p class="mt-0.5 text-[11.5px] leading-snug text-muted">Penetapan rombel tempat siswa mengikuti pembelajaran</p>
+                    </div>
+                </header>
+
+                <div class="mt-4 rounded-xl border border-line bg-cream px-3.5 py-3">
+                    <div class="flex items-start justify-between gap-3">
+                        <p class="min-w-0 text-[11.5px] font-medium leading-snug text-muted">Rombel Terkait</p>
+                        <span class="shrink-0 rounded-md px-2 py-1 text-[10px] font-bold leading-none
+                            @php
+                                $rombelAdmin = $pendaftar->student?->enrollments->firstWhere('status', 'aktif')?->classGroup?->code;
+                                echo $rombelAdmin ? 'bg-emerald-50 text-emerald-600' : 'bg-sandgold text-bronze';
+                            @endphp
+                        >
+                            @php echo $rombelAdmin ?: 'Belum ditentukan'; @endphp
+                        </span>
+                    </div>
+                    @if (!$rombelAdmin)
+                        <p class="mt-2 text-[11px] leading-snug text-muted">
+                            Siswa belum tergabung ke rombel apa pun. Tetapkan melalui
+                            @if ($pendaftar->student)
+                                <a href="{{ route('admin.dataSiswa.edit', $pendaftar->student) }}"
+                                   class="font-semibold text-espresso hover:underline">Data Siswa</a>
+                            @else
+                                <span class="font-semibold text-espresso">Data Siswa</span>
+                            @endif
+                            atau tunggu sampai wali menyelesaikan pembuatan akun.
+                        </p>
+                    @else
+                        <p class="mt-2 text-[11px] leading-snug text-muted">
+                            Siswa sudah terdaftar aktif di rombel
+                            <strong>{{ $rombelAdmin }}</strong>.
+                        </p>
+                    @endif
+                </div>
+            </section>
+
         </div>
     </div>
 </div>
