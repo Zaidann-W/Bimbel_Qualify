@@ -12,8 +12,8 @@
                     <li>
                         <a
                             href="{{ url('/#beranda') }}"
-                            class="block px-5 py-2.5 rounded-full text-[15px] font-semibold bg-paper text-ink shadow-[0_1px_3px_rgba(42,26,14,0.10)]"
-                            aria-current="page"
+                            class="block px-5 py-2.5 rounded-full text-[15px] font-semibold {{ request()->routeIs('home') ? 'bg-paper text-ink shadow-[0_1px_3px_rgba(42,26,14,0.10)]' : 'text-ink/75 hover:text-ink transition-colors' }}"
+                            {{ request()->routeIs('home') ? 'aria-current="page"' : '' }}
                         >
                             Beranda
                         </a>
@@ -53,7 +53,8 @@
                     <li>
                         <a
                             href="{{ route('cek.status') }}"
-                            class="block px-5 py-2.5 rounded-full text-[15px] font-medium text-ink/75 hover:text-ink transition-colors"
+                            class="block px-5 py-2.5 rounded-full text-[15px] font-medium {{ request()->routeIs('cek.status') ? 'bg-paper text-ink shadow-[0_1px_3px_rgba(42,26,14,0.10)]' : 'text-ink/75 hover:text-ink transition-colors' }}"
+                            {{ request()->routeIs('cek.status') ? 'aria-current="page"' : '' }}
                         >
                             Cek Status Pendaftaran
                         </a>
@@ -91,12 +92,12 @@
     {{-- Menu mobile --}}
     <div id="mobile-menu" class="hidden lg:hidden border-t border-line bg-paper">
         <nav class="mx-auto max-w-[1400px] px-6 py-5 flex flex-col gap-1" aria-label="Navigasi seluler">
-            <a href="{{ url('/#beranda') }}" class="py-2.5 text-[15px] font-semibold text-ink">Beranda</a>
+            <a href="{{ url('/#beranda') }}" class="py-2.5 text-[15px] {{ request()->routeIs('home') ? 'font-semibold text-ink' : 'text-muted hover:text-ink transition-colors' }}">Beranda</a>
             <a href="{{ url('/#tentang-kami') }}" class="py-2.5 text-[15px] text-muted hover:text-ink">Tentang Kami</a>
             <a href="{{ url('/#keunggulan') }}" class="py-2.5 text-[15px] text-muted hover:text-ink">Keunggulan</a>
             <a href="{{ url('/#testimoni') }}" class="py-2.5 text-[15px] text-muted hover:text-ink">Testimoni</a>
             <a href="{{ url('/#informasi-kelulusan') }}" class="py-2.5 text-[15px] text-muted hover:text-ink">Informasi Kelulusan</a>
-            <a href="{{ route('cek.status') }}" class="py-2.5 text-[15px] text-muted hover:text-ink">Cek Status Pendaftaran</a>
+            <a href="{{ route('cek.status') }}" class="py-2.5 text-[15px] {{ request()->routeIs('cek.status') ? 'font-semibold text-ink' : 'text-muted hover:text-ink transition-colors' }}">Cek Status Pendaftaran</a>
             <div class="mt-3 flex items-center gap-4">
                 <a href="{{ route('login') }}" class="text-[15px] font-semibold text-ink">Masuk / Login</a>
                 <a href="{{ route('registrasi') }}" class="inline-flex items-center bg-gold text-espresso font-bold text-[15px] px-5 py-3 rounded-xl">
