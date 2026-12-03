@@ -26,6 +26,26 @@ class PilihanPendaftaranService
     ];
 
     /**
+     * Harga paket pendaftaran per jenjang (dalam rupiah).
+     * Dipakai saat generate invoice Xendit agar nominal sesuai paket yang dipilih.
+     *
+     * @var array<string, int>
+     */
+    public const PAKET_HARGA = [
+        'sd' => 650000,
+        'smp' => 850000,
+        'sma' => 1150000,
+    ];
+
+    /**
+     * Harga paket pendaftaran untuk kunci paket tertentu, fallback ke default bila tidak dikenali.
+     */
+    public static function biayaPaket(?string $paket): int
+    {
+        return self::PAKET_HARGA[$paket ?? ''] ?? self::PAKET_HARGA['sma'];
+    }
+
+    /**
      * Kunci sesi belajar pada formulir pendaftaran.
      *
      * @var array<string, string>

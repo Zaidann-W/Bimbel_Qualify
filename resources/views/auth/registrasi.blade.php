@@ -114,6 +114,7 @@
             >
                 {{-- Honeypot anti-spam: bot-isian akan mengisi field ini, manusia akan melewati --}}
                 <input type="text" name="anti_spam_honeypot" class="hidden" autocomplete="off">
+                <input type="hidden" name="paket" value="{{ $paketDipilih ?? '' }}">
                 <div class="space-y-6 min-w-0">
                     {{-- Bagian 1 — Data calon siswa --}}
                     <section class="bg-paper border border-line/60 rounded-[24px] p-6 sm:p-8 shadow-[0_10px_30px_-22px_rgba(42,26,14,0.35)]">

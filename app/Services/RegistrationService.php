@@ -62,6 +62,8 @@ class RegistrationService
                 'guardian_phone' => $validated['wa_wali'],
                 'group_wa' => $validated['wa_grup'],
                 'study_shift_id' => $this->mapSesiToStudyShiftId($validated['sesi']),
+                'paket' => $validated['paket'] ?? null,
+                'biaya_paket' => $validated['paket'] ? PilihanPendaftaranService::biayaPaket($validated['paket']) : null,
             ];
 
             // Check for NISN if provided

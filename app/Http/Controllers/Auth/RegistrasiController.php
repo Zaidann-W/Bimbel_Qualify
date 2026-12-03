@@ -23,6 +23,7 @@ class RegistrasiController extends Controller
         $gelombangAktif = AdmissionBatch::current();
         $gelombangBerikutnya = AdmissionBatch::next();
         $tahunMulai = AcademicPeriod::currentYearStart();
+        $paketDipilih = request()->query('paket');
 
         return view('auth.registrasi', [
             'gelombangAktif' => $gelombangAktif,
@@ -33,6 +34,7 @@ class RegistrasiController extends Controller
             'pesanPendaftaranTutup' => RegistrasiRequest::PESAN_PENDAFTARAN_TUTUP,
             'kelasOptions' => PilihanPendaftaranService::opsiKelas(),
             'sesiOptions' => PilihanPendaftaranService::opsiSesi(),
+            'paketDipilih' => $paketDipilih,
         ]);
     }
 

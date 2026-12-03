@@ -46,6 +46,7 @@ class RegistrasiRequest extends FormRequest
             'wa_wali' => ['required', 'string', 'regex:/^[0-9]{8,15}$/'],
             'wa_grup' => ['required', 'string', 'regex:/^[0-9]{8,15}$/'],
             'sesi' => ['required'],
+            'paket' => ['nullable', 'string', 'in:sd,smp,sma'],
             'setuju' => ['required', 'boolean'],
         ];
     }
@@ -106,6 +107,7 @@ class RegistrasiRequest extends FormRequest
             'wa_wali' => $this->validated('wa_wali'),
             'wa_grup' => $this->validated('wa_grup'),
             'sesi' => $this->validated('sesi'),
+            'paket' => $this->validated('paket'),
             'setuju' => $this->boolean('setuju'),
         ];
     }

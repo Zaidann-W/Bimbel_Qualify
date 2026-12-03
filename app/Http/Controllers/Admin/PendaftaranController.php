@@ -273,8 +273,13 @@ class PendaftaranController extends Controller
             ]);
         }
 
-        // Ambil nominal biaya pendaftaran dari pengaturan, fallback default.
-        $amount = (float) (WebsiteSetting::where('key', 'biaya_pendaftaran')->value('value') ?? 500000);
+        // Nominal paket yang dipilih pendaftar saat daftar; fallback ke pengaturan
+        // biaya_pendaftaran bila tidak tersedia, lalu ke default 500000.
+        $amount = (float) (
+            $application->biaya_paket
+            ?? WebsiteSetting::where('key', 'biaya_pendaftaran')->value('value')
+            ?? 500000
+        );
 
         $externalId = 'REG-'.$application->registration_number.'-'.Str::random(8);
 

@@ -60,7 +60,7 @@
                         <span class="font-medium text-[13.5px] text-muted">/bulan</span>
                     </p>
                     <a
-                        href="{{ route('registrasi') }}"
+                        href="{{ route('registrasi', ['paket' => 'sd']) }}"
                         class="mt-5 flex w-full items-center justify-center bg-sand px-6 py-3.5 rounded-xl font-bold text-[15px] text-ink transition-colors hover:bg-line"
                     >
                         Pilih Paket SD
@@ -116,7 +116,7 @@
                         <span class="font-medium text-[13.5px] text-muted">/bulan</span>
                     </p>
                     <a
-                        href="{{ route('registrasi') }}"
+                        href="{{ route('registrasi', ['paket' => 'smp']) }}"
                         class="mt-5 flex w-full items-center justify-center bg-sand px-6 py-3.5 rounded-xl font-bold text-[15px] text-ink transition-colors hover:bg-line"
                     >
                         Pilih Paket SMP
@@ -173,7 +173,7 @@
                         <span class="font-medium text-[13.5px] text-muted">/bulan</span>
                     </p>
                     <a
-                        href="{{ route('registrasi') }}"
+                        href="{{ route('registrasi', ['paket' => 'sma']) }}"
                         class="mt-5 flex w-full items-center justify-center gap-2 bg-gold px-6 py-3.5 rounded-xl font-bold text-[15px] text-espresso transition-colors hover:bg-[#ecab20]"
                     >
                         Daftar Program SMA Sekarang

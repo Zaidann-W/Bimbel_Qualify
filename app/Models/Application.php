@@ -33,6 +33,8 @@ class Application extends Model
         'guardian_phone',
         'group_wa',
         'study_shift_id',
+        'paket',
+        'biaya_paket',
         'status',
         'status_reason',
         'submitted_at',
