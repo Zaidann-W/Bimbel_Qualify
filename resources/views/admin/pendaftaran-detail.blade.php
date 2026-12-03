@@ -80,11 +80,6 @@
                 <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-gold"></span>
                 {{ $batch ? $batch->name : '-' }} {{ $batch ? 'Gelombang ' . $batch->wave_number : '' }}
             </span>
-            <button type="button"
-                    class="inline-flex items-center gap-2 rounded-lg border border-line bg-white px-3.5 py-2.5 text-[12.5px] font-semibold text-espresso transition hover:bg-sand">
-                @include('layouts.partials.icon', ['name' => 'printer', 'class' => 'h-4 w-4 text-bronze'])
-                Cetak Berkas
-            </button>
         </div>
     </div>
 
