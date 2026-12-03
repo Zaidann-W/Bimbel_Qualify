@@ -98,7 +98,7 @@
         </section>
 
         <div class="flex flex-wrap items-center justify-end gap-2.5">
-            <a href="{{ route('admin.kelas') }}"
+            <a href="{{ url()->previous() ?: route('admin.kelas') }}"
                class="rounded-lg border border-line bg-white px-4 py-2.5 text-[13px] font-semibold text-espresso transition hover:bg-sand">
                 Batal
             </a>
