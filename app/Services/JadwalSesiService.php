@@ -109,6 +109,7 @@ class JadwalSesiService
                         'session_date' => $tanggal->toDateString(),
                         'start_time' => $rule->start_time,
                         'end_time' => $rule->end_time,
+                        'topic' => $rule->topic,
                         'status' => 'terjadwal',
                     ]);
 

@@ -22,6 +22,7 @@ class ScheduleRule extends Model
         'weekday',
         'start_time',
         'end_time',
+        'topic',
     ];
 
     public function classGroup(): BelongsTo

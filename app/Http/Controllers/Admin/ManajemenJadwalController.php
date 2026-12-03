@@ -374,6 +374,7 @@ class ManajemenJadwalController extends Controller
             'weekday' => ['required', 'integer', 'between:1,7'],
             'start_time' => ['required', 'date_format:H:i'],
             'end_time' => ['required', 'date_format:H:i', 'after:start_time'],
+            'topic' => ['nullable', 'string', 'max:255'],
         ], [
             'end_time.after' => 'Jam selesai harus lebih besar dari jam mulai.',
         ]);

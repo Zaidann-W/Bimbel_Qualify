@@ -106,6 +106,10 @@
                     <span class="{{ $labelClass }}">Jam Selesai *</span>
                     <input type="time" name="end_time" value="{{ $nilai('end_time', $scheduleRule->end_time ? substr($scheduleRule->end_time, 0, 5) : '17:30') }}" required class="{{ $inputClass }}">
                 </label>
+                <label class="block sm:col-span-2">
+                    <span class="{{ $labelClass }}">Topik Pertemuan</span>
+                    <input type="text" name="topic" value="{{ $nilai('topic', $scheduleRule->topic) }}" maxlength="255" placeholder="Contoh: Anatomi Tubuh" class="{{ $inputClass }}">
+                </label>
             </div>
         </section>
 

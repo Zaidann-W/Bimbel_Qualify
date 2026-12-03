@@ -17,6 +17,7 @@ class StudySession extends Model
     protected $fillable = [
         'title',
         'description',
+        'topic',
         'category_badge',
         'session_number',
         'total_sessions',

@@ -398,11 +398,6 @@
                         @include('layouts.partials.icon', ['name' => 'refresh', 'class' => 'h-4 w-4 text-gold'])
                         Generate Sesi
                     </button>
-                    <button type="submit" name="preview" value="1"
-                            class="inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-white px-5 py-2.5 text-[13px] font-semibold text-espresso transition hover:bg-sand">
-                        @include('layouts.partials.icon', ['name' => 'eye', 'class' => 'h-4 w-4 text-bronze'])
-                        Simulasi Dulu
-                    </button>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2 sm:col-span-2 lg:col-span-4">
