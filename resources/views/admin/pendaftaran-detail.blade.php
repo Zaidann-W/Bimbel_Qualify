@@ -78,7 +78,7 @@
         <div class="flex flex-wrap items-center gap-2.5">
             <span class="inline-flex items-center gap-2 rounded-full bg-white px-3 py-2 text-[11.5px] font-semibold leading-none text-muted ring-1 ring-line">
                 <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-gold"></span>
-                {{ $batch ? $batch->name : '-' }} {{ $batch ? 'Gelombang ' . $batch->wave_number : '' }}
+                {{ $batch ? $batch->name : '-' }} {{ $bahapus tch ? 'Gelombang ' . $batch->wave_number : '' }}
             </span>
         </div>
     </div>
