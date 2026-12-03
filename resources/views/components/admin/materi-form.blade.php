@@ -154,19 +154,6 @@
             @endif
         </div>
 
-        {{-- Hak akses --}}
-        <div class="md:col-span-3">
-            <label for="materi-akses" class="block text-[12px] font-bold leading-snug text-ink">Hak Akses Siswa</label>
-            <div class="mt-2">
-                <input type="hidden" name="akses" value="0">
-                <label class="flex cursor-pointer items-center gap-2">
-                    <input type="checkbox" id="materi-akses" name="akses" value="1" @checked($aksesTerpilih)
-                           class="rounded border-bark-300 text-espresso focus:ring-gold">
-                    <span class="text-[13px] text-ink">Boleh diunduh siswa</span>
-                </label>
-            </div>
-        </div>
-
         {{-- Aksi --}}
         <div class="flex flex-col gap-3 md:col-span-12 sm:flex-row sm:items-center sm:justify-end">
             {{ $slot }}

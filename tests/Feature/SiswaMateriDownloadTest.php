@@ -84,42 +84,49 @@ beforeEach(function () {
     $this->materi->classGroups()->attach($this->kelas->id);
 });
 
-test('siswa dapat mengunduh modul yang mengizinkan unduhan', function () {
+test('siswa dapat membuka modul secara inline tanpa paksa unduhan', function () {
     $response = $this->get(route('siswa.materi.unduh', $this->materi));
 
     $response->assertStatus(200);
-    $response->assertDownload('modul-08.pdf');
+    $this->assertStringStartsWith('inline', $response->headers->get('Content-Disposition'));
 });
 
-test('siswa tidak dapat mengunduh modul yang hanya dibaca', function () {
+test('siswa dapat membuka modul meskipun ditandai hanya baca, tanpa paksa unduhan', function () {
     $this->materi->update(['allow_download' => false]);
 
-    $this->get(route('siswa.materi.unduh', $this->materi))->assertForbidden();
+    $response = $this->get(route('siswa.materi.unduh', $this->materi));
+
+    $response->assertStatus(200);
+    $this->assertStringStartsWith('inline', $response->headers->get('Content-Disposition'));
 });
 
-test('siswa dari kelas lain tidak dapat mengunduh modul', function () {
+test('siswa dari kelas lain tidak dapat membuka modul', function () {
     $this->materi->classGroups()->sync([$this->kelasLain->id]);
 
     $this->get(route('siswa.materi.unduh', $this->materi))->assertForbidden();
 });
 
-test('modul berstatus draf tidak dapat diunduh siswa', function () {
+test('modul berstatus draf tidak dapat dibuka siswa', function () {
     $this->materi->update(['status' => 'draf']);
 
     $this->get(route('siswa.materi.unduh', $this->materi))->assertNotFound();
 });
 
-test('halaman materi siswa menampilkan aksi sesuai hak akses', function () {
+test('halaman materi siswa selalu menampilkan aksi buka, tanpa opsi unduhan', function () {
     $this->get(route('siswa.materi'))
         ->assertStatus(200)
-        ->assertSee(route('siswa.materi.unduh', $this->materi), false)
-        ->assertSee('Unduh Modul');
+        ->assertSee(route('siswa.materi.unduh', $this->materi))
+        ->assertSee('Buka Materi')
+        ->assertDontSee('Unduh Modul')
+        ->assertDontSee('Hanya Baca');
 
     $this->materi->update(['allow_download' => false]);
 
     $this->get(route('siswa.materi'))
         ->assertStatus(200)
-        ->assertSee('Hanya Baca');
+        ->assertSee('Buka Materi')
+        ->assertDontSee('Unduh Modul')
+        ->assertDontSee('Hanya Baca');
 });
 
 test('siswa tanpa kelas aktif tidak melihat modul kelas lain', function () {

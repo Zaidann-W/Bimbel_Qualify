@@ -44,7 +44,7 @@ class StudentController extends Controller
     }
 
     /**
-     * Unduh berkas modul sesuai hak akses siswa pada materi tersebut.
+     * Buka berkas modul secara inline (tanpa paksa unduhan) sesuai hak akses siswa pada materi tersebut.
      */
     public function unduhMateri(Request $request, Material $materi): StreamedResponse
     {
@@ -63,12 +63,6 @@ class StudentController extends Controller
             'Materi ini tidak ditujukan untuk kelasmu.'
         );
 
-        abort_unless(
-            $materi->allow_download,
-            403,
-            'Materi ini hanya dapat dibaca secara online.'
-        );
-
         $file = $materi->file;
 
         abort_if(
@@ -77,7 +71,7 @@ class StudentController extends Controller
             'Berkas modul tidak ditemukan.'
         );
 
-        return Storage::disk('local')->download($file->path, $file->original_name);
+        return Storage::disk('local')->response($file->path, $file->original_name);
     }
 
     public function qualifix(Request $request): View

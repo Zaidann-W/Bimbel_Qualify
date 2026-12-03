@@ -59,11 +59,6 @@
             </header>
 
             <x-admin.materi-form :subjects="$subjects" :kelas="$kelas">
-                <button type="submit" name="status" value="draf"
-                        class="inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-white px-5 py-3 text-[13px] font-semibold text-espresso transition hover:bg-sand">
-                    @include('layouts.partials.icon', ['name' => 'save', 'class' => 'h-4 w-4 text-bronze'])
-                    Simpan Draf
-                </button>
                 <button type="submit" name="status" value="terbit"
                         class="inline-flex items-center justify-center gap-2 rounded-xl bg-espresso px-5 py-3 text-[13px] font-semibold text-white transition hover:bg-bark-800">
                     @include('layouts.partials.icon', ['name' => 'upload', 'class' => 'h-4 w-4 text-gold'])
