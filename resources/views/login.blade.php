@@ -37,8 +37,14 @@
 
                 {{-- Server-side error message (rate limit, inactive account, dll) --}}
                 @if ($errors->any())
-                    <div class="mt-4 p-4 rounded-xl bg-ember-50 border border-ember-200 text-ember-700 text-[14px] text-center" role="alert">
+                    <div class="mt-4 p-4 rounded-xl bg-ember-50 border border-ember-200 text-ember-700 text-[14px] text-center" role="alert" id="login-error">
                         {{ $errors->first() }}
+                        @if (session('lockout_until'))
+                            <div class="mt-2 text-[14px] font-bold text-ember-700" aria-live="polite">
+                                Tunggu kembali dalam
+                                <span id="countdown-display" data-lockout-until="{{ session('lockout_until') }}">0</span> detik
+                            </div>
+                        @endif
                     </div>
                 @endif
 
@@ -49,7 +55,7 @@
                     </div>
                 @endif
 
-                <form id="form-masuk" action="{{ route('login.simpan') }}" method="POST" novalidate class="mt-7">
+                <form id="form-masuk" action="{{ route('login.simpan') }}" method="POST" novalidate class="mt-7" @if (session('lockout_until')) data-lockout-until="{{ session('lockout_until') }}" @endif>
                     @csrf
 
                     <div data-field>
@@ -260,8 +266,60 @@
                 }
             });
 
+            // Hitungan mundur real-time saat terkena batas percobaan login (rate limit)
+            var lockoutUntil = form ? parseInt(form.getAttribute('data-lockout-until') || '0', 10) : 0;
+            var countdownDisplay = document.getElementById('countdown-display');
+            var formControls = form ? Array.prototype.slice.call(form.querySelectorAll('input, button, select')) : [];
+            var countdownTimer = null;
+
+            if (lockoutUntil > 0) {
+                formControls.forEach(function (kontrol) {
+                    kontrol.disabled = true;
+                });
+
+                function perbaruiHitunganMundur() {
+                    var sisa = Math.ceil((lockoutUntil * 1000 - Date.now()) / 1000);
+
+                    if (sisa <= 0) {
+                        sisa = 0;
+                        formControls.forEach(function (kontrol) {
+                            kontrol.disabled = false;
+                        });
+
+                        if (countdownDisplay) {
+                            countdownDisplay.textContent = '0';
+                        }
+
+                        if (countdownTimer) {
+                            clearInterval(countdownTimer);
+                            countdownTimer = null;
+                        }
+
+                        var errorBanner = document.getElementById('login-error');
+                        if (errorBanner) {
+                            errorBanner.classList.add('hidden');
+                        }
+
+                        return;
+                    }
+
+                    if (countdownDisplay) {
+                        countdownDisplay.textContent = sisa;
+                    }
+                }
+
+                perbaruiHitunganMundur();
+                countdownTimer = setInterval(perbaruiHitunganMundur, 1000);
+            }
+
             form.addEventListener('submit', function (event) {
                 var pertamaInvalid = null;
+
+                // Blokir pengiriman saat masih dalam masa penahanan rate limit
+                if (lockoutUntil > 0 && Date.now() < lockoutUntil * 1000) {
+                    event.preventDefault();
+                    return;
+                }
 
                 wajib.forEach(function (kontrol) {
                     var oke = valid(kontrol);

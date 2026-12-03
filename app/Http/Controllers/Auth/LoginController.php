@@ -41,9 +41,12 @@ class LoginController extends Controller
         if (RateLimiter::tooManyAttempts($limiterKey, 5)) {
             $seconds = RateLimiter::availableIn($limiterKey);
 
-            throw ValidationException::withMessages([
-                'email' => 'Terlalu banyak percobaan login. Silakan coba lagi dalam '.$seconds.' detik.',
-            ]);
+            return back()
+                ->withInput()
+                ->withErrors([
+                    'email' => 'Terlalu banyak percobaan login. Silakan coba lagi dalam '.$seconds.' detik.',
+                ])
+                ->with('lockout_until', now()->addSeconds($seconds)->timestamp);
         }
 
         // Cek kredensial - gunakan Auth::attempt yang sudah handle hash
