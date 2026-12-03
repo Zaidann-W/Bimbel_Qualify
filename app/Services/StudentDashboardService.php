@@ -294,6 +294,7 @@ class StudentDashboardService
         $tanggal = Carbon::parse($sesi->session_date);
 
         return [
+            'id' => $sesi->id,
             'hari' => Str::upper(substr($tanggal->locale('id')->translatedFormat('l'), 0, 3)),
             'tgl' => $tanggal->format('j'),
             'mapel' => $sesi->subject?->name ?? 'Mata Pelajaran',
