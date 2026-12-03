@@ -55,7 +55,7 @@
                     </li>
                     <li class="flex gap-3 items-center">
                         @include('partials.icon', ['name' => 'phone', 'size' => 17, 'class' => 'shrink-0 text-ink/60'])
-                        <a href="tel:+622178904321" class="hover:text-ink transition-colors">(021) 7890–4321</a>
+                        <a href="https://wa.me/6282228882205" class="hover:text-ink transition-colors">082228882205</a>
                     </li>
                     <li class="flex gap-3 items-center">
                         @include('partials.icon', ['name' => 'mail', 'size' => 17, 'class' => 'shrink-0 text-ink/60'])
