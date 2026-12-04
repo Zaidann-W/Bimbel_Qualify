@@ -63,7 +63,7 @@
         <div>
             <h2 class="text-[14.5px] font-bold text-ink">Generate Sesi Tahunan per Hari</h2>
             <p class="mt-1 text-[12.5px] leading-relaxed text-muted">
-                Pilih hari, rombel, tentor, dan 2 mata pelajaran. Sesi sore (16.30-18.00) dengan
+                Pilih hari, rombel, tentor, dan 2 mata pelajaran. Sesi sore (16.00-18.30) dengan
                 mata pelajaran pertama dan sesi malam (18.30-20.00) dengan mata pelajaran kedua
                 akan dibuat untuk seluruh tanggal hari yang dipilih dalam kurun 1 tahun ke depan.
             </p>
@@ -99,7 +99,7 @@
         </label>
 
         <label class="block">
-            <span class="text-[12px] font-bold uppercase tracking-[0.12em] text-muted">Mata Pelajaran Sesi Sore (16.30-18.00) *</span>
+            <span class="text-[12px] font-bold uppercase tracking-[0.12em] text-muted">Mata Pelajaran Sesi Sore (16.00-18.30) *</span>
             <select name="subject_sore_id" required class="w-full rounded-lg border border-line bg-white px-3 py-2.5 text-[12.5px] text-ink focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30">
                 <option value="">Pilih mata pelajaran</option>
                 @foreach ($mapel as $item)

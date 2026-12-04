@@ -24,8 +24,8 @@ class RegistrationSupportSeeder extends Seeder
 
         // 1. Study shifts: Sesi Sore and Sesi Malam
         StudyShift::firstOrCreate(['name' => 'Sesi Sore'], [
-            'starts_at' => '16:30:00',
-            'ends_at' => '18:00:00',
+            'starts_at' => '16:00:00',
+            'ends_at' => '18:30:00',
         ]);
 
         StudyShift::firstOrCreate(['name' => 'Sesi Malam'], [

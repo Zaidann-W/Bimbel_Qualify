@@ -110,8 +110,8 @@ class AbsensiJadwalController extends Controller
             'study_shift_id' => $shiftSore?->id,
             'weekday' => $validated['weekday'],
             'week_of_month' => null,
-            'start_time' => '16:30:00',
-            'end_time' => '18:00:00',
+            'start_time' => '16:00:00',
+            'end_time' => '18:30:00',
             'topic' => null,
         ])->load(['classGroup', 'staff', 'room']));
 

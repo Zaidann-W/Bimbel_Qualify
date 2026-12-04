@@ -22,7 +22,7 @@ class ManajemenJadwalController extends Controller
     /**
      * Rentang maksimum satu proses generate sesi, dalam hari.
      */
-    private const MAKS_RENTANG_GENERATE = 92;
+    private const MAKS_RENTANG_GENERATE = 365;
 
     /**
      * Tampilkan modul manajemen jadwal: aturan mingguan dan sesi terjadwal.
@@ -171,8 +171,8 @@ class ManajemenJadwalController extends Controller
             'staff_id' => ['required', 'exists:staff_profiles,id'],
             'room_id' => ['nullable', 'exists:rooms,id'],
             'weekday' => ['required', 'integer', 'between:1,7'],
-            'start_time' => ['required', 'date_format:H:i'],
-            'end_time' => ['required', 'date_format:H:i', 'after:start_time'],
+            'start_time' => ['nullable', 'date_format:H:i'],
+            'end_time' => ['nullable', 'date_format:H:i', 'after:start_time'],
             'from_date' => ['required', 'date'],
             'to_date' => ['required', 'date', 'after_or_equal:from_date'],
             'topic' => ['nullable', 'string', 'max:255'],
@@ -200,6 +200,10 @@ class ManajemenJadwalController extends Controller
 
         $weekOfMonth = $validated['week_of_month'] ?? null;
 
+        // Default waktu sesi jika tidak diinput (jadwal harian standar).
+        $startTime = $validated['start_time'] ?? '16:00';
+        $endTime = $validated['end_time'] ?? '18:30';
+
         $dari = Carbon::parse($validated['from_date'])->startOfDay();
         $sampai = Carbon::parse($validated['to_date'])->endOfDay();
 
@@ -207,8 +211,8 @@ class ManajemenJadwalController extends Controller
             return back()
                 ->withInput()
                 ->withErrors([
-                    'to_date' => 'Rentang generate maksimal '.self::MAKS_RENTANG_GENERATE.' hari (1 kuartal). '
-                        .'pecah jadwalnya menjadi beberapa periode.',
+                    'to_date' => 'Rentang generate maksimal '.self::MAKS_RENTANG_GENERATE.' hari (1 tahun). '
+                        .'pecah jadwalnya menjadi beberapa periode bila melebihi batas.',
                 ]);
         }
 
@@ -222,8 +226,8 @@ class ManajemenJadwalController extends Controller
                 'room_id' => $validated['room_id'] ?? null,
                 'weekday' => $validated['weekday'],
                 'week_of_month' => $weekOfMonth,
-                'start_time' => $validated['start_time'].':00',
-                'end_time' => $validated['end_time'].':00',
+                'start_time' => $startTime.':00',
+                'end_time' => $endTime.':00',
                 'topic' => $validated['topic'] ?? null,
             ]);
 
