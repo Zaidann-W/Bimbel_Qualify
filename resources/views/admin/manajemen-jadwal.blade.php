@@ -69,7 +69,9 @@
     @endif
 
     {{-- Ringkasan hasil generate sesi --}}
-    @php($ringkasan = session('generate'))
+    @php
+        $ringkasan = session('generate')
+    @endphp
     @if ($ringkasan)
         <section @class([
             'rounded-2xl border px-4 py-4',
@@ -501,45 +503,44 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @forelse ($sesi as $item)
+                        {{-- Setiap sesi satu baris --}}
+                        @forelse ($sesi->getCollection() as $itemSesi)
                             <tr class="border-t border-line odd:bg-white even:bg-shell">
                                 <td class="px-5 py-4">
-                                    <span class="text-[12.5px] font-bold text-ink">{{ $item->tanggal->locale('id')->translatedFormat('l, d M Y') }}</span>
+                                    <span class="text-[12.5px] font-bold text-ink">{{ \Illuminate\Support\Carbon::parse($itemSesi->session_date)->locale('id')->translatedFormat('l, d M Y') }}</span>
                                 </td>
-                                <td class="px-5 py-4 text-[12.5px] font-bold tabular-nums text-ink">{{ substr($item->start_time, 0, 5) }} - {{ substr($item->end_time, 0, 5) }}</td>
+                                <td class="px-5 py-4 text-[12px] font-bold tabular-nums text-ink">
+                                    {{ substr((string) $itemSesi->start_time, 0, 5) }} - {{ substr((string) $itemSesi->end_time, 0, 5) }}
+                                </td>
                                 <td class="px-5 py-4">
-                                    <span class="inline-flex rounded-md border border-line bg-white px-2 py-1 text-[11.5px] font-bold text-ink">{{ $item->classGroup?->code ?? '-' }}</span>
+                                    <span class="inline-flex rounded-md border border-line bg-white px-2 py-1 text-[11.5px] font-bold text-ink">{{ $itemSesi->classGroup?->code ?? '-' }}</span>
                                 </td>
-                                <td class="px-5 py-4 text-[12.5px] font-semibold text-bark-500">{{ $item->subject?->name ?? '-' }}</td>
-                                <td class="px-5 py-4 text-[12.5px] font-medium text-bark-500">{{ $item->staff?->full_name_with_title ?? '-' }}</td>
-                                <td class="px-5 py-4 text-[12.5px] font-medium text-bark-500">{{ $item->room?->name ?? 'Tanpa ruang' }}</td>
+                                <td class="px-5 py-4 text-[12px] font-semibold text-bark-500">
+                                    {{ $itemSesi->subject?->name ?? '-' }}
+                                </td>
+                                <td class="px-5 py-4 text-[12px] font-medium text-bark-500">
+                                    {{ $itemSesi->staff?->full_name_with_title ?? '-' }}
+                                </td>
+                                <td class="px-5 py-4 text-[12px] font-medium text-bark-500">
+                                    {{ $itemSesi->room?->name ?? 'Tanpa ruang' }}
+                                </td>
                                 <td class="px-5 py-4">
                                     <span @class([
                                         'inline-flex rounded-lg px-2.5 py-1.5 text-[11px] font-bold leading-tight',
-                                        'bg-sandgold text-bronze' => $item->status_efektif === 'terjadwal',
-                                        'bg-palegold text-espresso' => $item->status_efektif === 'berlangsung',
-                                        'bg-forest-50 text-forest-600' => $item->status_efektif === 'selesai',
-                                        'bg-ember-100 text-ember-600' => $item->status_efektif === 'dibatalkan',
-                                    ])>{{ ucfirst($item->status_efektif) }}</span>
+                                        'bg-sandgold text-bronze' => $itemSesi->status_efektif === 'terjadwal',
+                                        'bg-palegold text-espresso' => $itemSesi->status_efektif === 'berlangsung',
+                                        'bg-forest-50 text-forest-600' => $itemSesi->status_efektif === 'selesai',
+                                        'bg-ember-100 text-ember-600' => $itemSesi->status_efektif === 'dibatalkan',
+                                    ])>{{ ucfirst($itemSesi->status_efektif) }}</span>
                                 </td>
                                 <td class="px-5 py-4">
                                     <div class="flex items-center justify-end gap-2">
-                                        <a href="{{ route('admin.manajemenJadwal.sesi.edit', array_merge(['classSession' => $item], ['dari' => $dari->toDateString(), 'sampai' => $sampai->toDateString()])) }}"
-                                           aria-label="Ubah sesi {{ $item->classGroup?->code }}"
-                                           class="grid h-9 w-9 place-items-center rounded-lg border border-line bg-white text-bark-400 transition hover:bg-sand hover:text-espresso">
-                                            @include('layouts.partials.icon', ['name' => 'pen-line', 'class' => 'h-4 w-4'])
-                                        </a>
-                                        @if ($item->status_efektif !== 'dibatalkan')
-                                            <form method="POST" action="{{ route('admin.manajemenJadwal.sesi.batalkan', $item) }}"
-                                                  onsubmit="return confirm('Batalkan sesi ini?')">
-                                                @csrf
-                                                <input type="hidden" name="dari" value="{{ $dari->toDateString() }}">
-                                                <input type="hidden" name="sampai" value="{{ $sampai->toDateString() }}">
-                                                <button type="submit" aria-label="Batalkan sesi {{ $item->classGroup?->code }}"
-                                                        class="grid h-9 w-9 place-items-center rounded-lg border border-line bg-white text-bark-400 transition hover:bg-ember-100 hover:text-ember-600">
-                                                    @include('layouts.partials.icon', ['name' => 'x', 'class' => 'h-4 w-4'])
-                                                </button>
-                                            </form>
+                                        @if ($itemSesi->status_efektif !== 'dibatalkan')
+                                            <a href="{{ route('admin.manajemenJadwal.sesi.edit', array_merge(['classSession' => $itemSesi], ['dari' => $dari->toDateString(), 'sampai' => $sampai->toDateString()])) }}"
+                                               aria-label="Ubah sesi {{ $itemSesi->classGroup?->code ?? '' }} pukul {{ substr((string) $itemSesi->start_time, 0, 5) }}"
+                                               class="grid h-9 w-9 place-items-center rounded-lg border border-line bg-white text-bark-400 transition hover:bg-sand hover:text-espresso">
+                                                @include('layouts.partials.icon', ['name' => 'pen-line', 'class' => 'h-4 w-4'])
+                                            </a>
                                         @endif
                                     </div>
                                 </td>

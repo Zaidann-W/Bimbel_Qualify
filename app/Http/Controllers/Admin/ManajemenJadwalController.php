@@ -218,20 +218,53 @@ class ManajemenJadwalController extends Controller
 
         $rules = collect();
 
-        foreach ($subjectIds as $subjectId) {
-            $rule = ScheduleRule::create([
+        if (count($subjectIds) === 2) {
+            // Dua mapel dipilih → otomatis 2 sesi per hari:
+            // sesi sore (16:00-18:30) memakai mapel pertama, sesi malam (18:30-20:00) memakai mapel kedua.
+            $shiftSore = StudyShift::where('name', 'Sesi Sore')->first();
+            $shiftMalam = StudyShift::where('name', 'Sesi Malam')->first();
+
+            $rules->push(ScheduleRule::create([
                 'class_group_id' => $validated['class_group_id'],
-                'subject_id' => $subjectId,
+                'subject_id' => $subjectIds[0],
                 'staff_id' => $validated['staff_id'],
                 'room_id' => $validated['room_id'] ?? null,
+                'study_shift_id' => $shiftSore?->id,
                 'weekday' => $validated['weekday'],
                 'week_of_month' => $weekOfMonth,
-                'start_time' => $startTime.':00',
-                'end_time' => $endTime.':00',
+                'start_time' => '16:00:00',
+                'end_time' => '18:30:00',
                 'topic' => $validated['topic'] ?? null,
-            ]);
+            ])->load(['classGroup', 'staff', 'room']));
 
-            $rules->push($rule->load(['classGroup', 'staff', 'room']));
+            $rules->push(ScheduleRule::create([
+                'class_group_id' => $validated['class_group_id'],
+                'subject_id' => $subjectIds[1],
+                'staff_id' => $validated['staff_id'],
+                'room_id' => $validated['room_id'] ?? null,
+                'study_shift_id' => $shiftMalam?->id,
+                'weekday' => $validated['weekday'],
+                'week_of_month' => $weekOfMonth,
+                'start_time' => '18:30:00',
+                'end_time' => '20:00:00',
+                'topic' => $validated['topic'] ?? null,
+            ])->load(['classGroup', 'staff', 'room']));
+        } else {
+            foreach ($subjectIds as $subjectId) {
+                $rule = ScheduleRule::create([
+                    'class_group_id' => $validated['class_group_id'],
+                    'subject_id' => $subjectId,
+                    'staff_id' => $validated['staff_id'],
+                    'room_id' => $validated['room_id'] ?? null,
+                    'weekday' => $validated['weekday'],
+                    'week_of_month' => $weekOfMonth,
+                    'start_time' => $startTime.':00',
+                    'end_time' => $endTime.':00',
+                    'topic' => $validated['topic'] ?? null,
+                ]);
+
+                $rules->push($rule->load(['classGroup', 'staff', 'room']));
+            }
         }
 
         $ringkasan = $jadwal->generateSessionsFromRules($rules, $dari, $sampai);
@@ -388,11 +421,8 @@ class ManajemenJadwalController extends Controller
      */
     private function rentangDariRequest(Request $request): array
     {
-        $awalMinggu = Carbon::today()->startOfWeek();
-        $akhirMinggu = Carbon::today()->endOfWeek();
-
-        $dari = $this->tanggalDariQuery($request, 'dari') ?? $awalMinggu;
-        $sampai = $this->tanggalDariQuery($request, 'sampai') ?? $akhirMinggu;
+        $dari = $this->tanggalDariQuery($request, 'dari') ?? Carbon::today()->startOfDay();
+        $sampai = $this->tanggalDariQuery($request, 'sampai') ?? Carbon::today()->copy()->addWeeks(4)->endOfDay();
 
         if ($dari->greaterThan($sampai)) {
             [$dari, $sampai] = [$sampai, $dari];

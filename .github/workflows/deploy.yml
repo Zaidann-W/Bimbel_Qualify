@@ -1,0 +1,34 @@
+name: Auto Deploy to VPS
+
+on:
+  push:
+    branches: [ "main" ] # Sesuaikan dengan nama branch utama kamu (main atau master)
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup SSH Key
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Connect and Run Deploy Script on VPS
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          ssh -o StrictHostKeyChecking=no $SSH_USER@$SSH_HOST << 'EOF'
+            # MASUKKAN FOLDER APLIKASI DI VPS KAMU DI SINI:
+            cd /var/www/laravel-app-05
+            
+            # Perintah otomatis untuk menarik kode terbaru
+            git pull origin main
+            
+            # (Opsional) Tambahkan perintah restart aplikasi jika diperlukan, contoh:
+            # npm install
+            # pm2 restart nama-aplikasi
+          EOF

@@ -157,8 +157,10 @@ class AbsensiJadwalController extends Controller
             $pesan .= ' '.$ringkasan['bentrok'].' dilewati (bentrok jadwal).';
         }
 
+        $pertama = $ringkasan['tanggal_dibuat'][0] ?? null;
+
         return redirect()
-            ->route('admin.absensiJadwal')
+            ->route('admin.absensiJadwal', $pertama ? ['tanggal' => $pertama] : [])
             ->with('status', $pesan);
     }
 
