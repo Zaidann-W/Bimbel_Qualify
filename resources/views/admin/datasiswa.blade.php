@@ -112,8 +112,7 @@
                             <th scope="col" class="px-5 py-3 text-[10.5px] font-bold uppercase tracking-[0.12em] text-muted">Nama Siswa &amp; NIS</th>
                             <th scope="col" class="px-5 py-3 text-[10.5px] font-bold uppercase tracking-[0.12em] text-muted">Orang Tua / Wali</th>
                             <th scope="col" class="px-5 py-3 text-[10.5px] font-bold uppercase tracking-[0.12em] text-muted">Status</th>
-                            <th scope="col" class="px-5 py-3 text-right text-[10.5px] font-bold uppercase tracking-[0.12em] text-muted">Aksi</th>
-                        </tr>
+                            </tr>
                     </thead>
                     <tbody>
                         @forelse ($siswa as $row)
@@ -149,27 +148,7 @@
                                         {{ $status['label'] }}
                                     </span>
                                 </td>
-                                <td class="px-5 py-4">
-                                    <div class="flex items-center justify-end gap-2">
-                                        <a href="{{ route('admin.dataSiswa.show', $row) }}"
-                                           class="inline-flex shrink-0 items-center rounded-lg border border-line bg-white px-3.5 py-2.5 text-[12.5px] font-semibold text-espresso transition hover:bg-sand">
-                                            Detail
-                                        </a>
-                                        <a href="{{ route('admin.dataSiswa.edit', $row) }}" aria-label="Edit data {{ $row->full_name }}"
-                                           class="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-line bg-white text-bark-400 transition hover:bg-sand hover:text-espresso">
-                                            @include('layouts.partials.icon', ['name' => 'pen-line', 'class' => 'h-4 w-4'])
-                                        </a>
-                                        <form method="POST" action="{{ route('admin.dataSiswa.destroy', $row) }}"
-                                              onsubmit="return confirm('Hapus siswa {{ $row->full_name }}?')">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" aria-label="Hapus data {{ $row->full_name }}"
-                                                    class="grid h-9 w-9 place-items-center rounded-lg border border-line bg-white text-bark-400 transition hover:bg-ember-100 hover:text-ember-600">
-                                                @include('layouts.partials.icon', ['name' => 'trash', 'class' => 'h-4 w-4'])
-                                            </button>
-                                        </form>
-                                    </div>
-                                </td>
+                                
                             </tr>
                         @empty
                             <tr class="border-t border-line">
