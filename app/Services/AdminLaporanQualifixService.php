@@ -6,13 +6,41 @@ use App\Models\QualifixTicket;
 
 class AdminLaporanQualifixService
 {
+    /**
+     * Label status pada laporan dipetakan ke nilai kolom qualifix_tickets.status.
+     *
+     * @var array<string, string>
+     */
+    private const STATUS_MAP = [
+        'menunggu' => 'menunggu_tentor',
+        'menunggu_tentor' => 'menunggu_tentor',
+        'dibahas' => 'sedang_dibahas',
+        'sedang_dibahas' => 'sedang_dibahas',
+        'selesai' => 'selesai',
+    ];
+
+    /**
+     * Label tampilan untuk setiap nilai status tiket.
+     *
+     * @var array<string, string>
+     */
+    private const STATUS_LABEL = [
+        'menunggu_tentor' => 'Menunggu',
+        'sedang_dibahas' => 'Dibahas',
+        'selesai' => 'Selesai',
+    ];
+
     public function rekap(?string $startDate = null, ?string $endDate = null, ?string $status = null): array
     {
+        $statusFilter = $status !== null && $status !== ''
+            ? (self::STATUS_MAP[strtolower($status)] ?? $status)
+            : null;
+
         $query = QualifixTicket::with(['student', 'subject', 'classGroup', 'staff'])
 
             ->when($startDate, fn ($q) => $q->whereDate('submitted_at', '>=', $startDate))
             ->when($endDate, fn ($q) => $q->whereDate('submitted_at', '<=', $endDate))
-            ->when($status, fn ($q) => $q->where('status', $dbStatus[$status] ?? $status));
+            ->when($statusFilter, fn ($q) => $q->where('status', $statusFilter));
 
         $tiket = $query->get();
 
@@ -25,6 +53,7 @@ class AdminLaporanQualifixService
             $student = $ticket->student;
             $subject = $ticket->subject;
             $classGroup = $ticket->classGroup;
+            $tentor = $ticket->staff->first();
 
             return [
                 'tanggal' => $ticket->submitted_at?->format('d/m/Y H:i') ?? '-',
@@ -32,8 +61,8 @@ class AdminLaporanQualifixService
                 'nama_siswa' => $student?->full_name ?? '-',
                 'kelas' => $classGroup?->code ?? '-',
                 'mata_pelajaran' => $subject?->name ?? '-',
-                'status' => ucfirst($ticket->status ?? '-'),
-                'dicatat_oleh' => $ticket->staff?->name ?? '-',
+                'status' => self::STATUS_LABEL[$ticket->status] ?? ucfirst((string) $ticket->status),
+                'dicatat_oleh' => $tentor?->full_name_with_title ?? '-',
             ];
         })->toArray();
 
