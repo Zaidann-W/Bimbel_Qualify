@@ -286,13 +286,13 @@ class DataSiswaController extends Controller
             ],
             [
                 'label' => 'Distribusi Jenjang',
-                'nilai' => (string) collect($distribusi)->where('jumlah_raw', '>', 0)->count(),
+                'nilai' => (string) collect($distribusi)->where('jumlah', '>', 0)->count(),
                 'satuan' => 'Tingkatan',
                 'nilai_kelas' => 'text-ink',
                 'ikon' => 'graduation-cap',
                 'tile' => 'bg-sand text-ink',
                 'catatan' => collect($distribusi)
-                    ->map(fn (array $row): string => str_replace('Jenjang ', '', $row['jenjang']).' ('.$row['jumlah_raw'].')')
+                    ->map(fn (array $row): string => $row['level'].' ('.$row['jumlah'].')')
                     ->implode(' • '),
             ],
         ];
@@ -315,9 +315,8 @@ class DataSiswaController extends Controller
                 $persen = $total > 0 ? (int) round($jumlah / $total * 100) : 0;
 
                 return [
-                    'jenjang' => 'Jenjang '.$level,
-                    'jumlah' => $jumlah.' Siswa ('.$persen.'%)',
-                    'jumlah_raw' => $jumlah,
+                    'level' => $level,
+                    'jumlah' => $jumlah,
                     'persen' => $persen,
                 ];
             })

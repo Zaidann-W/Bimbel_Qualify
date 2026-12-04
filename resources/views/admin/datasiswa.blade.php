@@ -198,24 +198,40 @@
         </section>
 
         {{-- Distribusi jenjang --}}
+        @php
+            $totalJenjang = collect($distribusi)->sum('jumlah');
+        @endphp
         <section class="rounded-2xl border border-line bg-white p-5 self-start">
-            <header class="flex items-center gap-2.5">
-                <span class="h-2 w-2 shrink-0 rounded-full bg-gold"></span>
-                <h2 class="text-[15px] font-bold leading-snug text-ink">Siswa per Jenjang</h2>
+            <header class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2.5">
+                        <span class="h-2 w-2 shrink-0 rounded-full bg-gold"></span>
+                        <h2 class="text-[15px] font-bold leading-snug text-ink">Siswa per Jenjang</h2>
+                    </div>
+                    <p class="mt-1 pl-[18px] text-[11.5px] leading-snug text-muted">Jumlah siswa aktif di setiap jenjang</p>
+                </div>
+                <span class="shrink-0 rounded-full bg-sandgold px-2.5 py-1 text-[10.5px] font-bold text-bronze">
+                    {{ number_format($totalJenjang, 0, ',', '.') }} Siswa
+                </span>
             </header>
 
-            <div class="mt-4 space-y-4">
+            <div class="mt-4 space-y-2.5">
                 @foreach ($distribusi as $bar)
-                    <div>
-                        <div class="flex items-baseline justify-between gap-3">
-                            <p class="text-[12.5px] font-semibold leading-snug text-muted">{{ $bar['jenjang'] }}</p>
-                            <p class="shrink-0 text-[12px] font-bold leading-snug tabular-nums text-ink">{{ $bar['jumlah'] }}</p>
+                    <article class="flex items-center gap-3 rounded-xl border border-line bg-shell px-3.5 py-3">
+                        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-line bg-white text-[11px] font-extrabold tracking-wide text-bronze">
+                            {{ $bar['level'] }}
+                        </span>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-[11.5px] font-semibold leading-snug text-muted">Jenjang {{ $bar['level'] }}</p>
+                            <p class="mt-0.5 flex items-baseline gap-1.5">
+                                <span class="text-[22px] font-extrabold leading-none tracking-tight tabular-nums text-ink">{{ number_format($bar['jumlah'], 0, ',', '.') }}</span>
+                                <span class="text-[11.5px] font-semibold text-muted">siswa</span>
+                            </p>
                         </div>
-                        <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-sand"
-                             role="img" aria-label="{{ $bar['jenjang'] }} {{ $bar['jumlah'] }}">
-                            <span class="block h-full rounded-full bg-gold" style="width: {{ $bar['persen'] }}%"></span>
-                        </div>
-                    </div>
+                        <span class="shrink-0 rounded-lg border border-line bg-white px-2 py-1 text-[10.5px] font-bold tabular-nums text-bronze">
+                            {{ $bar['persen'] }}%
+                        </span>
+                    </article>
                 @endforeach
             </div>
         </section>
