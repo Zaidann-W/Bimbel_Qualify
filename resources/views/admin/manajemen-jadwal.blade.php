@@ -23,26 +23,6 @@
                 masih bisa diubah atau dibatalkan satu per satu.
             </p>
         </div>
-
-        <div class="flex flex-wrap items-center gap-2.5">
-            <form method="GET" action="{{ route('admin.manajemenJadwal') }}" class="flex items-center gap-2.5">
-                <input type="hidden" name="tab" value="sesi">
-                <label class="flex items-center gap-2 rounded-lg border border-line bg-white px-3 py-2.5 text-[12.5px] font-semibold text-ink">
-                    @include('layouts.partials.icon', ['name' => 'calendar', 'class' => 'h-4 w-4 text-bronze'])
-                    <input type="date" name="dari" value="{{ $dari->toDateString() }}"
-                           onchange="this.form.submit()"
-                           aria-label="Tanggal awal rentang sesi"
-                           class="bg-transparent text-[12.5px] font-semibold text-ink focus:outline-none">
-                </label>
-                <label class="flex items-center gap-2 rounded-lg border border-line bg-white px-3 py-2.5 text-[12.5px] font-semibold text-ink">
-                    <span class="text-bark-300" aria-hidden="true">s.d.</span>
-                    <input type="date" name="sampai" value="{{ $sampai->toDateString() }}"
-                           onchange="this.form.submit()"
-                           aria-label="Tanggal akhir rentang sesi"
-                           class="bg-transparent text-[12.5px] font-semibold text-ink focus:outline-none">
-                </label>
-            </form>
-        </div>
     </div>
 </section>
 
