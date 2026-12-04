@@ -29,7 +29,7 @@ class ManajemenJadwalController extends Controller
      */
     public function index(Request $request, JadwalSesiService $jadwal): View
     {
-        $tab = $request->query('tab') === 'aturan' ? 'aturan' : ($request->query('tab') === 'ruang' ? 'ruang' : 'sesi');
+        $tab = $request->query('tab') === 'ruang' ? 'ruang' : 'sesi';
         [$dari, $sampai] = $this->rentangDariRequest($request);
         $status = $this->statusDariRequest($request);
 

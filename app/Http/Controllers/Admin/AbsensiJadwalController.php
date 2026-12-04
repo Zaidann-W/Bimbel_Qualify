@@ -3,16 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\ClassGroup;
 use App\Models\ClassSession;
 use App\Models\Enrollment;
 use App\Models\LeaveRequest;
 use App\Models\Room;
 use App\Models\ScheduleRule;
-use App\Models\StaffProfile;
 use App\Models\StudentAttendance;
 use App\Models\StudyShift;
-use App\Models\Subject;
 use App\Models\TutorAttendance;
 use App\Services\JadwalSesiService;
 use Illuminate\Http\RedirectResponse;
@@ -61,13 +58,9 @@ class AbsensiJadwalController extends Controller
             ],
             'pengajuan' => $pengajuan,
             'ruangan' => $this->ketersediaanRuangan($sesi, $jadwal),
-            'ruangOptions' => Room::active()->orderBy('name')->get(),
             'pekan' => $jadwal->kepadatanPekan($tanggal),
             'sesi_pil' => $this->referensiShift($jumlahSore, $jumlahMalam),
             'sesiBerikutnya' => $this->sesiBerikutnya($tanggal),
-            'kelas' => ClassGroup::orderBy('code')->get(),
-            'mapel' => Subject::orderBy('name')->get(),
-            'tentor' => StaffProfile::active()->orderBy('full_name_with_title')->get(),
         ]);
     }
 

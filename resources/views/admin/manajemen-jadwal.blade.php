@@ -25,31 +25,23 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
-            @if ($tab === 'aturan')
-                <a href="{{ route('admin.manajemenJadwal.aturan.create') }}"
-                   class="inline-flex items-center justify-center gap-2 rounded-lg bg-espresso px-4 py-2.5 text-[13px] font-semibold text-white transition hover:bg-bark-800">
-                    @include('layouts.partials.icon', ['name' => 'plus', 'class' => 'h-4 w-4 text-gold'])
-                    Tambah Aturan
-                </a>
-            @else
-                <form method="GET" action="{{ route('admin.manajemenJadwal') }}" class="flex items-center gap-2.5">
-                    <input type="hidden" name="tab" value="sesi">
-                    <label class="flex items-center gap-2 rounded-lg border border-line bg-white px-3 py-2.5 text-[12.5px] font-semibold text-ink">
-                        @include('layouts.partials.icon', ['name' => 'calendar', 'class' => 'h-4 w-4 text-bronze'])
-                        <input type="date" name="dari" value="{{ $dari->toDateString() }}"
-                               onchange="this.form.submit()"
-                               aria-label="Tanggal awal rentang sesi"
-                               class="bg-transparent text-[12.5px] font-semibold text-ink focus:outline-none">
-                    </label>
-                    <label class="flex items-center gap-2 rounded-lg border border-line bg-white px-3 py-2.5 text-[12.5px] font-semibold text-ink">
-                        <span class="text-bark-300" aria-hidden="true">s.d.</span>
-                        <input type="date" name="sampai" value="{{ $sampai->toDateString() }}"
-                               onchange="this.form.submit()"
-                               aria-label="Tanggal akhir rentang sesi"
-                               class="bg-transparent text-[12.5px] font-semibold text-ink focus:outline-none">
-                    </label>
-                </form>
-            @endif
+            <form method="GET" action="{{ route('admin.manajemenJadwal') }}" class="flex items-center gap-2.5">
+                <input type="hidden" name="tab" value="sesi">
+                <label class="flex items-center gap-2 rounded-lg border border-line bg-white px-3 py-2.5 text-[12.5px] font-semibold text-ink">
+                    @include('layouts.partials.icon', ['name' => 'calendar', 'class' => 'h-4 w-4 text-bronze'])
+                    <input type="date" name="dari" value="{{ $dari->toDateString() }}"
+                           onchange="this.form.submit()"
+                           aria-label="Tanggal awal rentang sesi"
+                           class="bg-transparent text-[12.5px] font-semibold text-ink focus:outline-none">
+                </label>
+                <label class="flex items-center gap-2 rounded-lg border border-line bg-white px-3 py-2.5 text-[12.5px] font-semibold text-ink">
+                    <span class="text-bark-300" aria-hidden="true">s.d.</span>
+                    <input type="date" name="sampai" value="{{ $sampai->toDateString() }}"
+                           onchange="this.form.submit()"
+                           aria-label="Tanggal akhir rentang sesi"
+                           class="bg-transparent text-[12.5px] font-semibold text-ink focus:outline-none">
+                </label>
+            </form>
         </div>
     </div>
 </section>
@@ -136,7 +128,6 @@
     <nav class="flex gap-1 rounded-xl bg-sand p-1" aria-label="Bagian manajemen jadwal">
         @foreach ([
             'sesi' => 'Sesi Terjadwal',
-            'aturan' => 'Aturan Mingguan',
             'ruang' => 'Ruang Belajar',
         ] as $key => $label)
             <a href="{{ route('admin.manajemenJadwal', ['tab' => $key]) }}"
@@ -150,73 +141,7 @@
         @endforeach
     </nav>
 
-    @if ($tab === 'aturan')
-        {{-- Daftar aturan jadwal mingguan --}}
-        <section class="overflow-hidden rounded-2xl border border-line bg-white">
-            <header class="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
-                <div class="flex items-center gap-2.5">
-                    <span class="h-2 w-2 shrink-0 rounded-full bg-bronze"></span>
-                    <h2 class="text-[15px] font-bold leading-snug text-ink">Aturan Jadwal Mingguan</h2>
-                    <span class="rounded-full bg-sandgold px-2 py-0.5 text-[10.5px] font-bold text-bronze">{{ $aturan->count() }} Aturan</span>
-                </div>
-                <p class="text-[12px] font-medium text-muted">Aturan ini jadi template saat sesi digenerate.</p>
-            </header>
-
-            <div class="overflow-x-auto border-t border-line">
-                <table class="w-full min-w-[860px] text-left">
-                    <thead>
-                        <tr class="bg-shell">
-                            <th scope="col" class="px-5 py-3 text-[10.5px] font-bold uppercase tracking-[0.12em] text-muted">Hari</th>
-                            <th scope="col" class="px-5 py-3 text-[10.5px] font-bold uppercase tracking-[0.12em] text-muted">Jam</th>
-                            <th scope="col" class="px-5 py-3 text-[10.5px] font-bold uppercase tracking-[0.12em] text-muted">Rombel</th>
-                            <th scope="col" class="px-5 py-3 text-[10.5px] font-bold uppercase tracking-[0.12em] text-muted">Mata Pelajaran</th>
-                            <th scope="col" class="px-5 py-3 text-[10.5px] font-bold uppercase tracking-[0.12em] text-muted">Tentor</th>
-                            <th scope="col" class="px-5 py-3 text-[10.5px] font-bold uppercase tracking-[0.12em] text-muted">Ruang</th>
-                            <th scope="col" class="px-5 py-3 text-right text-[10.5px] font-bold uppercase tracking-[0.12em] text-muted">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse ($aturan as $rule)
-                            <tr class="border-t border-line odd:bg-white even:bg-shell">
-                                <td class="px-5 py-4 text-[12.5px] font-bold text-ink">{{ ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'][$rule->weekday - 1] }}</td>
-                                <td class="px-5 py-4 text-[12.5px] font-semibold tabular-nums text-bark-500">{{ substr($rule->start_time, 0, 5) }} - {{ substr($rule->end_time, 0, 5) }}</td>
-                                <td class="px-5 py-4">
-                                    <span class="inline-flex rounded-md border border-line bg-white px-2 py-1 text-[11.5px] font-bold text-ink">{{ $rule->classGroup?->code ?? '-' }}</span>
-                                </td>
-                                <td class="px-5 py-4 text-[12.5px] font-semibold text-bark-500">{{ $rule->subject?->name ?? '-' }}</td>
-                                <td class="px-5 py-4 text-[12.5px] font-medium text-bark-500">{{ $rule->staff?->full_name_with_title ?? '-' }}</td>
-                                <td class="px-5 py-4 text-[12.5px] font-medium text-bark-500">{{ $rule->room?->name ?? 'Tanpa ruang' }}</td>
-                                <td class="px-5 py-4">
-                                    <div class="flex items-center justify-end gap-2">
-                                        <a href="{{ route('admin.manajemenJadwal.aturan.edit', $rule) }}" aria-label="Edit aturan {{ $rule->classGroup?->code }}"
-                                           class="grid h-9 w-9 place-items-center rounded-lg border border-line bg-white text-bark-400 transition hover:bg-sand hover:text-espresso">
-                                            @include('layouts.partials.icon', ['name' => 'pen-line', 'class' => 'h-4 w-4'])
-                                        </a>
-                                        <form method="POST" action="{{ route('admin.manajemenJadwal.aturan.destroy', $rule) }}"
-                                              onsubmit="return confirm('Hapus aturan jadwal ini beserta sesi yang sudah dibuat?')">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" aria-label="Hapus aturan {{ $rule->classGroup?->code }}"
-                                                    class="grid h-9 w-9 place-items-center rounded-lg border border-line bg-white text-bark-400 transition hover:bg-ember-100 hover:text-ember-600">
-                                                @include('layouts.partials.icon', ['name' => 'trash', 'class' => 'h-4 w-4'])
-                                            </button>
-                                        </form>
-                                    </div>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr class="border-t border-line">
-                                <td colspan="7" class="px-5 py-12 text-center">
-                                    <p class="text-[13.5px] font-bold text-ink">Belum ada aturan jadwal</p>
-                                    <p class="mt-1.5 text-[12.5px] text-muted">Tambahkan aturan mingguan terlebih dahulu sebelum generates sesi.</p>
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-        </section>
-    @elseif ($tab === 'ruang')
+    @if ($tab === 'ruang')
         {{-- Ruang belajar --}}
         <section class="rounded-2xl border border-line bg-white p-5">
             <h2 class="text-[14.5px] font-bold text-ink">Tambah Ruang Belajar</h2>
