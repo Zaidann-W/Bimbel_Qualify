@@ -327,7 +327,6 @@
                                     data-cari="{{ strtolower($baris['waktu'].' '.$baris['mapel'].' '.$baris['tentor'].' '.$baris['rombel'].' '.$baris['ruang']) }}"
                                     @class([
                                         'border-t border-line align-top odd:bg-white even:bg-shell',
-                                        'hidden' => $baris['sesi'] === 'malam',
                                         'opacity-60' => $baris['batal'],
                                     ])>
                                     <td class="px-5 py-4">
@@ -639,7 +638,7 @@
         const tombolLuas = document.querySelector('[data-luas]');
         const barisKosong = document.getElementById('jadwal-kosong');
 
-        let sesi = 'sore';
+        let sesi = 'semua';
         let ruang = 'semua';
         let luas = false;
 
@@ -668,8 +667,8 @@
 
         const bangunRuang = () => {
             const daftar = [{ key: 'semua', label: 'Semua Ruang' }];
-
-            baris.filter((row) => row.dataset.sesi === sesi).forEach((row) => {
+            const barisDitampilkan = sesi === 'semua' ? baris : baris.filter((row) => row.dataset.sesi === sesi);
+            barisDitampilkan.forEach((row) => {
                 if (!daftar.some((item) => item.key === row.dataset.ruang)) {
                     daftar.push({ key: row.dataset.ruang, label: row.dataset.ruangLabel.replace(/\s\(.*\)$/, '') });
                 }
@@ -698,12 +697,12 @@
         const terapkan = () => {
             const kata = inputCari.value.trim().toLowerCase();
             const tersaring = kata !== '' || ruang !== 'semua';
-            const total = baris.filter((row) => row.dataset.sesi === sesi).length;
+            const total = baris.filter((row) => sesi === 'semua' || row.dataset.sesi === sesi).length;
             let urutan = 0;
             let tampak = 0;
 
             baris.forEach((row) => {
-                const cocok = row.dataset.sesi === sesi
+                const cocok = (sesi === 'semua' || row.dataset.sesi === sesi)
                     && (ruang === 'semua' || row.dataset.ruang === ruang)
                     && (!kata || row.dataset.cari.includes(kata));
 
@@ -722,10 +721,13 @@
             barisKosong.classList.toggle('hidden', tampak > 0);
             document.querySelector('[data-kosong-tanpa-sesi]')?.classList.toggle('hidden', baris.length !== 0);
             document.querySelector('[data-kosong-filter]')?.classList.toggle('hidden', baris.length === 0);
-            judulSesi.textContent = infoSesi[sesi].judul;
+            judulSesi.textContent = sesi === 'semua'
+                ? 'Semua Sesi (Sore 16:00-18:30 & Malam 18:30-20:00)'
+                : infoSesi[sesi].judul;
             jumlahSesi.textContent = `${total} Kelas Terjadwal`;
             hitung.innerHTML = `Menampilkan <span class="font-bold text-ink">${tampak}</span>`
-                + ` dari <span class="font-bold text-ink">${total}</span> kelas ${infoSesi[sesi].label}`;
+                + ` dari <span class="font-bold text-ink">${total}</span> kelas `
+                + (sesi === 'semua' ? 'semua sesi' : infoSesi[sesi].label);
 
             tombolLuas.classList.toggle('hidden', total <= batasTampil || tersaring);
             tombolLuas.textContent = luas
