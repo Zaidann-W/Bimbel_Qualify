@@ -18,12 +18,6 @@
                     Kelola ulasan testimoni siswa & wali murid yang tampil pada halaman beranda website pengunjung.
                 </p>
             </div>
-
-            <button type="submit" data-simpan
-                    class="inline-flex shrink-0 items-center gap-2 rounded-lg bg-gold px-4 py-2.5 text-[13px] font-bold text-espresso shadow-[0_1px_2px_rgba(20,20,20,0.08)] transition hover:bg-palegold disabled:cursor-wait disabled:opacity-70">
-                @include('layouts.partials.icon', ['name' => 'save', 'class' => 'h-4 w-4'])
-                <span data-simpan-label>Simpan Semua Perubahan</span>
-            </button>
         </div>
     </section>
 
