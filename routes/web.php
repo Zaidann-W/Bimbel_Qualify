@@ -100,6 +100,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::delete('/manajemen-materi/{materi}', [ManajemenMateriController::class, 'destroy'])->name('manajemenMateri.destroy');
 
     Route::get('/absensi-jadwal', [AbsensiJadwalController::class, 'index'])->name('absensiJadwal');
+    Route::post('/absensi-jadwal/generate-hari', [AbsensiJadwalController::class, 'storeGenerateHari'])->name('absensiJadwal.generate.hari');
     Route::patch('/izin/{leaveRequest}', [IzinController::class, 'update'])->name('izin.update');
 
     Route::get('/manajemen-jadwal', [ManajemenJadwalController::class, 'index'])->name('manajemenJadwal');

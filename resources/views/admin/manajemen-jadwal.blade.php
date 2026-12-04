@@ -420,6 +420,16 @@
                 </label>
 
                 <label class="block">
+                    <span class="{{ $labelClass }}">Mulai (default 16:30) *</span>
+                    <input type="time" name="start_time" value="16:30" required class="{{ $inputClass }}">
+                </label>
+
+                <label class="block">
+                    <span class="{{ $labelClass }}">Selesai (default 18:00) *</span>
+                    <input type="time" name="end_time" value="18:00" required class="{{ $inputClass }}">
+                </label>
+
+                <label class="block">
                     <span class="{{ $labelClass }}">Hari *</span>
                     <select name="weekday" required class="{{ $inputClass }}">
                         @foreach ([1 => 'Senin', 2 => 'Selasa', 3 => 'Rabu', 4 => 'Kamis', 5 => 'Jumat', 6 => 'Sabtu', 7 => 'Minggu'] as $value => $label)

@@ -3,14 +3,19 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\ClassGroup;
 use App\Models\ClassSession;
 use App\Models\Enrollment;
 use App\Models\LeaveRequest;
 use App\Models\Room;
+use App\Models\ScheduleRule;
+use App\Models\StaffProfile;
 use App\Models\StudentAttendance;
 use App\Models\StudyShift;
+use App\Models\Subject;
 use App\Models\TutorAttendance;
 use App\Services\JadwalSesiService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -56,10 +61,105 @@ class AbsensiJadwalController extends Controller
             ],
             'pengajuan' => $pengajuan,
             'ruangan' => $this->ketersediaanRuangan($sesi, $jadwal),
+            'ruangOptions' => Room::active()->orderBy('name')->get(),
             'pekan' => $jadwal->kepadatanPekan($tanggal),
             'sesi_pil' => $this->referensiShift($jumlahSore, $jumlahMalam),
             'sesiBerikutnya' => $this->sesiBerikutnya($tanggal),
+            'kelas' => ClassGroup::orderBy('code')->get(),
+            'mapel' => Subject::orderBy('name')->get(),
+            'tentor' => StaffProfile::active()->orderBy('full_name_with_title')->get(),
         ]);
+    }
+
+    /**
+     * Generate sesi terjadwal untuk satu hari dalam kurun 1 tahun ke depan.
+     *
+     * Setiap tanggal yang cocok dengan hari yang dipilih akan mendapatkan 2 sesi:
+     * sesi sore (16.30-18.00) dengan mata pelajaran pertama dan sesi malam
+     * (18.30-20.00) dengan mata pelajaran kedua. Proses ini aman dijalankan
+     * berulang kali karena sesi yang sudah ada pada tanggal yang sama tidak
+     * akan dibuat ulang.
+     */
+    public function storeGenerateHari(Request $request, JadwalSesiService $jadwal): RedirectResponse
+    {
+        $validated = $request->validate([
+            'class_group_id' => ['required', 'exists:class_groups,id'],
+            'subject_sore_id' => ['required', 'integer', 'exists:subjects,id'],
+            'subject_malam_id' => ['required', 'integer', 'exists:subjects,id'],
+            'staff_id' => ['required', 'exists:staff_profiles,id'],
+            'room_id' => ['nullable', 'exists:rooms,id'],
+            'weekday' => ['required', 'integer', 'between:1,7'],
+        ]);
+
+        if ((int) $validated['subject_sore_id'] === (int) $validated['subject_malam_id']) {
+            return back()
+                ->withInput()
+                ->withErrors(['subject_malam_id' => 'Mata pelajaran sesi malam harus berbeda dari mata pelajaran sesi sore.']);
+        }
+
+        $shiftSore = StudyShift::where('name', 'Sesi Sore')->first();
+        $shiftMalam = StudyShift::where('name', 'Sesi Malam')->first();
+
+        $rules = collect();
+
+        $rules->push(ScheduleRule::create([
+            'class_group_id' => $validated['class_group_id'],
+            'subject_id' => $validated['subject_sore_id'],
+            'staff_id' => $validated['staff_id'],
+            'room_id' => $validated['room_id'] ?? null,
+            'study_shift_id' => $shiftSore?->id,
+            'weekday' => $validated['weekday'],
+            'week_of_month' => null,
+            'start_time' => '16:30:00',
+            'end_time' => '18:00:00',
+            'topic' => null,
+        ])->load(['classGroup', 'staff', 'room']));
+
+        $rules->push(ScheduleRule::create([
+            'class_group_id' => $validated['class_group_id'],
+            'subject_id' => $validated['subject_malam_id'],
+            'staff_id' => $validated['staff_id'],
+            'room_id' => $validated['room_id'] ?? null,
+            'study_shift_id' => $shiftMalam?->id,
+            'weekday' => $validated['weekday'],
+            'week_of_month' => null,
+            'start_time' => '18:30:00',
+            'end_time' => '20:00:00',
+            'topic' => null,
+        ])->load(['classGroup', 'staff', 'room']));
+
+        $from = Carbon::today()->startOfDay();
+        $to = Carbon::today()->copy()->addYear()->endOfDay();
+
+        $ringkasan = $jadwal->generateSessionsFromRules($rules, $from, $to);
+
+        $namaHari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][$validated['weekday']];
+
+        if ($ringkasan['dibuat'] === 0) {
+            if ($ringkasan['dilewati'] > 0) {
+                return redirect()
+                    ->route('admin.absensiJadwal')
+                    ->with('status', $namaHari.': semua sesi sudah pernah dibuat pada rentang 1 tahun ke depan.');
+            }
+
+            return back()
+                ->withInput()
+                ->withErrors(['generate' => $ringkasan['alasan_kosong'] ?? 'Tidak ada sesi yang berhasil dibuat.']);
+        }
+
+        $pesan = $namaHari.': '.$ringkasan['dibuat'].' sesi terjadwal dibuat (1 tahun ke depan).';
+
+        if ($ringkasan['dilewati'] > 0) {
+            $pesan .= ' '.$ringkasan['dilewati'].' dilewati (sudah ada).';
+        }
+
+        if ($ringkasan['bentrok'] > 0) {
+            $pesan .= ' '.$ringkasan['bentrok'].' dilewati (bentrok jadwal).';
+        }
+
+        return redirect()
+            ->route('admin.absensiJadwal')
+            ->with('status', $pesan);
     }
 
     /**
