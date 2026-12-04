@@ -28,7 +28,12 @@ jobs:
             # Perintah otomatis untuk menarik kode terbaru
             git pull origin main
             
+            # Bersihkan cache Laravel (compiled view, config, route) supaya
+            # perubahan blade langsung terlihat dan tidak menyimpan kode lama
+            php artisan optimize:clear || echo "Warning: optimize:clear gagal dijalankan, lanjut deploy"
+            
             # (Opsional) Tambahkan perintah restart aplikasi jika diperlukan, contoh:
             # npm install
             # pm2 restart nama-aplikasi
+            # sudo systemctl reload php8.2-fpm   # reset OPcache jika perlu
           EOF
