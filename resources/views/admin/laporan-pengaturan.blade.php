@@ -26,12 +26,6 @@
                 Perubahan Belum Disimpan
             </p>
         </div>
-
-        <button type="submit" form="pengaturan-sistem" data-simpan
-                class="inline-flex shrink-0 items-center justify-center rounded-lg bg-espresso px-4 py-2.5 text-[13px] font-bold text-white transition hover:bg-bark-800 disabled:cursor-wait disabled:opacity-70">
-            @include('layouts.partials.icon', ['name' => 'check', 'class' => 'h-4 w-4 text-gold'])
-            <span data-simpan-label>Simpan Pengaturan</span>
-        </button>
     </div>
 </section>
 
