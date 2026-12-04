@@ -531,6 +531,33 @@ test('buat aturan tanpa mapel ditolak', function () {
     ])->assertSessionHasErrors('subject_ids');
 });
 
+test('buat aturan menerima subject_ids berupa array dari checkbox form', function () {
+    $this->post(route('admin.manajemenJadwal.aturan.sesi'), [
+        'class_group_id' => $this->classId,
+        'subject_ids' => [(string) $this->subjectId],
+        'staff_id' => $this->staffId,
+        'room_id' => null,
+        'weekday' => 4,
+        'start_time' => '15:30',
+        'end_time' => '17:30',
+        'from_date' => '2026-10-01',
+        'to_date' => '2026-10-31',
+    ])->assertRedirect(route('admin.manajemenJadwal', [
+        'tab' => 'sesi',
+        'dari' => '2026-10-01',
+        'sampai' => '2026-10-31',
+    ]));
+
+    $this->assertDatabaseCount('class_sessions', 5);
+});
+
+test('form sesi terjadwal tidak mengirim subject_ids ganda lewat checkbox', function () {
+    $this->get(route('admin.manajemenJadwal', ['tab' => 'sesi']))
+        ->assertOk()
+        ->assertSee('name="subject_ids"', false)
+        ->assertDontSee('name="subject_ids[]"', false);
+});
+
 test('generate dengan week_of_month hanya membuat sesi pada minggu yang dipilih', function () {
     // Oktober 2026 Kamis: 1 (minggu 1), 8 (minggu 2), 15 (minggu 3), 22 (minggu 4), 29 (minggu 5)
     $this->post(route('admin.manajemenJadwal.aturan.sesi'), [

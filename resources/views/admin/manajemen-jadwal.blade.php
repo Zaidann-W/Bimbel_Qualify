@@ -347,9 +347,9 @@
                 <label class="block lg:col-span-2">
                     <span class="{{ $labelClass }}">Mata Pelajaran *</span>
                     <div class="mt-1.5 relative" id="subject-multi-select">
-                        @php($selectedSubjectIds = array_map('intval', old('subject_ids', [])))
+                        @php($selectedSubjectIds = array_map('intval', explode(',', (string) old('subject_ids', ''))))
                         <!-- Hidden input untuk form submission (dikontrol JS) -->
-                        <input type="hidden" name="subject_ids" value="" />
+                        <input type="hidden" name="subject_ids" value="{{ old('subject_ids', '') }}" />
 
                         <!-- Trigger tombol -->
                         <button type="button" id="subject-select-trigger"
@@ -375,7 +375,7 @@
                                     @php($isChecked = in_array($item->id, $selectedSubjectIds))
                                     <label class="flex items-center gap-3 px-3 py-2.5 cursor-pointer hover:bg-sand border-b border-line/50 last:border-0 group"
                                            data-subject-id="{{ $item->id }}">
-                                        <input type="checkbox" name="subject_ids[]" value="{{ $item->id }}"
+                                        <input type="checkbox" value="{{ $item->id }}"
                                                {{ $isChecked ? 'checked' : '' }}
                                                class="subject-checkbox sr-only peer" />
                                         <div class="shrink-0 relative h-5 w-5 rounded border border-line checked:border-gold checked:bg-gold peer-checked:bg-gold peer-checked:border-gold after:content-[''] after:absolute after:h-2.5 after:w-2.5 after:bg-white after:opacity-0 peer-checked:after:opacity-100 after:left-[50%] after:top-[50%] after:-translate-x-1/2 after:-translate-y-1/2"></div>

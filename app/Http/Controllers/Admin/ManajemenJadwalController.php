@@ -155,6 +155,14 @@ class ManajemenJadwalController extends Controller
      */
     public function storeAturanDanSesi(Request $request, JadwalSesiService $jadwal): RedirectResponse
     {
+        // Checkbox mata pelajaran di form bisa ikut terkirim sebagai array;
+        // gabungkan dulu menjadi string koma agar validasi tetap lolos.
+        if (is_array($request->input('subject_ids'))) {
+            $request->merge([
+                'subject_ids' => implode(',', $request->input('subject_ids')),
+            ]);
+        }
+
         $validated = $request->validate([
             'class_group_id' => ['required', 'exists:class_groups,id'],
             'subject_ids' => ['required', 'string'],
