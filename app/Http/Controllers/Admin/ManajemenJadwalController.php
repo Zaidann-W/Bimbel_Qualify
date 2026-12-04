@@ -422,7 +422,7 @@ class ManajemenJadwalController extends Controller
     private function rentangDariRequest(Request $request): array
     {
         $dari = $this->tanggalDariQuery($request, 'dari') ?? Carbon::today()->startOfDay();
-        $sampai = $this->tanggalDariQuery($request, 'sampai') ?? Carbon::today()->copy()->addWeeks(4)->endOfDay();
+        $sampai = $this->tanggalDariQuery($request, 'sampai') ?? Carbon::today()->copy()->addMonths(3)->endOfDay();
 
         if ($dari->greaterThan($sampai)) {
             [$dari, $sampai] = [$sampai, $dari];

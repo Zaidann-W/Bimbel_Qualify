@@ -503,41 +503,52 @@
                         </tr>
                     </thead>
                     <tbody>
-                        {{-- Setiap sesi satu baris --}}
-                        @forelse ($sesi->getCollection() as $itemSesi)
+                        {{-- Satu tanggal = satu baris: seluruh sesi pada hari yang sama digabung. --}}
+                        @forelse ($sesi->getCollection()
+                            ->groupBy(fn ($s) => (string) $s->session_date)
+                            ->map(fn ($g) => $g->sortBy('start_time')->values()) as $tanggalStr => $sesiHari)
                             <tr class="border-t border-line odd:bg-white even:bg-shell">
                                 <td class="px-5 py-4">
-                                    <span class="text-[12.5px] font-bold text-ink">{{ \Illuminate\Support\Carbon::parse($itemSesi->session_date)->locale('id')->translatedFormat('l, d M Y') }}</span>
+                                    <span class="text-[12.5px] font-bold text-ink">{{ \Illuminate\Support\Carbon::parse($tanggalStr)->locale('id')->translatedFormat('l, d M Y') }}</span>
                                 </td>
                                 <td class="px-5 py-4 text-[12px] font-bold tabular-nums text-ink">
-                                    {{ substr((string) $itemSesi->start_time, 0, 5) }} - {{ substr((string) $itemSesi->end_time, 0, 5) }}
+                                    {{ $sesiHari->map(fn ($s) => substr((string) $s->start_time, 0, 5).' - '.substr((string) $s->end_time, 0, 5))->unique()->implode(' · ') }}
                                 </td>
                                 <td class="px-5 py-4">
-                                    <span class="inline-flex rounded-md border border-line bg-white px-2 py-1 text-[11.5px] font-bold text-ink">{{ $itemSesi->classGroup?->code ?? '-' }}</span>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        @foreach ($sesiHari->map(fn ($s) => $s->classGroup?->code ?? '-')->unique() as $rombel)
+                                            <span class="inline-flex rounded-md border border-line bg-white px-2 py-1 text-[11.5px] font-bold text-ink">{{ $rombel }}</span>
+                                        @endforeach
+                                    </div>
                                 </td>
                                 <td class="px-5 py-4 text-[12px] font-semibold text-bark-500">
-                                    {{ $itemSesi->subject?->name ?? '-' }}
+                                    {{ $sesiHari->map(fn ($s) => $s->subject?->name ?? '-')->unique()->implode(' · ') }}
                                 </td>
                                 <td class="px-5 py-4 text-[12px] font-medium text-bark-500">
-                                    {{ $itemSesi->staff?->full_name_with_title ?? '-' }}
+                                    {{ $sesiHari->map(fn ($s) => $s->staff?->full_name_with_title ?? '-')->unique()->implode(' · ') }}
                                 </td>
                                 <td class="px-5 py-4 text-[12px] font-medium text-bark-500">
-                                    {{ $itemSesi->room?->name ?? 'Tanpa ruang' }}
+                                    {{ $sesiHari->map(fn ($s) => $s->room?->name ?? 'Tanpa ruang')->unique()->implode(' · ') }}
                                 </td>
                                 <td class="px-5 py-4">
-                                    <span @class([
-                                        'inline-flex rounded-lg px-2.5 py-1.5 text-[11px] font-bold leading-tight',
-                                        'bg-sandgold text-bronze' => $itemSesi->status_efektif === 'terjadwal',
-                                        'bg-palegold text-espresso' => $itemSesi->status_efektif === 'berlangsung',
-                                        'bg-forest-50 text-forest-600' => $itemSesi->status_efektif === 'selesai',
-                                        'bg-ember-100 text-ember-600' => $itemSesi->status_efektif === 'dibatalkan',
-                                    ])>{{ ucfirst($itemSesi->status_efektif) }}</span>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        @foreach ($sesiHari->map(fn ($s) => $s->status_efektif)->unique() as $statusSesi)
+                                            <span @class([
+                                                'inline-flex rounded-lg px-2.5 py-1.5 text-[11px] font-bold leading-tight',
+                                                'bg-sandgold text-bronze' => $statusSesi === 'terjadwal',
+                                                'bg-palegold text-espresso' => $statusSesi === 'berlangsung',
+                                                'bg-forest-50 text-forest-600' => $statusSesi === 'selesai',
+                                                'bg-ember-100 text-ember-600' => $statusSesi === 'dibatalkan',
+                                            ])>{{ ucfirst($statusSesi) }}</span>
+                                        @endforeach
+                                    </div>
                                 </td>
                                 <td class="px-5 py-4">
                                     <div class="flex items-center justify-end gap-2">
-                                        @if ($itemSesi->status_efektif !== 'dibatalkan')
-                                            <a href="{{ route('admin.manajemenJadwal.sesi.edit', array_merge(['classSession' => $itemSesi], ['dari' => $dari->toDateString(), 'sampai' => $sampai->toDateString()])) }}"
-                                               aria-label="Ubah sesi {{ $itemSesi->classGroup?->code ?? '' }} pukul {{ substr((string) $itemSesi->start_time, 0, 5) }}"
+                                        @php($editSesi = $sesiHari->where('status_efektif', '!=', 'dibatalkan')->first())
+                                        @if ($editSesi)
+                                            <a href="{{ route('admin.manajemenJadwal.sesi.edit', array_merge(['classSession' => $editSesi], ['dari' => $dari->toDateString(), 'sampai' => $sampai->toDateString()])) }}"
+                                               aria-label="Ubah sesi {{ $editSesi->classGroup?->code ?? '' }} pukul {{ substr((string) $editSesi->start_time, 0, 5) }}"
                                                class="grid h-9 w-9 place-items-center rounded-lg border border-line bg-white text-bark-400 transition hover:bg-sand hover:text-espresso">
                                                 @include('layouts.partials.icon', ['name' => 'pen-line', 'class' => 'h-4 w-4'])
                                             </a>
