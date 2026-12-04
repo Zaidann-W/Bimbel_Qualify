@@ -30,7 +30,7 @@ class DataSiswaController extends Controller
         ];
 
         $siswaQuery = Student::query()
-            ->with(['guardians', 'enrollments.classGroup'])
+            ->with(['guardians', 'enrollments.classGroup', 'application'])
             ->when($filters['q'] !== '', function ($query) use ($filters) {
                 $keyword = '%'.$filters['q'].'%';
                 $query->where(function ($inner) use ($keyword) {

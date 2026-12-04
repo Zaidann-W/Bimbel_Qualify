@@ -63,14 +63,6 @@
                     </select>
                 </label>
                 <label class="block">
-                    <span class="{{ $labelClass }}">Jam Mulai *</span>
-                    <input type="time" name="start_time" value="{{ $nilai('start_time', substr($classSession->start_time, 0, 5)) }}" required class="{{ $inputClass }}">
-                </label>
-                <label class="block">
-                    <span class="{{ $labelClass }}">Jam Selesai *</span>
-                    <input type="time" name="end_time" value="{{ $nilai('end_time', substr($classSession->end_time, 0, 5)) }}" required class="{{ $inputClass }}">
-                </label>
-                <label class="block">
                     <span class="{{ $labelClass }}">Mata Pelajaran *</span>
                     <select name="subject_id" required class="{{ $inputClass }}">
                         <option value="">Pilih mata pelajaran</option>

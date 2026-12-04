@@ -105,6 +105,45 @@ test('admin can approve application status to diterima', function () {
         ->exists())->toBeTrue();
 });
 
+test('nama orang tua dari pendaftaran tampil di data siswa setelah diterima', function () {
+    $app = pendingApplication();
+
+    $this->actingAs($this->admin)
+        ->patch(route('admin.pendaftaran.status', $app->registration_number), [
+            'status' => 'diterima',
+        ])
+        ->assertSessionHas('success');
+
+    $this->actingAs($this->admin)
+        ->get(route('admin.dataSiswa'))
+        ->assertOk()
+        ->assertSee('Budi Santoso')
+        ->assertSee('Siti Aminah');
+});
+
+test('data siswa memakai nama wali dari pendaftaran saat relasi guardian kosong', function () {
+    $student = Student::create([
+        'full_name' => 'Rina Kusuma',
+        'education_level' => 'SD',
+        'status' => 'aktif',
+    ]);
+
+    Application::create([
+        'registration_number' => 'REG-2026-0099',
+        'full_name' => 'Rina Kusuma',
+        'status' => 'diterima',
+        'student_id' => $student->id,
+        'guardian_name' => 'Ibu Ani Kusuma',
+        'guardian_phone' => '081234567893',
+    ]);
+
+    $this->actingAs($this->admin)
+        ->get(route('admin.dataSiswa'))
+        ->assertOk()
+        ->assertSee('Rina Kusuma')
+        ->assertSee('Ibu Ani Kusuma');
+});
+
 test('admin can reject application with review note', function () {
     $app = pendingApplication();
 

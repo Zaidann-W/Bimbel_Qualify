@@ -119,6 +119,8 @@
                             @php
                                 $status = $statusPil[$row->status] ?? ['label' => ucfirst($row->status), 'kelas' => 'bg-sand text-muted'];
                                 $guardian = $row->guardians->firstWhere('pivot.is_primary_contact', true) ?? $row->guardians->first();
+                                $namaOrtu = $guardian?->name ?? $row->application?->guardian_name;
+                                $waOrtu = $guardian?->phone_wa ?? $row->application?->guardian_phone;
                                 $kelasAktif = $row->enrollments->firstWhere('status', 'aktif');
                                 $inisial = \Illuminate\Support\Str::of($row->full_name)->explode(' ')->take(2)->map(fn ($word) => mb_strtoupper(mb_substr($word, 0, 1)))->implode('');
                             @endphp
@@ -140,8 +142,8 @@
                                     </div>
                                 </td>
                                 <td class="px-5 py-4">
-                                    <p class="text-[13px] font-medium leading-snug text-ink">{{ $guardian?->name ?? '-' }}</p>
-                                    <p class="mt-1.5 text-[11.5px] leading-snug text-muted">{{ $guardian?->phone_wa ?? '-' }}</p>
+                                    <p class="text-[13px] font-medium leading-snug text-ink">{{ $namaOrtu ?? '-' }}</p>
+                                    <p class="mt-1.5 text-[11.5px] leading-snug text-muted">{{ $waOrtu ?? '-' }}</p>
                                 </td>
                                 <td class="px-5 py-4">
                                     <span class="inline-flex rounded-lg px-2.5 py-1.5 text-[11px] font-bold leading-tight {{ $status['kelas'] }}">

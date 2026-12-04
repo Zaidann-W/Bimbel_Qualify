@@ -52,6 +52,15 @@ class Student extends Model
             ->withTimestamps();
     }
 
+    /**
+     * Data pendaftaran asal siswa, dipakai sebagai cadangan informasi wali
+     * ketika relasi guardian belum terbentuk.
+     */
+    public function application()
+    {
+        return $this->hasOne(Application::class, 'student_id');
+    }
+
     public function invoices()
     {
         return $this->hasMany(Invoice::class);

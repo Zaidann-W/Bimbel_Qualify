@@ -336,10 +336,10 @@
 
                 <label class="block">
                     <span class="{{ $labelClass }}">Rombel *</span>
-                    <select name="class_group_id" required class="{{ $inputClass }}">
+                    <select name="class_group_id" required class="{{ $inputClass }}" id="rombel-select">
                         <option value="">Pilih rombel</option>
                         @foreach ($kelas as $item)
-                            <option value="{{ $item->id }}">{{ $item->code }}</option>
+                            <option value="{{ $item->id }}" data-code="{{ $item->code }}">{{ $item->code }}</option>
                         @endforeach
                     </select>
                 </label>
@@ -354,7 +354,9 @@
                         <!-- Trigger tombol -->
                         <button type="button" id="subject-select-trigger"
                                 class="w-full flex items-center justify-between gap-2 rounded-lg border border-line bg-white px-3 py-2.5 text-[13px] text-ink transition focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30"
-                                aria-expanded="false" aria-haspopup="listbox">
+                                aria-expanded="false" aria-haspopup="listbox"
+                                disabled
+                                title="Pilih rombel terlebih dahulu">
                             <span id="subject-select-display" class="flex-1 min-w-0 text-left overflow-hidden text-ellipsis whitespace-nowrap text-muted">Pilih mata pelajaran</span>
                             <span id="subject-select-count" class="hidden shrink-0 text-[10px] font-bold bg-bronze/10 text-bronze px-1.5 py-0.5 rounded">0</span>
                             @include('layouts.partials.icon', ['name' => 'chevron-down', 'class' => 'h-4 w-4 text-bark-300 shrink-0 transition-transform duration-200', 'aria-hidden' => 'true'])
@@ -373,8 +375,12 @@
                             <div id="subject-select-options" class="max-h-64 overflow-y-auto">
                                 @foreach ($mapel as $item)
                                     @php($isChecked = in_array($item->id, $selectedSubjectIds))
+                                    @php($isSma = in_array($item->id, [14, 15, 17, 18, 19, 20]))
+                                    @php($level = $isSma ? 'sma' : 'sd_smp')
                                     <label class="flex items-center gap-3 px-3 py-2.5 cursor-pointer hover:bg-sand border-b border-line/50 last:border-0 group"
-                                           data-subject-id="{{ $item->id }}">
+                                           data-subject-id="{{ $item->id }}"
+                                           data-level="{{ $level }}"
+                                           data-name="{{ $item->name }}">
                                         <input type="checkbox" value="{{ $item->id }}"
                                                {{ $isChecked ? 'checked' : '' }}
                                                class="subject-checkbox sr-only peer" />
@@ -422,37 +428,6 @@
                     </select>
                 </label>
 
-                <label class="block">
-                    <span class="{{ $labelClass }}">Minggu Ke- (kosongkan untuk semua)</span>
-                    <div class="mt-1.5 flex flex-wrap gap-2">
-                        @foreach ([1 => 'Minggu 1', 2 => 'Minggu 2', 3 => 'Minggu 3', 4 => 'Minggu 4', 5 => 'Minggu 5'] as $value => $label)
-                            @php($isChecked = in_array($value, old('week_of_month', [])))
-                            <label class="flex items-center gap-1.5 cursor-pointer">
-                                <input type="checkbox" name="week_of_month[]" value="{{ $value }}"
-                                       {{ $isChecked ? 'checked' : '' }}
-                                       class="rounded border border-line text-gold focus:ring-gold">
-                                <span class="text-[12px] text-bark-600">{{ $label }}</span>
-                            </label>
-                        @endforeach
-                    </div>
-                    <p class="mt-1 text-[11px] text-muted">Kosongkan jika jadwal berlaku setiap minggu.</p>
-                </label>
-
-                <label class="block">
-                    <span class="{{ $labelClass }}">Jam Mulai *</span>
-                    <input type="time" name="start_time" value="15:30" required class="{{ $inputClass }}">
-                </label>
-
-                <label class="block">
-                    <span class="{{ $labelClass }}">Jam Selesai *</span>
-                    <input type="time" name="end_time" value="17:30" required class="{{ $inputClass }}">
-                </label>
-
-                <label class="block">
-                    <span class="{{ $labelClass }}">Topik Pertemuan</span>
-                    <input type="text" name="topic" maxlength="255" placeholder="Contoh: Persamaan Kuadrat" class="{{ $inputClass }}">
-                </label>
-
                 <label class="block lg:col-span-2">
                     <span class="{{ $labelClass }}">Dari Tanggal *</span>
                     <input type="date" id="aturan-dari" name="from_date" value="{{ old('from_date', $dari->toDateString()) }}" required class="{{ $inputClass }}">
@@ -462,21 +437,6 @@
                     <span class="{{ $labelClass }}">Sampai Tanggal *</span>
                     <input type="date" id="aturan-sampai" name="to_date" value="{{ old('to_date', $sampai->toDateString()) }}" required class="{{ $inputClass }}">
                 </label>
-
-                <div class="lg:col-span-4">
-                    <p class="text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted mb-2">Preset rentang tanggal</p>
-                    <div class="flex flex-wrap gap-2">
-                        <button type="button" data-preset="minggu-ini"
-                                class="rounded-lg border border-line bg-white px-3 py-1.5 text-[11.5px] font-semibold text-espresso transition hover:bg-sand">
-                            Minggu Ini
-                        </button>
-                        <button type="button" data-preset="bulan-ini"
-                                class="rounded-lg border border-line bg-white px-3 py-1.5 text-[11.5px] font-semibold text-espresso transition hover:bg-sand">
-                            Bulan Ini
-                        </button>
-                        <p class="text-[11.5px] font-medium text-muted self-end">Rentang maksimal 92 hari (1 kuartal) per proses.</p>
-                    </div>
-                </div>
 
                 <div class="lg:col-span-4 flex items-end">
                     <button type="submit"
@@ -720,30 +680,38 @@
                 .map((cb) => cb.value));
 
             const updateUI = () => {
-                // Update hidden input (form submission)
+                // Hanya hitung subject yang terlihat (tidak disembunyikan search atau filter level)
+                const visibleSelected = Array.from(selected).filter((id) => {
+                    const cb = options.querySelector(`input[value="${id}"]`);
+                    const label = cb?.closest('label');
+                    return label && !label.classList.contains('hidden') && !label.classList.contains('level-hidden');
+                });
+
+                // Update hidden input (form submission) - kirim semua yang terpilih, tidak hanya yang terlihat
                 hiddenInput.value = Array.from(selected).join(',');
 
                 // Update trigger display
-                if (selected.size === 0) {
+                if (visibleSelected.length === 0) {
                     display.textContent = 'Pilih mata pelajaran';
                     display.className = 'flex-1 min-w-0 text-left overflow-hidden text-ellipsis whitespace-nowrap text-muted';
                     countBadge.classList.add('hidden');
                 } else {
-                    const pertama = options.querySelector(`input[value="${Array.from(selected)[0]}"]`).closest('label').querySelector('span:last-child').textContent;
-                    display.textContent = selected.size > 1
-                        ? `${pertama} + ${selected.size - 1} lainnya`
+                    const pertamaId = visibleSelected[0];
+                    const pertama = options.querySelector(`input[value="${pertamaId}"]`).closest('label').querySelector('span:last-child').textContent;
+                    display.textContent = visibleSelected.length > 1
+                        ? `${pertama} + ${visibleSelected.length - 1} lainnya`
                         : pertama;
                     display.className = 'flex-1 min-w-0 text-left overflow-hidden text-ellipsis whitespace-nowrap text-ink font-semibold';
-                    countBadge.textContent = selected.size;
+                    countBadge.textContent = visibleSelected.length;
                     countBadge.classList.remove('hidden');
                 }
 
                 // Rotate icon
                 icon.style.transform = dropdown.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
 
-                // Rebuild chips
+                // Rebuild chips - hanya untuk subject yang terlihat
                 chips.innerHTML = '';
-                Array.from(selected).forEach((id) => {
+                visibleSelected.forEach((id) => {
                     const cb = options.querySelector(`input[value="${id}"]`);
                     const label = cb.closest('label');
                     const nama = label.querySelector('span:last-child').textContent;
@@ -778,6 +746,7 @@
                 options.querySelectorAll('label').forEach((label) => {
                     label.classList.toggle('hidden', !label.textContent.toLowerCase().includes(kata));
                 });
+                filterByRombel();
             });
 
             options.addEventListener('change', (e) => {
@@ -806,6 +775,60 @@
                     trigger.setAttribute('aria-expanded', 'false');
                 }
             });
+
+            // Filter mata pelajaran berdasarkan rombel (level + dedup nama)
+            const rombelSelect = document.getElementById('rombel-select');
+            const smaCodes = ['10.1', '10.2', '11.1', '11.2', '12.1', '12.2'];
+
+            // CSS untuk menyembunyikan opsi yang tidak sesuai level rombel
+            const style = document.createElement('style');
+            style.textContent = '.level-hidden { display: none !important; }';
+            document.head.appendChild(style);
+
+            const filterByRombel = () => {
+                if (!rombelSelect) return;
+                const selectedOption = rombelSelect.options[rombelSelect.selectedIndex];
+                const rombelCode = selectedOption?.dataset?.code ?? '';
+                const isSma = smaCodes.includes(rombelCode);
+                const targetLevel = isSma ? 'sma' : 'sd_smp';
+
+                const seenNames = new Set();
+
+                options.querySelectorAll('label[data-level]').forEach((label) => {
+                    const matchLevel = label.dataset.level === targetLevel;
+                    const name = label.dataset.name ?? '';
+
+                    // Hide if wrong level OR duplicate name within same level
+                    if (!matchLevel || seenNames.has(name)) {
+                        label.classList.add('level-hidden');
+                        return;
+                    }
+
+                    seenNames.add(name);
+                    label.classList.remove('level-hidden');
+                });
+
+                // Deselect subject yang sekarang disembunyikan oleh filter level
+                options.querySelectorAll('.subject-checkbox:checked').forEach((cb) => {
+                    const label = cb.closest('label');
+                    if (label && label.classList.contains('level-hidden')) {
+                        cb.checked = false;
+                        selected.delete(cb.value);
+                    }
+                });
+
+                // Enable trigger hanya setelah rombel dipilih
+                const hasRombel = rombelSelect.value !== '';
+                trigger.disabled = !hasRombel;
+                trigger.title = hasRombel ? '' : 'Pilih rombel terlebih dahulu';
+
+                updateUI();
+            };
+
+            if (rombelSelect) {
+                rombelSelect.addEventListener('change', filterByRombel);
+                filterByRombel();
+            }
 
             // Inisialisasi chip dari old input
             updateUI();

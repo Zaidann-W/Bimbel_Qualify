@@ -47,19 +47,23 @@
             <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <label class="block">
                     <span class="{{ $labelClass }}">Rombel *</span>
-                    <select name="class_group_id" required class="{{ $inputClass }}">
+                    <select name="class_group_id" required class="{{ $inputClass }}" id="rombel-select">
                         <option value="">Pilih rombel</option>
                         @foreach ($kelas as $item)
-                            <option value="{{ $item->id }}" @selected((int) $nilai('class_group_id', $scheduleRule->class_group_id) === $item->id)>{{ $item->code }}</option>
+                            <option value="{{ $item->id }}" data-code="{{ $item->code }}" @selected((int) $nilai('class_group_id', $scheduleRule->class_group_id) === $item->id)>{{ $item->code }}</option>
                         @endforeach
                     </select>
                 </label>
                 <label class="block">
                     <span class="{{ $labelClass }}">Mata Pelajaran *</span>
-                    <select name="subject_id" required class="{{ $inputClass }}">
+                    <select name="subject_id" required class="{{ $inputClass }}" id="subject-select">
                         <option value="">Pilih mata pelajaran</option>
                         @foreach ($mapel as $item)
-                            <option value="{{ $item->id }}" @selected((int) $nilai('subject_id', $scheduleRule->subject_id) === $item->id)>{{ $item->name }}</option>
+                            @php
+                                $isSma = in_array($item->id, [14, 15, 17, 18, 19, 20]);
+                                $level = $isSma ? 'sma' : 'sd_smp';
+                            @endphp
+                            <option value="{{ $item->id }}" data-level="{{ $level }}" data-name="{{ $item->name }}" @selected((int) $nilai('subject_id', $scheduleRule->subject_id) === $item->id)>{{ $item->name }}</option>
                         @endforeach
                     </select>
                 </label>
@@ -125,4 +129,59 @@
         </div>
     </form>
 </div>
+
+@push('scripts')
+<script>
+    (() => {
+        const rombelSelect = document.getElementById('rombel-select');
+        const subjectSelect = document.getElementById('subject-select');
+        const smaCodes = ['10.1', '10.2', '11.1', '11.2', '12.1', '12.2'];
+
+        if (!rombelSelect || !subjectSelect) return;
+
+        // Subject dropdown disabled until rombel is chosen
+        subjectSelect.disabled = true;
+        subjectSelect.title = 'Pilih rombel terlebih dahulu';
+
+        const filterSubjects = () => {
+            const selectedOption = rombelSelect.options[rombelSelect.selectedIndex];
+            const rombelCode = selectedOption?.dataset?.code ?? '';
+            const isSma = smaCodes.includes(rombelCode);
+            const targetLevel = isSma ? 'sma' : 'sd_smp';
+
+            const seenNames = new Set();
+            let firstVisibleId = null;
+
+            subjectSelect.querySelectorAll('option[data-level]').forEach((opt) => {
+                const matchLevel = opt.dataset.level === targetLevel;
+                const name = opt.dataset.name ?? '';
+
+                // Hide if wrong level OR duplicate name within same level
+                if (!matchLevel || seenNames.has(name)) {
+                    opt.hidden = true;
+                    opt.disabled = true;
+                    return;
+                }
+
+                seenNames.add(name);
+                opt.hidden = false;
+                opt.disabled = false;
+
+                if (!firstVisibleId) firstVisibleId = opt.value;
+            });
+
+            // Enable subject dropdown only when a rombel is selected
+            const hasRombel = rombelSelect.value !== '';
+            subjectSelect.disabled = !hasRombel;
+            subjectSelect.title = hasRombel ? '' : 'Pilih rombel terlebih dahulu';
+
+            // Reset selection; pick first visible if rombel already had a value before
+            subjectSelect.value = hasRombel && subjectSelect.options[subjectSelect.selectedIndex]?.hidden ? firstVisibleId : subjectSelect.value;
+        };
+
+        rombelSelect.addEventListener('change', filterSubjects);
+        filterSubjects();
+    })();
+</script>
+@endpush
 @endsection

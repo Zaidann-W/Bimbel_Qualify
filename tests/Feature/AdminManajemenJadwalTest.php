@@ -92,7 +92,7 @@ beforeEach(function () {
 });
 
 test('halaman manajemen jadwal menampilkan aturan dan sesi terjadwal', function () {
-    $this->get(route('admin.manajemenJadwal', ['tab' => 'aturan']))
+    $this->get(route('admin.manajemenJadwal'))
         ->assertOk()
         ->assertSee('Manajemen Jadwal Sesi')
         ->assertSee('Aturan Jadwal Mingguan')
@@ -136,7 +136,7 @@ test('admin bisa membuat aturan jadwal mingguan', function () {
         'weekday' => 5,
         'start_time' => '18:30',
         'end_time' => '20:00',
-    ])->assertRedirect(route('admin.manajemenJadwal', ['tab' => 'aturan']));
+    ])->assertRedirect(route('admin.manajemenJadwal', ['tab' => 'sesi']));
 
     $this->assertDatabaseHas('schedule_rules', [
         'class_group_id' => $this->classId,
@@ -325,7 +325,7 @@ test('menghapus aturan jadwal mempertahankan sesi lampau beserta presensinya', f
     ]);
 
     $this->delete(route('admin.manajemenJadwal.aturan.destroy', $this->ruleId))
-        ->assertRedirect(route('admin.manajemenJadwal', ['tab' => 'aturan']));
+        ->assertRedirect(route('admin.manajemenJadwal', ['tab' => 'sesi']));
 
     $this->assertDatabaseMissing('schedule_rules', ['id' => $this->ruleId]);
     $this->assertDatabaseCount('class_sessions', 1);
@@ -349,7 +349,7 @@ test('menghapus aturan jadwal menghapus sesi yang akan datang', function () {
     ]);
 
     $this->delete(route('admin.manajemenJadwal.aturan.destroy', $this->ruleId))
-        ->assertRedirect(route('admin.manajemenJadwal', ['tab' => 'aturan']));
+        ->assertRedirect(route('admin.manajemenJadwal', ['tab' => 'sesi']));
 
     $this->assertDatabaseMissing('schedule_rules', ['id' => $this->ruleId]);
     $this->assertDatabaseCount('class_sessions', 0);
@@ -764,8 +764,8 @@ test('generate tanpa aturan jadwal menjelaskan bahwa aturan harus dibuat dulu', 
             'to_date' => '2026-10-31',
         ])
         ->assertOk()
-        ->assertSee('Belum ada aturan jadwal mingguan')
-        ->assertSee('Buat aturan terlebih dahulu');
+        ->assertSee('Belum ada jadwal tersimpan')
+        ->assertSee('Isi formulir Buat Jadwal');
 });
 
 test('ringkasan generate menampilkan rincian sesi yang dilewati', function () {
@@ -801,13 +801,14 @@ test('generate mempertahankan rentang tanggal agar hasil generate langsung terli
         ->assertSee('Kamis, 29 Okt 2026');
 });
 
-test('tab sesi terjadwal menunjuk ke tab aturan saat belum ada aturan', function () {
+test('tab sesi terjadwal mengarahkan ke formulir buat jadwal saat belum ada jadwal', function () {
     DB::table('schedule_rules')->delete();
 
     $this->get(route('admin.manajemenJadwal', ['tab' => 'sesi']))
         ->assertOk()
-        ->assertSee('Belum ada aturan jadwal mingguan')
-        ->assertSee('Buat aturan dulu di tab');
+        ->assertSee('Belum ada sesi pada rentang ini')
+        ->assertSee('Buat Jadwal')
+        ->assertDontSee('Aturan Mingguan');
 });
 
 test('tab sesi terjadwal menampilkan daftar sesi pada rentang bulan berjalan', function () {

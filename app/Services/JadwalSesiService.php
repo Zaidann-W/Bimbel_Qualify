@@ -75,7 +75,7 @@ class JadwalSesiService
         ];
 
         if ($rules->isEmpty()) {
-            $ringkasan['alasan_kosong'] = 'Belum ada aturan jadwal mingguan. Buat aturan terlebih dahulu.';
+            $ringkasan['alasan_kosong'] = 'Belum ada jadwal tersimpan. Isi formulir Buat Jadwal di atas terlebih dahulu.';
             $ringkasan['butuh_aturan'] = true;
 
             return $ringkasan;
