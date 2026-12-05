@@ -95,6 +95,7 @@ test('halaman manajemen jadwal menampilkan aturan dan sesi terjadwal', function 
     $this->get(route('admin.manajemenJadwal'))
         ->assertOk()
         ->assertSee('Manajemen Jadwal Sesi')
+        ->assertSee('Kembali ke Absensi & Jadwal')
         ->assertSee('Aturan Jadwal Mingguan')
         ->assertSee('12-IPA-1')
         ->assertSee('Dimas Wahyu, S.Pd')

@@ -23,6 +23,12 @@
                 masih bisa diubah atau dibatalkan satu per satu.
             </p>
         </div>
+
+        <a href="{{ route('admin.absensiJadwal') }}"
+           class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 py-2.5 text-[13px] font-semibold text-ink transition hover:border-bronze hover:text-bronze">
+            @include('layouts.partials.icon', ['name' => 'arrow-left', 'class' => 'h-4 w-4'])
+            Kembali ke Absensi &amp; Jadwal
+        </a>
     </div>
 </section>
 
