@@ -67,15 +67,43 @@
                                         <p class="text-[11px] text-muted">Pilih rombel tempat siswa akan mengikuti pembelajaran.</p>
                                     </div>
                                     <div class="space-y-2">
-                                        <label class="block text-[12.5px] font-semibold text-muted">Password Siswa</label>
-                                        <input type="password" name="siswa_password"
-                                               class="block w-full rounded-lg border border-line bg-white px-4 py-2.5 text-ink focus:border-gold focus:ring-1 focus:ring-gold">
+                                        <label for="siswa_password" class="block text-[12.5px] font-semibold text-muted">Password Siswa</label>
+                                        <div class="relative">
+                                            <input type="password" name="siswa_password" id="siswa_password"
+                                                   class="block w-full rounded-lg border border-line bg-white px-4 py-2.5 pr-11 text-ink focus:border-gold focus:ring-1 focus:ring-gold">
+                                            <button type="button"
+                                                    class="absolute inset-y-0 right-0 inline-flex items-center px-3 text-ink/45 transition-colors hover:text-ink"
+                                                    aria-label="Tampilkan kata sandi"
+                                                    aria-controls="siswa_password"
+                                                    onclick="togglePassword('siswa_password', this)">
+                                                <span class="icon-eye">
+                                                    @include('partials.icon', ['name' => 'eye', 'size' => 18])
+                                                </span>
+                                                <span class="icon-eye-off hidden">
+                                                    @include('partials.icon', ['name' => 'eye-off', 'size' => 18])
+                                                </span>
+                                            </button>
+                                        </div>
                                         <p class="text-[11px] text-muted">Minimal 8 karakter.</p>
                                     </div>
                                     <div class="space-y-2">
-                                        <label class="block text-[12.5px] font-semibold text-muted">Konfirmasi Password Siswa</label>
-                                        <input type="password" name="siswa_password_confirmation"
-                                               class="block w-full rounded-lg border border-line bg-white px-4 py-2.5 text-ink focus:border-gold focus:ring-1 focus:ring-gold">
+                                        <label for="siswa_password_confirmation" class="block text-[12.5px] font-semibold text-muted">Konfirmasi Password Siswa</label>
+                                        <div class="relative">
+                                            <input type="password" name="siswa_password_confirmation" id="siswa_password_confirmation"
+                                                   class="block w-full rounded-lg border border-line bg-white px-4 py-2.5 pr-11 text-ink focus:border-gold focus:ring-1 focus:ring-gold">
+                                            <button type="button"
+                                                    class="absolute inset-y-0 right-0 inline-flex items-center px-3 text-ink/45 transition-colors hover:text-ink"
+                                                    aria-label="Tampilkan kata sandi"
+                                                    aria-controls="siswa_password_confirmation"
+                                                    onclick="togglePassword('siswa_password_confirmation', this)">
+                                                <span class="icon-eye">
+                                                    @include('partials.icon', ['name' => 'eye', 'size' => 18])
+                                                </span>
+                                                <span class="icon-eye-off hidden">
+                                                    @include('partials.icon', ['name' => 'eye-off', 'size' => 18])
+                                                </span>
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             </fieldset>
@@ -107,3 +135,24 @@
         </div>
     </section>
 @endsection
+
+@push('scripts')
+    <script>
+        function togglePassword(inputId, button) {
+            var input = document.getElementById(inputId);
+            var iconEye = button.querySelector('.icon-eye');
+            var iconEyeOff = button.querySelector('.icon-eye-off');
+
+            if (!input || !iconEye || !iconEyeOff) {
+                return;
+            }
+
+            var isPassword = input.type === 'password';
+            input.type = isPassword ? 'text' : 'password';
+            button.setAttribute('aria-label', isPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+            iconEye.classList.toggle('hidden', isPassword);
+            iconEyeOff.classList.toggle('hidden', !isPassword);
+            input.focus();
+        }
+    </script>
+@endpush
