@@ -16,7 +16,11 @@
     </head>
 
     <body class="bg-cream text-ink">
-        @include('partials.header')
+        @hasSection('hide_header')
+            {{-- Navbar utama sengaja tidak ditampilkan pada halaman ini. --}}
+        @else
+            @include('partials.header')
+        @endif
 
         <main>
             @include('partials.flash')

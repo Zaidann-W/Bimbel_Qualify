@@ -304,6 +304,22 @@ test('payment page is accessible for approved application', function () {
         ->assertSee($app->registration_number);
 });
 
+test('payment page hides the main navbar', function () {
+    $app = pendingApplication(['status' => 'diterima']);
+
+    $this->get(route('pendaftaran.bayar', $app->registration_number))
+        ->assertStatus(200)
+        ->assertDontSee('Masuk / Login')
+        ->assertDontSee('Daftar Sekarang')
+        ->assertDontSee('Cek Status Pendaftaran');
+});
+
+test('other public pages still show the main navbar', function () {
+    $this->get(route('home'))
+        ->assertStatus(200)
+        ->assertSee('Masuk / Login');
+});
+
 test('payment page rejects application that is not yet approved', function () {
     $app = pendingApplication(['status' => 'menunggu_review']);
 

@@ -2,6 +2,8 @@
 
 @section('title', 'Pembayaran Pendaftaran — Bimbel QUALIFY')
 
+@section('hide_header', true)
+
 @section('content')
     <section class="relative overflow-hidden bg-cream py-24">
         <div class="relative mx-auto max-w-[1400px] px-6 lg:px-12">
