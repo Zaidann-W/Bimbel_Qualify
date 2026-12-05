@@ -179,53 +179,6 @@ test('tentor dapat menandai tiket selesai', function () {
     $this->assertNotNull($ticket->fresh()->resolved_at);
 });
 
-test('admin dapat menugaskan tentor ke tiket', function () {
-    $admin = User::factory()->create(['role' => 'admin', 'status' => 'aktif']);
-    $this->actingAs($admin);
-
-    $ticket = QualifixTicket::create([
-        'ticket_number' => 'KPR-TEST-004',
-        'student_id' => $this->siswa->id,
-        'subject_id' => $this->mapel->id,
-        'title' => 'Uji Tugaskan',
-        'question' => 'Pertanyaan',
-        'status' => 'menunggu_tentor',
-    ]);
-
-    $this->post(route('admin.qualifix.assign', $ticket->id), [
-        'staff_id' => $this->tentor->id,
-    ])->assertStatus(302)->assertSessionHas('sukses');
-
-    $this->assertDatabaseHas('qualifix_assignments', [
-        'ticket_id' => $ticket->id,
-        'staff_id' => $this->tentor->id,
-    ]);
-});
-
-test('admin dapat mengubah status tiket', function () {
-    $admin = User::factory()->create(['role' => 'admin', 'status' => 'aktif']);
-    $this->actingAs($admin);
-
-    $ticket = QualifixTicket::create([
-        'ticket_number' => 'KPR-TEST-005',
-        'student_id' => $this->siswa->id,
-        'subject_id' => $this->mapel->id,
-        'title' => 'Uji Status',
-        'question' => 'Pertanyaan',
-        'status' => 'menunggu_tentor',
-    ]);
-
-    $this->patch(route('admin.qualifix.status', $ticket->id), [
-        'status' => 'selesai',
-    ])->assertStatus(302)->assertSessionHas('sukses');
-
-    $this->assertDatabaseHas('qualifix_tickets', [
-        'id' => $ticket->id,
-        'status' => 'selesai',
-    ]);
-    $this->assertNotNull($ticket->fresh()->resolved_at);
-});
-
 test('nomor tiket unik dan berurutan per bulan', function () {
     $this->actingAs($this->siswaUser);
 

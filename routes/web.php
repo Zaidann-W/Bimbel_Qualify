@@ -14,7 +14,6 @@ use App\Http\Controllers\Admin\ManajemenMateriController;
 use App\Http\Controllers\Admin\PendaftaranController;
 use App\Http\Controllers\Admin\PengaturanController;
 use App\Http\Controllers\Admin\PengaturanWebsiteController;
-use App\Http\Controllers\Admin\QualifixController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
@@ -119,10 +118,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
     Route::post('/manajemen-jadwal/ruang', [ManajemenJadwalController::class, 'storeRuang'])->name('manajemenJadwal.ruang.store');
     Route::put('/manajemen-jadwal/ruang/{room}', [ManajemenJadwalController::class, 'updateRuang'])->name('manajemenJadwal.ruang.update');
     Route::delete('/manajemen-jadwal/ruang/{room}', [ManajemenJadwalController::class, 'destroyRuang'])->name('manajemenJadwal.ruang.destroy');
-
-    Route::get('/qualifix', [QualifixController::class, 'index'])->name('qualifix');
-    Route::post('/qualifix/{ticket}/tugaskan', [QualifixController::class, 'assign'])->name('qualifix.assign');
-    Route::patch('/qualifix/{ticket}/status', [QualifixController::class, 'updateStatus'])->name('qualifix.status');
 
     Route::get('/laporan-pengaturan', [LaporanPengaturanController::class, 'index'])->name('laporanPengaturan');
 

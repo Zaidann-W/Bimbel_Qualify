@@ -239,49 +239,6 @@
         {{-- Kolom kanan --}}
         <div class="space-y-4">
 
-            {{-- QualiFix --}}
-            <section class="rounded-3xl border border-line/80 bg-white p-5">
-                <div class="flex items-start justify-between gap-3">
-                    <div class="flex min-w-0 gap-3">
-                        <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-palegold text-espresso">
-                            @include('layouts.partials.icon', ['name' => 'help-circle', 'class' => 'h-4 w-4'])
-                        </span>
-                        <div class="min-w-0">
-                            <h2 class="max-w-[160px] text-[14.5px] font-bold leading-snug text-ink">QualiFix Siswa Hari Ini</h2>
-                            <p class="mt-0.5 max-w-[145px] text-[11.5px] text-muted">Bimbingan Tatap Muka 1-on-1</p>
-                        </div>
-                    </div>
-                    <span class="w-[46px] shrink-0 rounded-full bg-gold px-2 py-1 text-center text-[10.5px] font-bold leading-tight text-espresso">
-                        {{ $dashboard['qualifix']['butuhTentor'] }} Antrian
-                    </span>
-                </div>
-
-                <div class="mt-4 grid grid-cols-2 gap-3">
-                    <div class="rounded-xl bg-shell px-3.5 py-3">
-                        <p class="text-[9.5px] font-bold uppercase tracking-[0.08em] text-muted">Tiket Masuk</p>
-                        <p class="mt-1 text-[16px] font-extrabold leading-none text-ink">{{ $dashboard['qualifix']['masuk'] }} Tiket</p>
-                    </div>
-                    <div class="rounded-xl bg-shell px-3.5 py-3">
-                        <p class="text-[9.5px] font-bold uppercase tracking-[0.08em] text-muted">Butuh Tentor</p>
-                        <p class="mt-1 text-[16px] font-extrabold leading-none text-[#c9971b]">{{ $dashboard['qualifix']['butuhTentor'] }} Tiket</p>
-                    </div>
-                </div>
-
-                <div class="mt-3.5 h-1.5 overflow-hidden rounded-full bg-sand" role="img" aria-label="{{ $dashboard['qualifix']['selesai'] }} dari {{ $dashboard['qualifix']['masuk'] }} tiket terlayani hari ini">
-                    <div class="h-full rounded-full bg-gradient-to-r from-bronze to-gold" style="width: {{ $dashboard['qualifix']['progress'] }}%"></div>
-                </div>
-
-                <div class="mt-3 flex justify-between">
-                    <a href="{{ route('admin.qualifix') }}" class="text-[13px] font-semibold text-[#c08a15] hover:underline">
-                        Kelola Tiket QualiFix
-                    </a>
-                    <a href="{{ route('admin.qualifix') }}" aria-label="Kelola Tiket QualiFix"
-                       class="text-[13px] font-semibold text-[#c08a15] hover:underline">
-                        <span aria-hidden="true">→</span>
-                    </a>
-                </div>
-            </section>
-
             {{-- Agenda & sistem bimbel --}}
             <section class="rounded-3xl border border-line/80 bg-white p-5">
                 <div class="flex items-center gap-2.5">

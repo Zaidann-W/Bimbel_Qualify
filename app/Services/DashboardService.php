@@ -302,7 +302,6 @@ class DashboardService
      *     registrations: array<int, array<string, mixed>>,
      *     sessions: array{sore: array<int, array<string, mixed>>, malam: array<int, array<string, mixed>>},
      *     cash: array<string, mixed>,
-     *     qualifix: array<string, mixed>,
      *     agenda: array<string, mixed>
      * }
      */
@@ -314,7 +313,6 @@ class DashboardService
         $attendance = $this->todayAttendanceRate();
         $sessions = $this->todaySessions($today);
         $cash = $this->todayCash($today);
-        $qualifix = $this->todayQualifix();
 
         return [
             'stats' => [
@@ -353,7 +351,6 @@ class DashboardService
             'registrationTotal' => $pendingCount,
             'sessions' => $sessions,
             'cash' => $cash,
-            'qualifix' => $qualifix,
             'agenda' => $this->agenda($today),
         ];
     }
@@ -467,26 +464,6 @@ class DashboardService
             'sppCount' => $sppCount,
             'registrationCount' => $registrationCount,
             'paymentsCount' => (clone $payments)->count(),
-        ];
-    }
-
-    /**
-     * @return array{masuk: int, butuhTentor: int, selesai: int, progress: int}
-     */
-    private function todayQualifix(): array
-    {
-        $today = Carbon::today();
-        $masuk = QualifixTicket::whereDate('submitted_at', $today)->count();
-        $butuhTentor = QualifixTicket::whereDate('submitted_at', $today)
-            ->where('status', 'menunggu_tentor')
-            ->count();
-        $selesai = QualifixTicket::whereDate('submitted_at', $today)->where('status', 'selesai')->count();
-
-        return [
-            'masuk' => $masuk,
-            'butuhTentor' => $butuhTentor,
-            'selesai' => $selesai,
-            'progress' => $masuk > 0 ? (int) round($selesai / $masuk * 100) : 0,
         ];
     }
 

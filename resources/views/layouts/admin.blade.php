@@ -33,7 +33,6 @@
         <nav class="mt-5 space-y-1 text-[13px]">
             @php
                 $pendaftaranMasuk = \App\Models\Application::pendingReview()->count();
-                $qualifixMasuk = \App\Models\QualifixTicket::where('status', '!=', 'selesai')->count();
 
                 $nav = [
                     ['Dashboard Overview', 'layout-grid', route('admin.dashboard'), 'admin.dashboard', null],
@@ -41,7 +40,6 @@
                     ['Data Siswa & Kelas', 'users', route('admin.dataSiswa'), 'admin.dataSiswa', null],
                     ['Manajemen Materi Ajar', 'book-open', route('admin.manajemenMateri'), 'admin.manajemenMateri', null],
                     ['Absensi & Jadwal', 'clipboard-check', route('admin.absensiJadwal'), 'admin.absensiJadwal', null],
-                    ['QualiFix', 'graduation-cap', route('admin.qualifix'), 'admin.qualifix*', $qualifixMasuk],
                     ['Laporan & Pengaturan', 'file-text', route('admin.laporanPengaturan'), 'admin.laporanPengaturan', null],
                     ['Pengaturan Website', 'sliders', route('admin.pengaturanWebsite'), 'admin.pengaturanWebsite', null],
                 ];
