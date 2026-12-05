@@ -3,8 +3,10 @@
 use App\Models\AcademicPeriod;
 use App\Models\AdmissionBatch;
 use App\Models\Application;
+use App\Models\ApplicationDocument;
 use App\Models\ApplicationStatusHistory;
 use App\Models\ClassGroup;
+use App\Models\File;
 use App\Models\Guardian;
 use App\Models\Student;
 use App\Models\StudyShift;
@@ -597,4 +599,40 @@ test('admin melihat data terbaru di halaman detail setelah perbaikan wali', func
         ->assertStatus(200)
         ->assertSee('Nama Baru')
         ->assertDontSee('Nama Lama');
+});
+
+test('admin hanya melihat berkas terbaru setelah wali memperbaiki dokumen', function () {
+    $app = pendingApplication(['status' => 'perlu_perbaikan']);
+
+    foreach (['rapor-lama-ganjil.jpg', 'rapor-lama-genap.jpg'] as $nama) {
+        $file = File::create([
+            'original_name' => $nama,
+            'path' => 'applications/documents/'.$nama,
+            'mime_type' => 'image/jpeg',
+            'size_bytes' => 1024,
+            'uploaded_by' => null,
+        ]);
+
+        ApplicationDocument::create([
+            'application_id' => $app->id,
+            'type' => 'rapor',
+            'file_id' => $file->id,
+            'status' => 'menunggu',
+            'is_current' => true,
+        ]);
+    }
+
+    $this->post(route('pendaftaran.update-documents', $app->registration_number), [
+        'rapor_ganjil' => UploadedFile::fake()->image('rapor-baru-ganjil.jpg'),
+        'rapor_genap' => UploadedFile::fake()->image('rapor-baru-genap.jpg'),
+    ])->assertRedirect(route('cek-status.result', $app->registration_number));
+
+    $this->actingAs($this->admin)
+        ->get(route('admin.pendaftaran.detail', $app->registration_number))
+        ->assertStatus(200)
+        ->assertSee('2 Dari 2 Diunggah')
+        ->assertSee('rapor-baru-ganjil.jpg')
+        ->assertSee('rapor-baru-genap.jpg')
+        ->assertDontSee('rapor-lama-ganjil.jpg')
+        ->assertDontSee('rapor-lama-genap.jpg');
 });

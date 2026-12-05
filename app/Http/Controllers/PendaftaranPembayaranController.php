@@ -123,10 +123,8 @@ class PendaftaranPembayaranController extends Controller
                 'wa_siswa' => 'phone_wa',
                 'email' => 'email',
                 'alamat' => 'address',
-                'nisn' => 'nisn',
                 'nama_wali' => 'guardian_name',
                 'wa_wali' => 'guardian_phone',
-                'wa_grup' => 'group_wa',
             ];
 
             foreach ($fieldMap as $inputName => $column) {

@@ -41,8 +41,8 @@
         default => 'bg-sandgold text-bronze',
     };
 
-    $jenjangKurikulum = $pendaftar->education_level
-        ? ($pendaftar->education_level . ' - ' . ($pendaftar->curriculum ?: '-'))
+    $jenjangKelas = $pendaftar->education_level
+        ? trim($pendaftar->education_level . ($pendaftar->school_grade ? ' Kelas ' . $pendaftar->school_grade : ''))
         : '-';
 
     $tglLahir = $pendaftar->birth_date
@@ -188,16 +188,12 @@
 
                 <dl class="mt-5 grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
                     <div class="min-w-0">
-                        <dt class="text-[9.5px] font-bold uppercase tracking-[0.12em] text-muted">NISN</dt>
-                        <dd class="mt-1.5 break-words text-[13.5px] font-semibold leading-snug text-ink">{{ $pendaftar->nisn ?: '-' }}</dd>
-                    </div>
-                    <div class="min-w-0">
                         <dt class="text-[9.5px] font-bold uppercase tracking-[0.12em] text-muted">Asal Sekolah</dt>
                         <dd class="mt-1.5 break-words text-[13.5px] font-semibold leading-snug text-ink">{{ $pendaftar->school_name ?: '-' }}</dd>
                     </div>
                     <div class="min-w-0">
-                        <dt class="text-[9.5px] font-bold uppercase tracking-[0.12em] text-muted">Jenjang &amp; Kurikulum</dt>
-                        <dd class="mt-1.5 break-words text-[13.5px] font-semibold leading-snug text-ink">{{ $jenjangKurikulum }}</dd>
+                        <dt class="text-[9.5px] font-bold uppercase tracking-[0.12em] text-muted">Jenjang &amp; Kelas</dt>
+                        <dd class="mt-1.5 break-words text-[13.5px] font-semibold leading-snug text-ink">{{ $jenjangKelas }}</dd>
                     </div>
                     <div class="min-w-0">
                         <dt class="text-[9.5px] font-bold uppercase tracking-[0.12em] text-muted">No. WhatsApp Siswa</dt>
@@ -238,10 +234,6 @@
                     <div class="min-w-0">
                         <dt class="text-[9.5px] font-bold uppercase tracking-[0.12em] text-muted">Nama Ayah / Wali</dt>
                         <dd class="mt-1.5 text-[13.5px] font-semibold leading-snug text-ink">{{ $pendaftar->guardian_name ?: '-' }}</dd>
-                    </div>
-                    <div class="min-w-0">
-                        <dt class="text-[9.5px] font-bold uppercase tracking-[0.12em] text-muted">Pekerjaan</dt>
-                        <dd class="mt-1.5 text-[13.5px] font-semibold leading-snug text-ink">{{ $pendaftar->guardian_occupation ?: '-' }}</dd>
                     </div>
                     <div class="min-w-0">
                         <dt class="text-[9.5px] font-bold uppercase tracking-[0.12em] text-muted">No. WhatsApp Wali</dt>
@@ -286,7 +278,7 @@
                         </div>
                     </div>
                     <span class="shrink-0 text-[11.5px] font-bold leading-none text-bronze">
-                        {{ $pendaftar->documents->count() }} Dari 4 Diunggah
+                        {{ $pendaftar->documents->count() }} Dari 2 Diunggah
                     </span>
                 </header>
 

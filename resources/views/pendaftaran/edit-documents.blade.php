@@ -110,15 +110,6 @@
                             </div>
 
                             <div>
-                                <label for="nisn" class="block text-[12px] font-bold text-ink mb-1.5">
-                                    NISN
-                                </label>
-                                <input type="text" name="nisn" id="nisn"
-                                       value="{{ old('nisn', $application->nisn) }}"
-                                       class="w-full rounded-lg border border-line bg-sand px-3 py-2 text-[13px] text-ink focus:ring-2 focus:ring-gold focus:border-gold outline-none">
-                            </div>
-
-                            <div>
                                 <label for="nama_wali" class="block text-[12px] font-bold text-ink mb-1.5">
                                     Nama Orang Tua / Wali
                                 </label>
@@ -137,15 +128,6 @@
                                        class="w-full rounded-lg border border-line bg-sand px-3 py-2 text-[13px] text-ink focus:ring-2 focus:ring-gold focus:border-gold outline-none">
                             </div>
 
-                            <div>
-                                <label for="wa_grup" class="block text-[12px] font-bold text-ink mb-1.5">
-                                    No. WA Grup
-                                </label>
-                                <input type="text" name="wa_grup" id="wa_grup"
-                                       value="{{ old('wa_grup', $application->group_wa) }}"
-                                       placeholder="081234567892"
-                                       class="w-full rounded-lg border border-line bg-sand px-3 py-2 text-[13px] text-ink focus:ring-2 focus:ring-gold focus:border-gold outline-none">
-                            </div>
                         </div>
                     </div>
 

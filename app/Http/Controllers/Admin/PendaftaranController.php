@@ -119,7 +119,8 @@ class PendaftaranController extends Controller
     public function show(string $kode): View
     {
         $pendaftar = Application::where('registration_number', $kode)
-            ->with(['batch', 'studyShift', 'documents.file', 'student.enrollments.classGroup'])
+            ->with(['batch', 'studyShift', 'student.enrollments.classGroup'])
+            ->with(['documents' => fn ($query) => $query->where('is_current', true)->with('file')])
             ->firstOrFail();
 
         return view('admin.pendaftaran-detail', compact('pendaftar'));

@@ -36,12 +36,10 @@ class PendaftaranPerbaikanDataRequest extends FormRequest
             'wa_siswa' => ['nullable', 'string', 'regex:/^[0-9]{8,15}$/'],
             'email' => ['nullable', 'string', 'email', 'max:190'],
             'alamat' => ['nullable', 'string'],
-            'nisn' => ['nullable', 'string', 'max:20'],
 
             // Data orang tua / wali (opsional, hanya yang diisi akan diupdate).
             'nama_wali' => ['nullable', 'string', 'max:150'],
             'wa_wali' => ['nullable', 'string', 'regex:/^[0-9]{8,15}$/'],
-            'wa_grup' => ['nullable', 'string', 'regex:/^[0-9]{8,15}$/'],
         ];
     }
 
@@ -61,10 +59,8 @@ class PendaftaranPerbaikanDataRequest extends FormRequest
             'wa_siswa.regex' => 'No. WA siswa harus berisi 8-15 digit angka.',
             'email.email' => 'Format email tidak valid.',
             'email.max' => 'Email maksimal 190 karakter.',
-            'nisn.max' => 'NISN maksimal 20 karakter.',
             'nama_wali.max' => 'Nama orang tua / wali maksimal 150 karakter.',
             'wa_wali.regex' => 'No. WA wali harus berisi 8-15 digit angka.',
-            'wa_grup.regex' => 'No. WhatsApp grup harus berisi 8-15 digit angka.',
         ];
     }
 }

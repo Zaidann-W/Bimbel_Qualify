@@ -326,9 +326,9 @@
                                 2
                             </span>
                             <div>
-                                <h2 class="text-[20px] font-bold leading-tight text-ink">Kontak Orang Tua / Wali &amp; Pengaturan Grup</h2>
+                                <h2 class="text-[20px] font-bold leading-tight text-ink">Kontak Orang Tua / Wali</h2>
                                 <p class="mt-1 text-[13.5px] leading-[1.6] text-muted">
-                                    Informasi wali siswa, nomor WhatsApp grup bimbingan, dan pilihan sesi belajar.
+                                    Informasi wali siswa serta pilihan sesi belajar.
                                 </p>
                             </div>
                         </header>
@@ -378,33 +378,6 @@
                                     >
                                 </div>
                                 <p class="mt-1.5 hidden text-[12.5px] font-medium text-ember-700" data-error-for="wa_wali" role="alert"></p>
-                            </div>
-
-                            <div class="sm:col-span-2" data-field>
-                                <label for="wa_grup" class="block text-[13.5px] font-bold text-ink">
-                                    No. yang Dimasukkan ke Grup <span class="text-bronze" aria-hidden="true">*</span>
-                                </label>
-                                <div
-                                    class="mt-2 flex items-stretch rounded-xl border border-line bg-shell transition-colors focus-within:border-gold focus-within:bg-paper focus-within:ring-4 focus-within:ring-gold/20"
-                                    data-control-surface
-                                    data-border-default="border-line"
-                                >
-                                    <span class="inline-flex items-center border-r border-line/80 px-4 text-[15px] font-semibold text-muted" aria-hidden="true">+62</span>
-                                    <input
-                                        type="tel"
-                                        id="wa_grup"
-                                        name="wa_grup"
-                                        data-label="No. WhatsApp grup"
-                                        required
-                                        inputmode="tel"
-                                        placeholder="Nomor WA yang dimasukkan ke grup kelas/bimbel (contoh: 812-xxxx-xxxx)"
-                                        class="w-full min-w-0 bg-transparent px-4 py-3.5 text-[15px] text-ink placeholder:text-muted/55 focus:outline-none"
-                                    >
-                                </div>
-                                <p class="mt-2 text-[12.5px] leading-[1.6] text-muted">
-                                    Nomor WhatsApp yang akan didaftarkan ke grup bimbel / WhatsApp group koordinasi rombel.
-                                </p>
-                                <p class="mt-1.5 hidden text-[12.5px] font-medium text-ember-700" data-error-for="wa_grup" role="alert"></p>
                             </div>
 
                             <fieldset class="sm:col-span-2" data-field>
