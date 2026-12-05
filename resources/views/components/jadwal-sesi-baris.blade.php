@@ -34,7 +34,9 @@
 
     <span class="min-w-0 flex-1">
         <span class="block text-[16px] font-bold leading-snug text-bark-800 sm:text-[18px]">{{ $session->title }}</span>
-        <span class="mt-1 block text-[13.5px] font-semibold leading-snug text-ember-700">{{ $session->topic ?? '-' }}</span>
+        @if (filled($session->topic))
+            <span class="mt-1 block text-[13.5px] font-semibold leading-snug text-ember-700">{{ $session->topic }}</span>
+        @endif
         <span class="mt-1.5 block text-[12.5px] leading-relaxed text-bark-400">{{ $metaLabel }}</span>
     </span>
 

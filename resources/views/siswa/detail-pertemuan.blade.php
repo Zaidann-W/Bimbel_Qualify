@@ -23,7 +23,7 @@
             'hari' => \Illuminate\Support\Str::upper($tanggal->locale('id')->translatedFormat('D')),
             'tgl' => $tanggal->format('j'),
             'mapel' => $session->subject?->name ?? 'Mata Pelajaran',
-            'topik' => $session->topic ?? '-',
+            'topik' => $session->topic,
             'meta' => implode(' · ', array_filter([
                 $jam,
                 $session->staff?->full_name_with_title,
@@ -71,19 +71,17 @@
                             @foreach ($todayClassSessions as $session)
                                 @php $kartu = $formatJadwalKelas($session); @endphp
                                 <li>
-                                    <div class="group flex items-center gap-4 rounded-2xl border border-gold px-4 py-5 transition sm:px-5 sm:gap-5">
+                                    <div class="flex items-center gap-4 rounded-2xl border border-gold px-4 py-5 transition sm:px-5 sm:gap-5">
                                         <span class="grid h-14 w-16 shrink-0 place-items-center rounded-xl bg-gold text-center text-espresso">
                                             <span class="block whitespace-nowrap text-[9px] font-bold uppercase leading-none tracking-wide">Hari Ini</span>
                                             <span class="mt-1.5 block text-[18px] font-extrabold leading-none">{{ $kartu['tgl'] }}</span>
                                         </span>
                                         <span class="min-w-0 flex-1">
                                             <span class="block text-[16px] font-bold leading-snug text-bark-800 sm:text-[18px]">{{ $kartu['mapel'] }}</span>
-                                            <span class="mt-1 block text-[13.5px] font-semibold leading-snug text-ember-700">{{ $kartu['topik'] }}</span>
+                                            @if (filled($kartu['topik']))
+                                                <span class="mt-1 block text-[13.5px] font-semibold leading-snug text-ember-700">{{ $kartu['topik'] }}</span>
+                                            @endif
                                             <span class="mt-1.5 block text-[12.5px] leading-relaxed text-bark-400">{{ $kartu['meta'] }}</span>
-                                        </span>
-                                        <span class="hidden shrink-0 items-center gap-1.5 rounded-lg bg-espresso px-4 py-2.5 text-[12.5px] font-bold text-white transition group-hover:bg-bark-900 sm:inline-flex">
-                                            Lihat detail
-                                            @include('layouts.partials.icon', ['name' => 'chevron-right', 'class' => 'h-3.5 w-3.5'])
                                         </span>
                                     </div>
                                 </li>
@@ -106,10 +104,11 @@
                                         </span>
                                         <span class="min-w-0 flex-1">
                                             <span class="block text-[16px] font-bold leading-snug text-bark-800 sm:text-[18px]">{{ $kartu['mapel'] }}</span>
-                                            <span class="mt-1 block text-[13.5px] font-semibold leading-snug text-ember-700">{{ $kartu['topik'] }}</span>
+                                            @if (filled($kartu['topik']))
+                                                <span class="mt-1 block text-[13.5px] font-semibold leading-snug text-ember-700">{{ $kartu['topik'] }}</span>
+                                            @endif
                                             <span class="mt-1.5 block text-[12.5px] leading-relaxed text-bark-400">{{ $kartu['meta'] }}</span>
                                         </span>
-                                        @include('layouts.partials.icon', ['name' => 'chevron-right', 'class' => 'h-4 w-4 shrink-0 text-bark-300 transition group-hover:text-bark-500'])
                                     </div>
                                 </li>
                             @endforeach
@@ -131,10 +130,11 @@
                                         </span>
                                         <span class="min-w-0 flex-1">
                                             <span class="block text-[16px] font-bold leading-snug text-bark-800 sm:text-[18px]">{{ $kartu['mapel'] }}</span>
-                                            <span class="mt-1 block text-[13.5px] font-semibold leading-snug text-ember-700">{{ $kartu['topik'] }}</span>
+                                            @if (filled($kartu['topik']))
+                                                <span class="mt-1 block text-[13.5px] font-semibold leading-snug text-ember-700">{{ $kartu['topik'] }}</span>
+                                            @endif
                                             <span class="mt-1.5 block text-[12.5px] leading-relaxed text-bark-400">{{ $kartu['meta'] }}</span>
                                         </span>
-                                        @include('layouts.partials.icon', ['name' => 'chevron-right', 'class' => 'h-4 w-4 shrink-0 text-bark-300 transition group-hover:text-bark-500'])
                                     </div>
                                 </li>
                             @endforeach
