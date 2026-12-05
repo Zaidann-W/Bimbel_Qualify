@@ -30,7 +30,6 @@ class PendaftaranPerbaikanDataRequest extends FormRequest
 
             // Data pribadi siswa (opsional, hanya yang diisi akan diupdate).
             'nama_lengkap' => ['nullable', 'string', 'max:150'],
-            'nama_panggilan' => ['nullable', 'string', 'max:50'],
             'tanggal_lahir' => ['nullable', 'date'],
             'asal_sekolah' => ['nullable', 'string', 'max:255'],
             'wa_siswa' => ['nullable', 'string', 'regex:/^[0-9]{8,15}$/'],
@@ -53,7 +52,6 @@ class PendaftaranPerbaikanDataRequest extends FormRequest
             'rapor_genap.mimes' => 'Berkas rapor harus berformat PDF, JPG, atau PNG.',
             'rapor_genap.max' => 'Ukuran berkas maksimal 5MB.',
             'nama_lengkap.max' => 'Nama lengkap maksimal 150 karakter.',
-            'nama_panggilan.max' => 'Nama panggilan maksimal 50 karakter.',
             'tanggal_lahir.date' => 'Format tanggal lahir tidak valid.',
             'asal_sekolah.max' => 'Asal sekolah maksimal 255 karakter.',
             'wa_siswa.regex' => 'No. WA siswa harus berisi 8-15 digit angka.',

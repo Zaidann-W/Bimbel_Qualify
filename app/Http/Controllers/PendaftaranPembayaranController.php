@@ -117,7 +117,6 @@ class PendaftaranPembayaranController extends Controller
 
             $fieldMap = [
                 'nama_lengkap' => 'full_name',
-                'nama_panggilan' => 'nickname',
                 'tanggal_lahir' => 'birth_date',
                 'asal_sekolah' => 'school_name',
                 'wa_siswa' => 'phone_wa',

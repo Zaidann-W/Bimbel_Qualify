@@ -56,15 +56,6 @@
                             </div>
 
                             <div>
-                                <label for="nama_panggilan" class="block text-[12px] font-bold text-ink mb-1.5">
-                                    Nama Panggilan
-                                </label>
-                                <input type="text" name="nama_panggilan" id="nama_panggilan"
-                                       value="{{ old('nama_panggilan', $application->nickname) }}"
-                                       class="w-full rounded-lg border border-line bg-sand px-3 py-2 text-[13px] text-ink focus:ring-2 focus:ring-gold focus:border-gold outline-none">
-                            </div>
-
-                            <div>
                                 <label for="tanggal_lahir" class="block text-[12px] font-bold text-ink mb-1.5">
                                     Tanggal Lahir
                                 </label>
