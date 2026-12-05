@@ -332,7 +332,11 @@
                         </span>
                         Kepadatan Jadwal Pekan Ini
                     </h2>
-                    <p class="shrink-0 text-[12px] font-semibold text-muted">{{ $tanggal->translatedFormat('d M Y') }}</p>
+                    <p class="shrink-0 text-[12px] font-semibold text-muted">
+                        {{ \Illuminate\Support\Carbon::parse($pekan[0]['tanggal'])->locale('id')->translatedFormat('d') }}
+                        –
+                        {{ \Illuminate\Support\Carbon::parse($pekan[6]['tanggal'])->locale('id')->translatedFormat('d M Y') }}
+                    </p>
                 </header>
 
                 <div class="mt-4 overflow-x-auto">

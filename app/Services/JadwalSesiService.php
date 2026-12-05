@@ -243,13 +243,16 @@ class JadwalSesiService
     }
 
     /**
-     * Kepadatan jadwal dan tingkat kehadiran untuk tujuh hari dalam seminggu.
+     * Kepadatan jadwal dan tingkat kehadiran untuk tujuh hari pekan berjalan.
+     *
+     * Pekan selalu dihitung dari hari ini supaya badge "Hari ini" selalu
+     * menunjuk hari yang benar, berapa pun tanggal yang dipilih pengguna.
      *
      * @return array<int, array{hari: string, tanggal: string, sesi: int, hadir: int, total: int, rate: float|null, hari_ini: bool}>
      */
-    public function kepadatanPekan(Carbon $tanggal): array
+    public function kepadatanPekan(): array
     {
-        $awal = $tanggal->copy()->startOfWeek();
+        $awal = Carbon::today()->startOfWeek();
         $akhir = $awal->copy()->endOfWeek();
 
         $sesi = ClassSession::query()
@@ -285,7 +288,7 @@ class JadwalSesiService
                 'hadir' => $hadir,
                 'total' => $total,
                 'rate' => $total > 0 ? round($hadir / $total * 100, 1) : null,
-                'hari_ini' => $kunci === $tanggal->toDateString(),
+                'hari_ini' => $kunci === Carbon::today()->toDateString(),
             ];
         }
 

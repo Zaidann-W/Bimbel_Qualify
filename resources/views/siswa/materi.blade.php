@@ -110,7 +110,7 @@
 
                     <a href="{{ route('siswa.materi.unduh', $m) }}"
                        target="_blank" rel="noopener noreferrer"
-                       class="mt-3 w-full rounded-lg bg-bark-800 px-3 py-2.5 text-[12px] font-bold text-white transition hover:bg-bark-900">
+                       class="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-bark-800 px-3 py-2.5 text-[12px] font-bold text-white transition hover:bg-bark-900">
                         @include('layouts.partials.icon', ['name' => 'book-open', 'class' => 'h-3.5 w-3.5'])
                         Buka Materi
                     </a>

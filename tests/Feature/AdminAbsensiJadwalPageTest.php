@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\User;
+use App\Services\JadwalSesiService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 
@@ -109,6 +110,25 @@ test('kartu ringkasan memakai label hari ini saat tanggal aktif adalah hari ini'
     $this->get(route('admin.absensiJadwal'))
         ->assertOk()
         ->assertSee('Total Sesi Hari Ini');
+});
+
+test('badge hari ini pada kepadatan pekan mengikuti hari asli bukan tanggal terpilih', function () {
+    $this->get(route('admin.absensiJadwal', ['tanggal' => today()->addWeek()->toDateString()]))
+        ->assertOk()
+        ->assertSee('Hari ini');
+});
+
+test('kepadatan pekan selalu menampilkan pekan berjalan dengan badge di hari asli', function () {
+    $pekan = app(JadwalSesiService::class)->kepadatanPekan();
+
+    $barisHariIni = collect($pekan)->where('hari_ini', true)->values();
+
+    expect($barisHariIni)->toHaveCount(1)
+        ->and($barisHariIni[0]['tanggal'])->toBe(today()->toDateString())
+        ->and($barisHariIni[0]['hari'])->toBe(today()->locale('id')->translatedFormat('l'))
+        ->and(collect($pekan)->pluck('tanggal')->all())->toBe(
+            collect([0, 1, 2, 3, 4, 5, 6])->map(fn (int $hari) => today()->startOfWeek()->addDays($hari)->toDateString())->all(),
+        );
 });
 
 test('halaman memberi tahu sesi berikutnya saat tanggal aktif tidak punya sesi', function () {

@@ -58,7 +58,7 @@ class AbsensiJadwalController extends Controller
             ],
             'pengajuan' => $pengajuan,
             'ruangan' => $this->ketersediaanRuangan($sesi, $jadwal),
-            'pekan' => $jadwal->kepadatanPekan($tanggal),
+            'pekan' => $jadwal->kepadatanPekan(),
             'sesi_pil' => $this->referensiShift($jumlahSore, $jumlahMalam),
             'sesiBerikutnya' => $this->sesiBerikutnya($tanggal),
         ]);
