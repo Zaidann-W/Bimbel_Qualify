@@ -86,7 +86,7 @@
                             <p class="mt-2 text-[12.5px] text-bark-400">{{ $sesi['waktu'] }}</p>
                             <p class="mt-1 text-[12.5px] text-bark-400">{{ $sesi['tentor'] }}</p>
                         </div>
-                        <a href="{{ route('siswa.jadwal.show', $sesi['id']) }}" class="shrink-0 self-end rounded-lg border border-bark-200 bg-white px-4 py-2.5 text-[12.5px] font-semibold text-bark-600 transition hover:border-ember-300 hover:text-ember-600">Lihat Detail</a>
+                        <a href="{{ route('siswa.jadwal.detail') }}#sesi-kelas-{{ $sesi['id'] }}" class="shrink-0 self-end rounded-lg border border-bark-200 bg-white px-4 py-2.5 text-[12.5px] font-semibold text-bark-600 transition hover:border-ember-300 hover:text-ember-600">Lihat Detail</a>
                     </div>
                 @empty
                     <p class="rounded-xl border border-dashed border-bark-100 px-4 py-8 text-center text-[12px] text-bark-400">

@@ -70,7 +70,7 @@
                         <ul class="space-y-3">
                             @foreach ($todayClassSessions as $session)
                                 @php $kartu = $formatJadwalKelas($session); @endphp
-                                <li>
+                                <li id="sesi-kelas-{{ $session->id }}" class="scroll-mt-24">
                                     <div class="flex items-center gap-4 rounded-2xl border border-gold px-4 py-5 transition sm:px-5 sm:gap-5">
                                         <span class="grid h-14 w-16 shrink-0 place-items-center rounded-xl bg-gold text-center text-espresso">
                                             <span class="block whitespace-nowrap text-[9px] font-bold uppercase leading-none tracking-wide">Hari Ini</span>
@@ -96,7 +96,7 @@
                         <ul class="space-y-3">
                             @foreach ($upcomingClassSessions as $session)
                                 @php $kartu = $formatJadwalKelas($session); @endphp
-                                <li>
+                                <li id="sesi-kelas-{{ $session->id }}" class="scroll-mt-24">
                                     <div class="flex items-center gap-4 rounded-2xl border border-bark-100 bg-white px-4 py-5 transition hover:border-bark-200 sm:px-5 sm:gap-5">
                                         <span class="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-bark-50 text-center text-bark-600">
                                             <span class="block whitespace-nowrap text-[9px] font-bold uppercase leading-none tracking-wide">{{ $kartu['hari'] }}</span>
@@ -122,7 +122,7 @@
                         <ul class="space-y-3">
                             @foreach ($pastClassSessions as $session)
                                 @php $kartu = $formatJadwalKelas($session); @endphp
-                                <li>
+                                <li id="sesi-kelas-{{ $session->id }}" class="scroll-mt-24">
                                     <div class="flex items-center gap-4 rounded-2xl border border-bark-100 bg-white px-4 py-5 transition hover:border-bark-200 sm:px-5 sm:gap-5">
                                         <span class="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-bark-50 text-center text-bark-600">
                                             <span class="block whitespace-nowrap text-[9px] font-bold uppercase leading-none tracking-wide">{{ $kartu['hari'] }}</span>

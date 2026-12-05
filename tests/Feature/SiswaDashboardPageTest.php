@@ -140,6 +140,7 @@ test('dashboard siswa menampilkan data dari basis data', function () {
         ->assertSee('Matematika Saintek')
         ->assertSee('Integral Substitusi &amp; Parsial', false)
         ->assertSee('Ruang Eureka Lt. 2')
+        ->assertSee(route('siswa.jadwal.detail').'#sesi-kelas-'.$sesi->id, false)
         ->assertSee('1 Hadir / 1 Sesi')
         ->assertSee('100.0%')
         ->assertSee('Modul 08: Trik Cepat Integral')

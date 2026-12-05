@@ -205,7 +205,7 @@ test('jadwal kelas siswa ikut tampil di halaman jadwal saya', function () {
         'status' => 'aktif',
     ]);
 
-    ClassSession::create([
+    $sesi = ClassSession::create([
         'class_group_id' => $kelas->id,
         'subject_id' => $mapel->id,
         'staff_id' => $staff->id,
@@ -220,6 +220,7 @@ test('jadwal kelas siswa ikut tampil di halaman jadwal saya', function () {
     $this->get('/siswa/jadwal/detail')
         ->assertStatus(200)
         ->assertSee('Jadwal Kelas')
+        ->assertSee('id="sesi-kelas-'.$sesi->id.'"', false)
         ->assertSee('Matematika Saintek')
         ->assertSee('Integral Substitusi &amp; Parsial', false)
         ->assertSee('Kak Hendra Wijaya');
