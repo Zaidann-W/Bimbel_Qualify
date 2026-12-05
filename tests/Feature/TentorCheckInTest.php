@@ -279,6 +279,32 @@ test('rentang tanggal dari query membatasi daftar sesi', function () {
         ->assertSee('1 Sesi');
 });
 
+test('daftar sesi dibatasi sepuluh per halaman', function () {
+    foreach (range(1, 11) as $i) {
+        DB::table('class_sessions')->insert([
+            'class_group_id' => $this->classId,
+            'subject_id' => DB::table('subjects')->insertGetId([
+                'code' => 'TMB'.$i,
+                'name' => 'Mapel Tambahan '.$i,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]),
+            'staff_id' => $this->staffId,
+            'session_date' => today()->subDays($i % 5 + 1)->toDateString(),
+            'start_time' => '15:30:00',
+            'end_time' => '17:30:00',
+            'status' => 'terjadwal',
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+    }
+
+    $this->get(route('tentor.absensi'))
+        ->assertOk()
+        ->assertSee('12 Sesi')
+        ->assertSee('halaman_sesi=2', false);
+});
+
 test('sesi lampau tidak menampilkan tombol check-in', function () {
     DB::table('class_sessions')->where('id', $this->sessionId)->update([
         'session_date' => today()->subDay()->toDateString(),

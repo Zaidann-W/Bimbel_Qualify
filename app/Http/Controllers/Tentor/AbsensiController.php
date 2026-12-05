@@ -10,6 +10,7 @@ use App\Models\Student;
 use App\Models\StudentAttendance;
 use App\Models\TutorAttendance;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\View\View;
@@ -26,6 +27,11 @@ class AbsensiController extends Controller
      */
     private const RENTANG_HARIAN = 7;
 
+    /**
+     * Jumlah sesi per halaman pada daftar jadwal absensi.
+     */
+    private const SESI_PER_HALAMAN = 10;
+
     public function index(Request $request): View
     {
         $user = $request->user();
@@ -41,7 +47,7 @@ class AbsensiController extends Controller
                 'kehadiran' => null,
                 'dari' => Carbon::today()->subDays(self::RENTANG_HARIAN),
                 'sampai' => Carbon::today()->addDays(self::RENTANG_HARIAN),
-                'barisSesi' => [],
+                'daftarSesi' => $this->daftarSesi(collect(), $request),
             ]);
         }
 
@@ -100,7 +106,7 @@ class AbsensiController extends Controller
 
         return view('tentor.absensi', [
             'sessions' => $sessions,
-            'barisSesi' => $this->barisSesi($sessions),
+            'daftarSesi' => $this->daftarSesi($sessions, $request),
             'session' => $session,
             'students' => $students,
             'attendances' => $attendances,
@@ -142,6 +148,25 @@ class AbsensiController extends Controller
         }
 
         return null;
+    }
+
+    /**
+     * Daftar sesi terpaginasi beserta status kehadiran tentor.
+     *
+     * @param  Collection<int, ClassSession>  $sessions
+     */
+    private function daftarSesi(Collection $sessions, Request $request): LengthAwarePaginator
+    {
+        $baris = $this->barisSesi($sessions);
+        $halaman = max(1, (int) $request->query('halaman_sesi', 1));
+
+        return (new LengthAwarePaginator(
+            items: array_slice($baris, ($halaman - 1) * self::SESI_PER_HALAMAN, self::SESI_PER_HALAMAN),
+            total: count($baris),
+            perPage: self::SESI_PER_HALAMAN,
+            currentPage: $halaman,
+            options: ['path' => route('tentor.absensi'), 'pageName' => 'halaman_sesi'],
+        ))->withQueryString();
     }
 
     /**

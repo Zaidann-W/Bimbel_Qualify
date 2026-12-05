@@ -80,11 +80,11 @@
 
         <form id="filter-rentang" method="GET" action="{{ route('tentor.absensi') }}" class="hidden"></form>
 
-        @if (count($barisSesi) > 0)
+        @if ($daftarSesi->isNotEmpty())
             <div class="mt-4 flex items-center gap-2">
                 <span class="text-[10px] font-bold uppercase tracking-wide text-bark-400">Daftar Sesi</span>
                 <span class="rounded-full bg-bark-100 px-2 py-0.5 text-[10.5px] font-bold text-bark-600">
-                    {{ count($barisSesi) }} Sesi
+                    {{ $daftarSesi->total() }} Sesi
                 </span>
             </div>
             <div class="mt-2 overflow-x-auto">
@@ -100,7 +100,7 @@
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-bark-100">
-                        @foreach ($barisSesi as $baris)
+                        @foreach ($daftarSesi as $baris)
                             @php
                                 $isSelected = $session && $session->id === $baris['id'];
                                 $sesiUrl = route('tentor.absensi', [
@@ -134,6 +134,17 @@
                     </tbody>
                 </table>
             </div>
+
+            @if ($daftarSesi->hasPages())
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-bark-100 pt-4">
+                    <p class="text-[12px] text-bark-500">
+                        Menampilkan <span class="font-bold text-bark-700">{{ $daftarSesi->firstItem() }}</span> – <span class="font-bold text-bark-700">{{ $daftarSesi->lastItem() }}</span> dari <span class="font-bold text-bark-700">{{ $daftarSesi->total() }}</span> sesi
+                    </p>
+                    <div>
+                        {{ $daftarSesi->links() }}
+                    </div>
+                </div>
+            @endif
         @else
             <div class="mt-4 rounded-xl border border-dashed border-bark-100 bg-bark-50 px-4 py-8 text-center">
                 <p class="text-[14px] font-bold text-bark-800">Tidak ada sesi mengajar pada rentang ini</p>
