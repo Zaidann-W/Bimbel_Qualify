@@ -93,7 +93,7 @@
                             @enderror
                         </fieldset>
 
-                        <fieldset class="mt-8">
+                        <fieldset class="mt-8 text-ink">
                             <legend class="text-[12.5px] font-bold uppercase tracking-[0.1em] text-ink">
                                 Peran / Status Penulis
                             </legend>
@@ -107,7 +107,7 @@
                                             class="peer sr-only"
                                             @checked(old('peran') === $peran)
                                         >
-                                        <span class="inline-flex rounded-full border border-line/70 bg-shell px-4 py-2.5 text-[13.5px] font-semibold text-ink transition-colors peer-checked:border-espresso peer-checked:bg-espresso peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-bronze">
+                                        <span class="inline-flex rounded-full border border-line/70 bg-shell px-4 py-2.5 text-[13.5px] font-semibold transition-colors peer-checked:border-espresso peer-checked:bg-espresso peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-bronze">
                                             {{ $peran }}
                                         </span>
                                     </label>
