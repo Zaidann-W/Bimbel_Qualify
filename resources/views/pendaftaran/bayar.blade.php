@@ -39,7 +39,7 @@
                         </a>
                         <p class="mb-6 text-center text-[12.5px] leading-[1.6] text-muted">
                             Setelah pembayaran berhasil, halaman ini otomatis berubah ke formulir pembuatan akun
-                            orang tua &amp; siswa. Tidak perlu me-refresh halaman.
+                            siswa. Tidak perlu me-refresh halaman.
                         </p>
                     @endif
 

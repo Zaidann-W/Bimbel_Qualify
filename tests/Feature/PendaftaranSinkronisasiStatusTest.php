@@ -49,7 +49,7 @@ test('halaman buat akun menampilkan form ketika invoice sudah dibayar', function
 
     $this->get(route('pendaftaran.buatAkun', $app->registration_number))
         ->assertOk()
-        ->assertSee('Buat Akun Orang Tua');
+        ->assertSee('Buat Akun Siswa');
 
     expect($app->refresh()->payment_status)->toBe('lunas');
 });

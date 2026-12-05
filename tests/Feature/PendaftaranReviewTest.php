@@ -408,7 +408,7 @@ test('payment status endpoint reports the payment state', function () {
         ]);
 });
 
-test('account creation creates ortu and siswa users with correct roles', function () {
+test('account creation creates siswa user with correct role', function () {
     $app = pendingApplication([
         'status' => 'diterima',
         'payment_status' => 'lunas',
@@ -424,11 +424,6 @@ test('account creation creates ortu and siswa users with correct roles', functio
     $app->update(['student_id' => $student->id]);
 
     $this->post(route('pendaftaran.buatAkun.simpan', $app->registration_number), [
-        'ortu_name' => 'Siti Aminah',
-        'ortu_email' => 'ortu@example.com',
-        'ortu_phone' => '081234567891',
-        'ortu_password' => 'rahasia123',
-        'ortu_password_confirmation' => 'rahasia123',
         'siswa_name' => 'Budi Santoso',
         'siswa_email' => 'siswa@example.com',
         'siswa_password' => 'rahasia123',
@@ -437,12 +432,9 @@ test('account creation creates ortu and siswa users with correct roles', functio
     ])->assertRedirect(route('pendaftaran.berhasil', $app->registration_number))
         ->assertSessionHas('success');
 
-    $ortu = User::where('email', 'ortu@example.com')->first();
     $siswa = User::where('email', 'siswa@example.com')->first();
 
-    expect($ortu)->not->toBeNull()
-        ->and($ortu->role)->toBe('ortu')
-        ->and($ortu->name)->toBe('Siti Aminah');
+    expect(User::where('email', 'ortu@example.com')->exists())->toBeFalse();
 
     expect($siswa)->not->toBeNull()
         ->and($siswa->role)->toBe('siswa')
@@ -456,7 +448,7 @@ test('account creation creates ortu and siswa users with correct roles', functio
     expect($student->enrollments()->where('status', 'aktif')->value('class_group_id'))->toBe($this->kelas->id);
 });
 
-test('pembuatan akun menautkan user orang tua ke data wali siswa', function () {
+test('pembuatan akun tidak membuat akun orang tua', function () {
     $app = pendingApplication(['email' => 'wali@example.com']);
 
     // Persetujuan admin membuat data siswa + wali dari pendaftaran.
@@ -473,11 +465,6 @@ test('pembuatan akun menautkan user orang tua ke data wali siswa', function () {
     expect(Guardian::where('name', 'Siti Aminah')->firstOrFail()->email)->toBe('wali@example.com');
 
     $this->post(route('pendaftaran.buatAkun.simpan', $app->registration_number), [
-        'ortu_name' => 'Siti Aminah',
-        'ortu_email' => 'ortu@example.com',
-        'ortu_phone' => '081234567891',
-        'ortu_password' => 'rahasia123',
-        'ortu_password_confirmation' => 'rahasia123',
         'siswa_name' => 'Budi Santoso',
         'siswa_email' => 'siswa@example.com',
         'siswa_password' => 'rahasia123',
@@ -485,19 +472,20 @@ test('pembuatan akun menautkan user orang tua ke data wali siswa', function () {
         'class_group_id' => $this->kelas->id,
     ])->assertRedirect(route('pendaftaran.berhasil', $app->registration_number));
 
-    $ortu = User::where('email', 'ortu@example.com')->firstOrFail();
     $siswa = User::where('email', 'siswa@example.com')->firstOrFail();
 
+    expect(User::where('email', 'ortu@example.com')->exists())->toBeFalse();
+
     $guardian = Guardian::where('name', 'Siti Aminah')->firstOrFail();
-    expect($guardian->user_id)->toBe($ortu->id)
-        ->and($guardian->email)->toBe('ortu@example.com');
+    expect($guardian->user_id)->toBeNull()
+        ->and($guardian->email)->toBe('wali@example.com');
 
     $student = Student::findOrFail($app->student_id);
     expect($student->user_id)->toBe($siswa->id);
 });
 
-test('email must be unique for ortu and siswa', function () {
-    User::factory()->create(['email' => 'ortu@example.com', 'role' => 'ortu']);
+test('email must be unique for siswa', function () {
+    User::factory()->create(['email' => 'siswa@example.com', 'role' => 'siswa']);
 
     $app = pendingApplication([
         'status' => 'diterima',
@@ -505,16 +493,11 @@ test('email must be unique for ortu and siswa', function () {
     ]);
 
     $this->post(route('pendaftaran.buatAkun.simpan', $app->registration_number), [
-        'ortu_name' => 'Siti Aminah',
-        'ortu_email' => 'ortu@example.com',
-        'ortu_phone' => '081234567891',
-        'ortu_password' => 'rahasia123',
-        'ortu_password_confirmation' => 'rahasia123',
         'siswa_name' => 'Budi Santoso',
         'siswa_email' => 'siswa@example.com',
         'siswa_password' => 'rahasia123',
         'siswa_password_confirmation' => 'rahasia123',
-    ])->assertSessionHasErrors('ortu_email');
+    ])->assertSessionHasErrors('siswa_email');
 });
 
 test('password confirmation must match', function () {
@@ -524,16 +507,11 @@ test('password confirmation must match', function () {
     ]);
 
     $this->post(route('pendaftaran.buatAkun.simpan', $app->registration_number), [
-        'ortu_name' => 'Siti Aminah',
-        'ortu_email' => 'ortu@example.com',
-        'ortu_phone' => '081234567891',
-        'ortu_password' => 'rahasia123',
-        'ortu_password_confirmation' => 'wrong',
         'siswa_name' => 'Budi Santoso',
         'siswa_email' => 'siswa@example.com',
         'siswa_password' => 'rahasia123',
-        'siswa_password_confirmation' => 'rahasia123',
-    ])->assertSessionHasErrors('ortu_password_confirmation');
+        'siswa_password_confirmation' => 'wrong',
+    ])->assertSessionHasErrors('siswa_password_confirmation');
 });
 
 test('cannot create account twice (accounts_created already true)', function () {

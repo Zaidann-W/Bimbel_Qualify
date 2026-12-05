@@ -83,7 +83,7 @@ class PendaftaranBuatAkunController extends Controller
     }
 
     /**
-     * Create ortu and siswa user accounts.
+     * Create the siswa user account.
      */
     public function store(PendaftaranBuatAkunRequest $request, string $kode): RedirectResponse
     {
@@ -102,17 +102,6 @@ class PendaftaranBuatAkunController extends Controller
         }
 
         DB::transaction(function () use ($application, $request) {
-            // Create ortu user
-            $ortu = User::create([
-                'name' => $request->ortu_name,
-                'email' => $request->ortu_email,
-                'phone' => $request->ortu_phone,
-                'password' => Hash::make($request->ortu_password),
-                'role' => 'ortu',
-                'status' => 'aktif',
-                'email_verified_at' => now(),
-            ]);
-
             // Create siswa user
             $siswa = User::create([
                 'name' => $request->siswa_name,
@@ -132,17 +121,6 @@ class PendaftaranBuatAkunController extends Controller
                     $student->update([
                         'user_id' => $siswa->id,
                         'email' => $request->siswa_email,
-                    ]);
-
-                    // Orang tua harus tertaut ke data wali agar dashboard ortu
-                    // bisa menampilkan anaknya.
-                    $guardian = $student->guardians()
-                        ->wherePivot('is_primary_contact', true)
-                        ->first() ?? $student->guardians()->first();
-
-                    $guardian?->update([
-                        'user_id' => $ortu->id,
-                        'email' => $request->ortu_email,
                     ]);
                 }
             }
@@ -167,7 +145,7 @@ class PendaftaranBuatAkunController extends Controller
         });
 
         return redirect()->route('pendaftaran.berhasil', $kode)
-            ->with('success', 'Akun orang tua dan siswa berhasil dibuat. Silakan login.');
+            ->with('success', 'Akun siswa berhasil dibuat. Silakan login.');
     }
 
     /**

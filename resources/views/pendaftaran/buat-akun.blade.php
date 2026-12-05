@@ -1,6 +1,6 @@
 @extends('layouts.main')
 
-@section('title', 'Buat Akun Orang Tua & Siswa — Bimbel QUALIFY')
+@section('title', 'Buat Akun Siswa — Bimbel QUALIFY')
 
 @section('content')
     <section class="relative overflow-hidden bg-cream py-24">
@@ -14,11 +14,11 @@
             <div class="mt-8 max-w-[800px] mx-auto">
                 <div class="bg-paper border border-line/60 rounded-[24px] p-8 sm:p-12 shadow-[0_10px_30px_-22px_rgba(42,26,14,0.35)]">
                     <h2 class="text-[28px] sm:text-[32px] font-extrabold leading-tight text-ink mb-1">
-                        Buat Akun Orang Tua &amp; Siswa
+                        Buat Akun Siswa
                     </h2>
                     <p class="text-[15px] leading-[1.7] text-muted mb-6">
                         Nomor registrasi: <span class="font-bold text-gold">{{ $application->registration_number }}</span>.
-                        Silakan buat akun login untuk orang tua dan siswa.
+                        Silakan buat akun login untuk siswa.
                     </p>
 
                     <form action="{{ route('pendaftaran.buatAkun.simpan', $application->registration_number) }}"
@@ -26,43 +26,6 @@
                         @csrf
 
                         <div class="space-y-6">
-                            <!-- Orang Tua -->
-                            <fieldset class="border border-line rounded-xl p-5">
-                                <legend class="px-2 text-[14px] font-bold text-ink">Data Akun Orang Tua</legend>
-                                <div class="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
-                                    <div class="space-y-2">
-                                        <label class="block text-[12.5px] font-semibold text-muted">Nama Lengkap</label>
-                                        <input type="text" name="ortu_name"
-                                               value="{{ old('ortu_name') ?? $application->guardian_name }}"
-                                               class="block w-full rounded-lg border border-line bg-white px-4 py-2.5 text-ink focus:border-gold focus:ring-1 focus:ring-gold">
-                                    </div>
-                                    <div class="space-y-2">
-                                        <label class="block text-[12.5px] font-semibold text-muted">Email (untuk login)</label>
-                                        <input type="email" name="ortu_email"
-                                               value="{{ old('ortu_email') ?? $application->email }}"
-                                               class="block w-full rounded-lg border border-line bg-white px-4 py-2.5 text-ink focus:border-gold focus:ring-1 focus:ring-gold">
-                                        <p class="text-[11px] text-muted">Email akan digunakan untuk login orang tua.</p>
-                                    </div>
-                                    <div class="space-y-2">
-                                        <label class="block text-[12.5px] font-semibold text-muted">No. HP / WhatsApp</label>
-                                        <input type="text" name="ortu_phone"
-                                               value="{{ old('ortu_phone') ?? $application->guardian_phone }}"
-                                               class="block w-full rounded-lg border border-line bg-white px-4 py-2.5 text-ink focus:border-gold focus:ring-1 focus:ring-gold">
-                                    </div>
-                                    <div class="space-y-2">
-                                        <label class="block text-[12.5px] font-semibold text-muted">Password</label>
-                                        <input type="password" name="ortu_password"
-                                               class="block w-full rounded-lg border border-line bg-white px-4 py-2.5 text-ink focus:border-gold focus:ring-1 focus:ring-gold">
-                                        <p class="text-[11px] text-muted">Minimal 8 karakter.</p>
-                                    </div>
-                                    <div class="space-y-2">
-                                        <label class="block text-[12.5px] font-semibold text-muted">Konfirmasi Password</label>
-                                        <input type="password" name="ortu_password_confirmation"
-                                               class="block w-full rounded-lg border border-line bg-white px-4 py-2.5 text-ink focus:border-gold focus:ring-1 focus:ring-gold">
-                                    </div>
-                                </div>
-                            </fieldset>
-
                             <!-- Siswa -->
                             <fieldset class="border border-line rounded-xl p-5">
                                 <legend class="px-2 text-[14px] font-bold text-ink">Data Akun Siswa</legend>

@@ -16,7 +16,7 @@
                     </h2>
 
                     <p class="text-[16px] sm:text-[17px] leading-[1.75] text-muted mb-8">
-                        Akun orang tua dan siswa untuk pendaftaran
+                        Akun siswa untuk pendaftaran
                         <span class="font-bold text-gold">{{ $application->registration_number }}</span>
                         berhasil dibuat.
                     </p>
