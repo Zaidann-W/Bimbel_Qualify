@@ -6,33 +6,39 @@ use App\Models\Application;
 
 class AdminLaporanPendaftaranService
 {
+    /**
+     * Label status pendaftaran yang dipakai pada tampilan laporan.
+     *
+     * @var array<string, string>
+     */
+    private const STATUS_LABEL = [
+        'menunggu_review' => 'Menunggu Review',
+        'perlu_perbaikan' => 'Perlu Perbaikan',
+        'diterima' => 'Diterima',
+        'ditolak' => 'Ditolak',
+        'batal' => 'Batal',
+    ];
+
     public function rekap(?string $startDate = null, ?string $endDate = null): array
     {
-        $query = Application::with(['user', 'statusHistory'])
-
+        $applications = Application::with(['statusHistories.changedBy', 'student'])
             ->when($startDate, fn ($q) => $q->whereDate('created_at', '>=', $startDate))
             ->when($endDate, fn ($q) => $q->whereDate('created_at', '<=', $endDate))
-            ->orderBy('created_at', 'desc');
-
-        $applications = $query->get();
+            ->orderBy('created_at', 'desc')
+            ->get();
 
         $total = $applications->count();
-        $baru = $applications->where('status', 'baru')->count();
-        $proses = $applications->where('status', 'proses')->count();
-        $selesai = $applications->where('status', 'selesai')->count();
-        $batal = $applications->where('status', 'batal')->count();
 
         $data = $applications->map(function ($application) {
-            $user = $application->user;
-            $status = $application->status ?? 'baru';
+            $kelas = trim($application->education_level.' '.$application->school_grade.' '.$application->major);
 
             return [
                 'tanggal' => $application->created_at?->format('d/m/Y H:i') ?? '-',
-                'nama_siswa' => $user?->full_name ?? '-',
-                'nis' => $user?->nis ?? '-',
-                'kelas' => $user?->education_level.' '.$user?->school_grade.' '.$user?->major ?? '-',
-                'status' => ucfirst($status),
-                'dicatat_oleh' => $application->statusHistory?->last()?->created_by ?? '-',
+                'nama_siswa' => $application->full_name ?: '-',
+                'nis' => $application->student?->nis ?? $application->nisn ?? '-',
+                'kelas' => $kelas !== '' ? $kelas : '-',
+                'status' => self::STATUS_LABEL[$application->status] ?? ucfirst((string) $application->status),
+                'dicatat_oleh' => $application->statusHistories->sortByDesc('id')->first()?->changedBy?->name ?? '-',
                 'tanggal_daftar' => $application->created_at?->format('d/m/Y') ?? '-',
             ];
         })->toArray();
@@ -40,11 +46,11 @@ class AdminLaporanPendaftaranService
         return [
             'summary' => [
                 'total' => (int) $total,
-                'baru' => (int) $baru,
-                'proses' => (int) $proses,
-                'selesai' => (int) $selesai,
-                'batal' => (int) $batal,
-                'rate_baru' => $total > 0 ? round($baru / $total * 100, 1) : 0,
+                'menunggu_review' => (int) $applications->where('status', 'menunggu_review')->count(),
+                'perlu_perbaikan' => (int) $applications->where('status', 'perlu_perbaikan')->count(),
+                'diterima' => (int) $applications->where('status', 'diterima')->count(),
+                'ditolak' => (int) $applications->where('status', 'ditolak')->count(),
+                'batal' => (int) $applications->where('status', 'batal')->count(),
             ],
             'data' => $data,
         ];

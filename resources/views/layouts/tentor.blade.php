@@ -43,7 +43,7 @@
                 $nav = [
                     ['Dashboard Overview', 'layout-grid', route('tentor.dashboard'), request()->routeIs('tentor.dashboard'), null],
                     ['Absensi Siswa', 'clipboard-check', route('tentor.absensi'), request()->routeIs('tentor.absensi'), null],
-                    ['Qualifix', 'message-circle', route('tentor.qualifix'), request()->routeIs('tentor.qualifix'), 3],
+                    ['Qualifix', 'message-circle', route('tentor.qualifix'), request()->routeIs('tentor.qualifix'), null],
                     ['Materi Pembelajaran', 'book-open', route('tentor.materi'), request()->routeIs('tentor.materi'), null],
                 ];
             @endphp

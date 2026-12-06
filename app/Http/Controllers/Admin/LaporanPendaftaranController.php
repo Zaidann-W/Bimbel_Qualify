@@ -34,15 +34,16 @@ class LaporanPendaftaranController extends Controller
     public function export(Request $request): StreamedResponse
     {
         $format = $request->query('format', 'csv');
-        $data = $this->service->exportData(
+        $rekap = $this->service->rekap(
             $request->query('start_date'),
             $request->query('end_date'),
         );
+        $data = $rekap['data'];
 
         $filename = 'laporan-pendaftaran-'.now()->format('Ymd-His').($format === 'pdf' ? '.pdf' : '.'.$format);
 
         if ($format === 'pdf') {
-            return $this->exportAsPdf($data, $filename);
+            return $this->exportAsPdf($rekap, $filename);
         }
 
         return response()->streamDownload(function () use ($data, $format): void {
@@ -50,7 +51,7 @@ class LaporanPendaftaranController extends Controller
 
             if ($format === 'csv') {
                 fputcsv($out, [
-                    'Tanggal', 'Nama Siswa', 'NIS', 'Kelas', 'Status',
+                    'Tanggal', 'Nama Siswa', 'NIS / NISN', 'Kelas', 'Status',
                     'Dicatat Oleh', 'Tanggal Daftar',
                 ]);
 
@@ -76,42 +77,13 @@ class LaporanPendaftaranController extends Controller
 
     /**
      * Ekspor laporan pendaftaran sebagai PDF menggunakan DomPDF.
+     * Summary diambil langsung dari service agar konsisten dengan tampilan.
      */
-    protected function exportAsPdf(array $rawData, string $filename): StreamedResponse
+    protected function exportAsPdf(array $rekap, string $filename): StreamedResponse
     {
-        // Compute summaries from the raw data
-        $total = count($rawData);
-        $baru = 0;
-        $proses = 0;
-        $selesai = 0;
-        $batal = 0;
-        $rows = [];
-
-        foreach ($rawData as $row) {
-            $status = $row['status'] ?? '';
-            $rows[] = $row;
-
-            if (strtolower($status) === 'baru') {
-                $baru++;
-            } elseif (strtolower($status) === 'proses') {
-                $proses++;
-            } elseif (strtolower($status) === 'selesai') {
-                $selesai++;
-            } elseif (strtolower($status) === 'batal') {
-                $batal++;
-            }
-        }
-
         $pdfData = [
-            'summary' => [
-                'total' => $total,
-                'baru' => $baru,
-                'proses' => $proses,
-                'selesai' => $selesai,
-                'batal' => $batal,
-                'rate_baru' => $total > 0 ? round($baru / $total * 100, 1) : 0,
-            ],
-            'rows' => $rows,
+            'summary' => $rekap['summary'],
+            'rows' => $rekap['data'],
         ];
 
         $pdf = Pdf::loadView('admin.laporan-pendaftaran-pdf', ['data' => $pdfData]);
