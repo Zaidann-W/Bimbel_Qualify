@@ -155,6 +155,26 @@ class PendaftaranController extends Controller
     }
 
     /**
+     * Tayangkan bukti pembayaran pendaftaran untuk verifikasi admin.
+     */
+    public function showPaymentProof(string $kode): Response
+    {
+        $application = Application::where('registration_number', $kode)->firstOrFail();
+
+        $path = $application->payment_proof_path;
+        if (! $path || ! Storage::disk('public')->exists($path)) {
+            abort(404, 'Bukti pembayaran tidak tersedia.');
+        }
+
+        $filePath = Storage::disk('public')->path($path);
+
+        return response()->file($filePath, [
+            'Content-Type' => mime_content_type($filePath) ?: 'application/octet-stream',
+            'Content-Disposition' => 'inline; filename="'.basename($path).'"',
+        ]);
+    }
+
+    /**
      * Update status aplikasi (diterima / ditolak / perlu_perbaikan) oleh admin.
      */
     public function updateStatus(Request $request, string $kode): RedirectResponse
