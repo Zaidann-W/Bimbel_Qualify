@@ -8,29 +8,6 @@
                     Mewujudkan impian siswa meraih kelulusan ke perguruan tinggi negeri terbaik dan sekolah kedinasan
                     unggulan dengan bimbingan terstruktur, tutor berdedikasi, dan tryout analitis presisi.
                 </p>
-                <div class="mt-6 flex gap-3">
-                    <a
-                        href="#"
-                        aria-label="Program studi"
-                        class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sand border border-line text-ink/70 hover:text-ink hover:bg-paper transition-colors"
-                    >
-                        @include('partials.icon', ['name' => 'graduation', 'size' => 17])
-                    </a>
-                    <a
-                        href="#"
-                        aria-label="Metode belajar"
-                        class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sand border border-line text-ink/70 hover:text-ink hover:bg-paper transition-colors"
-                    >
-                        @include('partials.icon', ['name' => 'lightbulb', 'size' => 17])
-                    </a>
-                    <a
-                        href="#"
-                        aria-label="Prestasi siswa"
-                        class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sand border border-line text-ink/70 hover:text-ink hover:bg-paper transition-colors"
-                    >
-                        @include('partials.icon', ['name' => 'trophy', 'size' => 17])
-                    </a>
-                </div>
             </div>
 
             {{-- Navigasi --}}
@@ -71,11 +48,6 @@
 
         <div class="mt-14 border-t border-line pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13.5px] text-muted">
             <p>© 2025 Lembaga Bimbingan Belajar QUALIFY. Hak Cipta Dilindungi.</p>
-            <div class="flex flex-wrap justify-center gap-7">
-                <a href="#" class="hover:text-ink transition-colors">Kebijakan Privasi</a>
-                <a href="#" class="hover:text-ink transition-colors">Syarat &amp; Ketentuan</a>
-                <a href="#" class="hover:text-ink transition-colors">Pusat Bantuan</a>
-            </div>
         </div>
     </div>
 </footer>
