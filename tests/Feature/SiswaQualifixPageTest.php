@@ -86,6 +86,37 @@ test('qualifix siswa is reachable from its named route', function () {
     $this->get(route('siswa.qualifix'))->assertStatus(200);
 });
 
+test('tab menunggu menampilkan tiket berstatus menunggu_tentor saja', function () {
+    $response = $this->get('/siswa/qualifix?status=menunggu');
+
+    $response->assertStatus(200);
+    $response->assertSee('Menunggu(1)', false);
+    $response->assertSee('Cara cepat limit 0/0');
+    $response->assertDontSee('Integral parsial');
+    $response->assertDontSee('Belum ada pertanyaan yang diajukan.');
+});
+
+test('kartu statistik menunggu jawaban tidak menghitung tiket yang sedang dibahas', function () {
+    $siswa = Student::firstWhere('user_id', $this->user->id);
+
+    QualifixTicket::create([
+        'ticket_number' => 'KPR-0003',
+        'student_id' => $siswa->id,
+        'subject_id' => Subject::first()->id,
+        'title' => 'Sedang dibahas tentor',
+        'question' => 'Sudah dijawab tapi belum selesai.',
+        'status' => 'sedang_dibahas',
+    ]);
+
+    $response = $this->get('/siswa/qualifix');
+
+    $response->assertStatus(200);
+    $response->assertSee('Menunggu(1)', false);
+    $response->assertSee('Dijawab(1)', false);
+    $response->assertSee('Selesai(1)', false);
+    $response->assertSee('Semua(3)', false);
+});
+
 test('qualifix menampilkan empty state tanpa pertanyaan', function () {
     QualifixTicket::query()->delete();
     $this->get('/siswa/qualifix')
