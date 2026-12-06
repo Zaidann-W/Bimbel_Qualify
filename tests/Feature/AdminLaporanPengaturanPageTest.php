@@ -17,7 +17,7 @@ test('laporan dan pengaturan returns a successful response', function () {
     $response->assertSee('Unduh berkas rekapitulasi operasional dan pengaturan preferensi sistem.', false);
     $response->assertSee('Simpan Pengaturan');
     $response->assertSee('Ekspor Laporan Operasional');
-    $response->assertSee('Pilih berkas rekapitulasi berkala dalam format Excel atau PDF', false);
+    $response->assertSee('Pilih berkas rekapitulasi berkala dalam format Excel', false);
 });
 
 test('laporan dan pengaturan is reachable from its named route', function () {
@@ -30,7 +30,7 @@ test('laporan dan pengaturan menu is active on the page', function () {
         ->assertSee('Laporan &amp; Pengaturan', false);
 });
 
-test('laporan dan pengaturan lists every exportable report in both formats', function () {
+test('laporan dan pengaturan lists every exportable report in Excel format', function () {
     $response = $this->get(route('admin.laporanPengaturan'));
 
     $response->assertStatus(200);
@@ -43,7 +43,7 @@ test('laporan dan pengaturan lists every exportable report in both formats', fun
     $response->assertSee('Rekap Sesi QualiFix');
     $response->assertSee('Sesi konsultasi belajar dan rekap materi', false);
     $response->assertSee('Excel');
-    $response->assertSee('PDF');
+    $response->assertDontSee('PDF');
 });
 
 test('laporan dan pengaturan links to every operational export route', function () {

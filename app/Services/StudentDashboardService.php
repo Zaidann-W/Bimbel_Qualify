@@ -298,7 +298,7 @@ class StudentDashboardService
             'hari' => Str::upper(substr($tanggal->locale('id')->translatedFormat('l'), 0, 3)),
             'tgl' => $tanggal->format('j'),
             'mapel' => $sesi->subject?->name ?? 'Mata Pelajaran',
-            'topik' => $sesi->topic ?? '-',
+            'topik' => $sesi->topic,
             'waktu' => sprintf(
                 '%s – %s WIB • %s',
                 $this->jam($sesi->start_time),

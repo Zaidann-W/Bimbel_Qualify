@@ -40,7 +40,7 @@
             <div class="min-w-0">
                 <h2 class="text-[16px]  font-extrabold leading-snug tracking-tight text-ink">Ekspor Laporan Operasional</h2>
                 <p class="mt-1 max-w-md text-[12px] leading-relaxed text-muted">
-                    Pilih berkas rekapitulasi berkala dalam format Excel atau PDF
+                    Pilih berkas rekapitulasi berkala dalam format Excel
                 </p>
             </div>
         </div>
@@ -59,22 +59,12 @@
 
                     <div class="flex shrink-0 items-center gap-2">
                         @if ($item['route'])
-                            <a href="{{ route($item['route']) }}?format=pdf"
-                               class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-3 py-2 text-[12px] font-bold text-espresso transition hover:bg-sand">
-                                @include('layouts.partials.icon', ['name' => 'layout-grid', 'class' => 'h-3.5 w-3.5 text-forest-600'])
-                                PDF
-                            </a>
                             <a href="{{ route($item['route']) }}?format=csv"
                                class="inline-flex items-center gap-1.5 rounded-lg bg-espresso px-3 py-2 text-[12px] font-bold text-white transition hover:bg-bark-800">
                                 @include('layouts.partials.icon', ['name' => 'file', 'class' => 'h-3.5 w-3.5 text-gold'])
                                 Excel
                             </a>
                         @else
-                            <button type="button" disabled
-                                    class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-sand px-3 py-2 text-[12px] font-bold text-bark-300 cursor-not-allowed">
-                                @include('layouts.partials.icon', ['name' => 'layout-grid', 'class' => 'h-3.5 w-3.5 text-bark-400'])
-                                PDF
-                            </button>
                             <button type="button" disabled
                                     class="inline-flex items-center gap-1.5 rounded-lg bg-sand px-3 py-2 text-[12px] font-bold text-bark-300 cursor-not-allowed">
                                 @include('layouts.partials.icon', ['name' => 'file', 'class' => 'h-3.5 w-3.5 text-bark-400'])

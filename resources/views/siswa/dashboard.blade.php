@@ -82,7 +82,9 @@
                         </div>
                         <div class="min-w-0 flex-1">
                             <p class="text-[15px] font-bold text-bark-800">{{ $sesi['mapel'] }}</p>
-                            <p class="mt-1 text-[14px] font-semibold text-ember-700">{{ $sesi['topik'] }}</p>
+                            @if (filled($sesi['topik']))
+                                <p class="mt-1 text-[14px] font-semibold text-ember-700">{{ $sesi['topik'] }}</p>
+                            @endif
                             <p class="mt-2 text-[12.5px] text-bark-400">{{ $sesi['waktu'] }}</p>
                             <p class="mt-1 text-[12.5px] text-bark-400">{{ $sesi['tentor'] }}</p>
                         </div>
@@ -114,7 +116,9 @@
                     </div>
                     <div>
                         <p class="text-[13.5px] font-bold text-bark-800">{{ $sesiUnggulan['mapel'] }}</p>
-                        <p class="mt-0.5 text-[12.5px] font-semibold text-ember-700">{{ $sesiUnggulan['topik'] }}</p>
+                        @if (filled($sesiUnggulan['topik']))
+                            <p class="mt-0.5 text-[12.5px] font-semibold text-ember-700">{{ $sesiUnggulan['topik'] }}</p>
+                        @endif
                         <p class="mt-1 text-[11px] text-bark-400">{{ $sesiUnggulan['waktu'] }} • {{ $sesiUnggulan['tentor'] }}</p>
                     </div>
                 </div>
