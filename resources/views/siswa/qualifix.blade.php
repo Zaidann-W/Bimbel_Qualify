@@ -108,8 +108,8 @@
                     </div>
 
                     {{-- Judul + deskripsi --}}
-                    <h3 class="mt-2.5 text-[15px] font-bold leading-snug text-bark-800">{{ $ticket->title }}</h3>
-                    <p class="mt-1.5 line-clamp-2 text-[12.5px] leading-relaxed text-bark-500">{{ Str::limit($ticket->question, 120) }}</p>
+                    <h3 class="mt-2.5 text-[15px] font-bold leading-snug text-bark-800 break-words [overflow-wrap:anywhere]">{{ $ticket->title }}</h3>
+                    <p class="mt-1.5 line-clamp-2 text-[12.5px] leading-relaxed text-bark-500 break-words [overflow-wrap:anywhere]">{{ Str::limit($ticket->question, 120) }}</p>
 
                     {{-- Footer --}}
                     <div class="mt-3 flex flex-wrap items-center justify-between gap-3">

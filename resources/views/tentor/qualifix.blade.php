@@ -113,10 +113,10 @@
                                     ])>{{ $itemStatus }}</span>
                                 </div>
 
-                                <p class="mt-2 text-[12.5px] font-semibold text-bark-700 line-clamp-1">{{ $itemTopik }}</p>
+                                <p class="mt-2 text-[12.5px] font-semibold text-bark-700 line-clamp-1 break-words [overflow-wrap:anywhere]">{{ $itemTopik }}</p>
 
                                 @if ($itemPreview)
-                                    <p class="mt-1 line-clamp-2 text-[11.5px] leading-relaxed text-bark-500">{{ $itemPreview }}</p>
+                                    <p class="mt-1 line-clamp-2 text-[11.5px] leading-relaxed text-bark-500 break-words [overflow-wrap:anywhere]">{{ $itemPreview }}</p>
                                 @endif
 
                                 <div class="mt-2.5 flex flex-wrap items-center justify-between gap-1.5">
@@ -227,16 +227,16 @@
                         {{-- Topik / Judul Soal --}}
                         <div class="flex items-start gap-3 rounded-xl border border-ember-200 bg-ember-50 px-4 py-3.5">
                             @include('layouts.partials.icon', ['name' => 'message-circle', 'class' => 'mt-0.5 h-4 w-4 shrink-0 text-ember-600'])
-                            <div>
+                            <div class="min-w-0 flex-1">
                                 <p class="text-[11px] font-bold uppercase tracking-wider text-ember-700">Topik / Judul Pertanyaan</p>
-                                <p class="text-[13.5px] font-bold text-bark-800 mt-0.5">{{ $selectedTicket->title }}</p>
+                                <p class="text-[13.5px] font-bold text-bark-800 mt-0.5 break-words [overflow-wrap:anywhere]">{{ $selectedTicket->title }}</p>
                             </div>
                         </div>
 
                         {{-- Teks Pertanyaan Siswa --}}
                         <div>
                             <p class="text-[11px] font-bold uppercase tracking-wider text-bark-400 mb-1.5">Pertanyaan Siswa:</p>
-                            <div class="rounded-xl border-l-[3px] border-ember-400 bg-bark-50 px-4 py-3.5 text-[13px] leading-relaxed text-bark-700 whitespace-pre-line">
+                            <div class="rounded-xl border-l-[3px] border-ember-400 bg-bark-50 px-4 py-3.5 text-[13px] leading-relaxed text-bark-700 whitespace-pre-line break-words [overflow-wrap:anywhere]">
                                 {{ $selectedTicket->question }}
                             </div>
                         </div>
@@ -417,7 +417,7 @@
                                     </div>
 
                                     {{-- Teks Jawaban Saat Ini --}}
-                                    <div class="rounded-xl bg-bark-50 px-4 py-3.5 text-[13px] leading-relaxed text-bark-700 whitespace-pre-line border border-bark-100" id="answer-text-{{ $answer->id }}">
+                                    <div class="rounded-xl bg-bark-50 px-4 py-3.5 text-[13px] leading-relaxed text-bark-700 whitespace-pre-line border border-bark-100 break-words [overflow-wrap:anywhere]" id="answer-text-{{ $answer->id }}">
                                         {{ $answer->body }}
                                     </div>
 
@@ -631,21 +631,6 @@
                             </footer>
                         </section>
                     </form>
-
-                    {{-- Tandai Selesai (Jika belum berstatus selesai) --}}
-                    <div class="rounded-2xl border border-bark-100 bg-white p-4 flex items-center justify-between shadow-sm">
-                        <div>
-                            <p class="text-[13px] font-bold text-bark-800">Selesaikan Pembahasan Tiket Ini?</p>
-                            <p class="text-[11.5px] text-bark-400">Tandai jika pembahasan telah tuntas dan siswa telah memahami solusi.</p>
-                        </div>
-                        <form action="{{ route('tentor.qualifix.resolve', $selectedTicket->id) }}" method="POST">
-                            @csrf
-                            @method('PATCH')
-                            <button type="submit" class="rounded-lg bg-emerald-600 px-4 py-2 text-[12px] font-bold text-white shadow-sm transition hover:bg-emerald-700">
-                                Tandai Selesai
-                            </button>
-                        </form>
-                    </div>
                 @endif
             @else
                 {{-- Kosong --}}
