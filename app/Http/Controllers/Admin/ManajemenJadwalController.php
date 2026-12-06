@@ -497,16 +497,21 @@ class ManajemenJadwalController extends Controller
             'room_id' => ['nullable', 'exists:rooms,id'],
             'study_shift_id' => ['nullable', 'exists:study_shifts,id'],
             'session_date' => ['required', 'date'],
-            'start_time' => ['required', 'date_format:H:i'],
-            'end_time' => ['required', 'date_format:H:i', 'after:start_time'],
+            'start_time' => ['nullable', 'date_format:H:i'],
+            'end_time' => ['nullable', 'date_format:H:i', 'after:start_time'],
             'topic' => ['nullable', 'string', 'max:255'],
             'status' => ['required', Rule::in(['terjadwal', 'berlangsung', 'selesai', 'dibatalkan'])],
         ], [
             'end_time.after' => 'Jam selesai harus lebih besar dari jam mulai.',
         ]);
 
-        $validated['start_time'] = $validated['start_time'].':00';
-        $validated['end_time'] = $validated['end_time'].':00';
+        if (isset($validated['start_time'])) {
+            $validated['start_time'] = $validated['start_time'].':00';
+        }
+
+        if (isset($validated['end_time'])) {
+            $validated['end_time'] = $validated['end_time'].':00';
+        }
 
         return $validated;
     }
