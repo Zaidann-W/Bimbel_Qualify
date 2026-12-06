@@ -72,7 +72,7 @@
                     </div>
 
                     <p class="mt-3 text-[9.5px] font-bold uppercase tracking-wide text-ember-600">{{ $m->subject?->name ?? 'Mata Pelajaran' }}</p>
-                    <h3 class="mt-1 text-[14px] font-bold leading-snug text-bark-800">{{ $m->title }}</h3>
+                    <h3 class="mt-1 min-h-[42px] text-[14px] font-bold leading-snug text-bark-800 line-clamp-2" title="{{ $m->title }}">{{ $m->title }}</h3>
                     <p class="mt-1.5 line-clamp-2 flex-1 text-[12px] leading-relaxed text-bark-400">{{ $m->description ?? 'Tidak ada deskripsi.' }}</p>
 
                     <div class="mt-3 flex items-center justify-between gap-2 border-t border-bark-100 pt-3">
