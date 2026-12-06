@@ -108,22 +108,6 @@
                 <a href="{{ route('siswa.materi') }}" class="text-[12px] font-bold text-ember-600 hover:underline">Semua Modul →</a>
             </div>
 
-            @if ($sesiUnggulan !== null)
-                <div class="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-bark-100 p-3">
-                    <div class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-bark-50 text-bark-500">
-                        <span class="text-[9px] font-bold uppercase tracking-wide">{{ $sesiUnggulan['hari'] }}</span>
-                        <span class="text-[15px] font-bold leading-none">{{ $sesiUnggulan['tgl'] }}</span>
-                    </div>
-                    <div>
-                        <p class="text-[13.5px] font-bold text-bark-800">{{ $sesiUnggulan['mapel'] }}</p>
-                        @if (filled($sesiUnggulan['topik']))
-                            <p class="mt-0.5 text-[12.5px] font-semibold text-ember-700">{{ $sesiUnggulan['topik'] }}</p>
-                        @endif
-                        <p class="mt-1 text-[11px] text-bark-400">{{ $sesiUnggulan['waktu'] }} • {{ $sesiUnggulan['tentor'] }}</p>
-                    </div>
-                </div>
-            @endif
-
             @if ($modulBaru->isEmpty())
                 <p class="mt-3 rounded-xl border border-dashed border-bark-100 px-4 py-8 text-center text-[12px] text-bark-400">
                     Belum ada modul yang dirilis untuk kelasmu.
