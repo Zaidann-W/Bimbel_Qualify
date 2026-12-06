@@ -313,7 +313,7 @@ class JadwalSesiService
             return 'sore';
         }
 
-        return $this->jamMulai($session->start_time) < 16 ? 'sore' : 'malam';
+        return $this->jamMulai($session->start_time) < 18 ? 'sore' : 'malam';
     }
 
     /**

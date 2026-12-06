@@ -364,6 +364,52 @@ test('card kehadiran tentor terisi setelah tentor check-in', function () {
         ->assertSee('Tepat Waktu');
 });
 
+test('sesi sore yang dimulai pukul 16:00 tanpa shift dihitung sebagai sore, bukan malam', function () {
+    $shiftMalamId = DB::table('study_shifts')->insertGetId([
+        'name' => 'Sesi Malam',
+        'starts_at' => '18:30:00',
+        'ends_at' => '20:30:00',
+        'created_at' => now(),
+        'updated_at' => now(),
+    ]);
+
+    // Sesi sore standar (16:00-18:30) tanpa study_shift -> harusnya 'sore'
+    DB::table('class_sessions')->insert([
+        'class_group_id' => $this->classId,
+        'subject_id' => $this->subjectId,
+        'staff_id' => $this->staffId,
+        'room_id' => $this->roomId,
+        'study_shift_id' => null,
+        'session_date' => $this->tanggal,
+        'start_time' => '16:00:00',
+        'end_time' => '18:30:00',
+        'status' => 'terjadwal',
+        'created_at' => now(),
+        'updated_at' => now(),
+    ]);
+
+    // Sesi malam dengan shift yang benar -> harusnya 'malam'
+    DB::table('class_sessions')->insert([
+        'class_group_id' => $this->classId,
+        'subject_id' => $this->subjectId,
+        'staff_id' => $this->staffId,
+        'room_id' => $this->roomId,
+        'study_shift_id' => $shiftMalamId,
+        'session_date' => $this->tanggal,
+        'start_time' => '18:30:00',
+        'end_time' => '20:00:00',
+        'status' => 'terjadwal',
+        'created_at' => now(),
+        'updated_at' => now(),
+    ]);
+
+    // beforeEach sudah punya 1 sesi sore (15:30), ditambah 1 sore (16:00) dan 1 malam.
+    $this->get(route('admin.absensiJadwal', ['tanggal' => $this->tanggal]))
+        ->assertOk()
+        ->assertSee('Sesi Sore: 2')
+        ->assertSee('Sesi Malam: 1');
+});
+
 test('halaman absensi dan jadwal tidak bisa dibuka oleh selain admin', function () {
     $this->actingAs(User::factory()->create(['role' => 'tentor', 'status' => 'aktif']));
 
