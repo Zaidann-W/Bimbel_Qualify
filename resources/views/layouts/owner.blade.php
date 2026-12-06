@@ -16,9 +16,7 @@
 
         {{-- Logo --}}
         <div class="flex items-center gap-2.5 px-1">
-            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gold text-espresso">
-                @include('layouts.partials.icon', ['name' => 'graduation-cap', 'class' => 'h-5 w-5'])
-            </span>
+            <img src="{{ asset('images/qualify-logo.jpeg') }}" alt="Logo Bimbel QUALIFY" class="h-9 w-9 shrink-0 rounded-full border border-white/20 bg-white object-cover">
             <div class="leading-tight">
                 <p class="text-[15px] font-bold tracking-wide text-white">QUALIFY</p>
                 <p class="text-[9px] font-medium uppercase tracking-[0.18em] text-bark-300">Bimbel Portal</p>
@@ -111,9 +109,7 @@
                         <p class="text-[10.5px] text-muted">Owner</p>
                     </div>
                 </div>
-                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-gold/60 bg-sandgold text-bronze" title="Ir. H. Hendra Gunawan — Owner">
-                    @include('layouts.partials.icon', ['name' => 'graduation-cap', 'class' => 'h-4 w-4'])
-                </span>
+                <img src="{{ asset('images/qualify-logo.jpeg') }}" alt="Logo Bimbel QUALIFY" title="Ir. H. Hendra Gunawan — Owner" class="h-8 w-8 shrink-0 rounded-full border border-gold/60 bg-white object-cover">
             </div>
         </header>
 

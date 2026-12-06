@@ -19,7 +19,7 @@
 
         {{-- Logo --}}
         <div class="flex items-center gap-2.5 px-1">
-            <div class="grid h-9 w-9 place-items-center rounded-full bg-white text-sm font-bold text-bark-800">Q</div>
+            <img src="{{ asset('images/qualify-logo.jpeg') }}" alt="Logo Bimbel QUALIFY" class="h-9 w-9 shrink-0 rounded-full border border-white/20 bg-white object-cover">
             <div class="leading-tight">
                 <p class="text-[15px] font-bold tracking-wide text-white">QUALIFY</p>
                 <p class="text-[9px] font-medium uppercase tracking-[0.18em] text-bark-300">Bimbel Portal</p>
