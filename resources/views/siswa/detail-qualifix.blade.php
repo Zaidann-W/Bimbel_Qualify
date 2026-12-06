@@ -129,6 +129,7 @@
                             </button>
                         @else
                             <a href="{{ route('siswa.qualifix.file', $berkas->id) }}"
+                               target="_blank" rel="noopener noreferrer"
                                class="inline-flex items-center gap-2 rounded-lg border border-line bg-paper px-3.5 py-2.5 text-[12px] font-bold text-bark-600 transition hover:bg-sand">
                                 @include('layouts.partials.icon', ['name' => 'download', 'class' => 'h-4 w-4'])
                                 Buka berkas
@@ -222,6 +223,7 @@
                             @foreach ($jawaban->attachments as $lampiranJawab)
                                 @if ($lampiranJawab->file)
                                     <a href="{{ route('siswa.qualifix.file', $lampiranJawab->file->id) }}"
+                                       target="_blank" rel="noopener noreferrer"
                                        class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-shell px-3 py-2 text-[11.5px] font-medium text-bark-600 transition hover:bg-sand">
                                         @include('layouts.partials.icon', ['name' => 'image', 'class' => 'h-3.5 w-3.5'])
                                         {{ $lampiranJawab->file->original_name }}
