@@ -167,6 +167,23 @@ test('admin can reject application with review note', function () {
         ->exists())->toBeTrue();
 });
 
+test('admin sees alasan penolakan on detail page after rejecting application', function () {
+    $app = pendingApplication();
+
+    $this->actingAs($this->admin)
+        ->patch(route('admin.pendaftaran.status', $app->registration_number), [
+            'status' => 'ditolak',
+            'review_note' => 'Dokumen tidak lengkap.',
+        ])
+        ->assertRedirect(route('admin.pendaftaran.detail', $app->registration_number));
+
+    $this->actingAs($this->admin)
+        ->get(route('admin.pendaftaran.detail', $app->registration_number))
+        ->assertStatus(200)
+        ->assertSee('Alasan Penolakan Pendaftaran')
+        ->assertSee('Dokumen tidak lengkap.');
+});
+
 test('admin can request revision with review note', function () {
     $app = pendingApplication();
 

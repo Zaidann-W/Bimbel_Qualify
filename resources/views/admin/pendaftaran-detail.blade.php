@@ -169,6 +169,32 @@
         <?php /*  Konten utama */ ?>
         <div class="space-y-5">
 
+            <?php /*  Alasan penolakan / review admin (ditampilkan bila ada catatan) */ ?>
+            @if ($pendaftar->status_reason)
+                <section class="rounded-2xl border border-line @if ($pendaftar->status === 'ditolak' || $pendaftar->status === 'batal') border-t-ember-300 @elseif ($pendaftar->status === 'perlu_perbaikan') border-t-gold @else border-t-line @endif bg-white p-5">
+                    <header class="flex min-w-0 items-start gap-3">
+                        <span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-ember-50 text-ember-700">
+                            @include('layouts.partials.icon', ['name' => 'siren', 'class' => 'h-4.5 w-4.5'])
+                        </span>
+                        <div class="min-w-0">
+                            <h2 class="text-[15.5px] font-bold leading-snug text-ink">
+                                @if ($pendaftar->status === 'ditolak' || $pendaftar->status === 'batal')
+                                    Alasan Penolakan Pendaftaran
+                                @elseif ($pendaftar->status === 'perlu_perbaikan')
+                                    Alasan Permintaan Perbaikan Berkas
+                                @else
+                                    Catatan Review Admin
+                                @endif
+                            </h2>
+                            <p class="mt-0.5 text-[11.5px] leading-snug text-muted">Diberikan oleh admin saat menetapkan status pendaftaran ini.</p>
+                        </div>
+                    </header>
+                    <div class="mt-5">
+                        <p class="break-words text-[13.5px] leading-snug text-ink">{{ $pendaftar->status_reason }}</p>
+                    </div>
+                </section>
+            @endif
+
             <?php /*  Info calon siswa */ ?>
             <section class="rounded-2xl border border-line bg-white p-5">
                 <header class="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
