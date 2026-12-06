@@ -96,7 +96,7 @@
 
             <div class="ml-auto flex items-center gap-3">
                 <div class="flex items-center gap-2">
-                    <div class="grid h-9 w-9 place-items-center rounded-full bg-ember-100 text-[12px] font-bold text-ember-700">{{ $layoutInitials }}</div>
+                    <div class="grid h-9 w-9 place-items-center rounded-full bg-ember-100 text-[12px] font-bold text-ember-700 focus-visible:outline-none focus-visible:ring-0">{{ $layoutInitials }}</div>
                     <div class="hidden leading-tight sm:block">
                         <p class="text-[13px] font-semibold text-bark-800">{{ $layoutTentorName }}</p>
                         <p class="text-[11px] text-bark-400">Tentor</p>
