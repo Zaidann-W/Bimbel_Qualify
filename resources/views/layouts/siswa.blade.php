@@ -110,7 +110,7 @@
                     <p class="text-right text-[13px] font-semibold text-bark-800">{{ $displayName }}</p>
                     <p class="text-right text-[11px] text-bark-400">{{ $kelasLabel }}</p>
                 </div>
-                <div class="grid h-9 w-9 place-items-center rounded-full bg-espresso text-[12px] font-bold text-gold">{{ $initials }}</div>
+                <div class="grid h-9 w-9 place-items-center rounded-full bg-espresso text-[12px] font-bold text-gold focus-visible:outline-none focus-visible:ring-0">{{ $initials }}</div>
             </div>
         </header>
 
