@@ -15,7 +15,7 @@
             </nav>
 
             <div class="max-w-[600px] mx-auto">
-                <div class="bg-paper border border-line/60 rounded-[24px] p-8 sm:p-12 shadow-[0_10px_30px_-22px_rgba(42,26,14,0.35)]">
+                <div class="bg-paper border border-line/60 rounded-[24px] p-8 sm:p-12 text-center shadow-[0_10px_30px_-22px_rgba(42,26,14,0.35)]">
                     @php
                         $isDitolak = $application->status === 'ditolak';
                         $isPerbaikan = $application->status === 'perlu_perbaikan';
@@ -24,7 +24,7 @@
                     @endphp
 
                     <!-- Nomor registrasi sebagai anchor visual -->
-                    <div class="flex items-baseline gap-2 mb-8">
+                    <div class="flex items-baseline justify-center gap-2 mb-8">
                         <span class="text-[13px] font-semibold text-muted uppercase tracking-wider">
                             Nomor Registrasi
                         </span>
@@ -55,7 +55,7 @@
                         </p>
 
                         <a href="{{ route('registrasi') }}"
-                           class="inline-flex items-center justify-center gap-2 bg-espresso hover:bg-[#3a2515] text-paper font-bold text-[15px] px-6 py-3.5 rounded-xl transition-colors w-full sm:w-auto mb-4">
+                           class="flex items-center justify-center gap-2 bg-espresso hover:bg-[#3a2515] text-paper font-bold text-[15px] px-6 py-3.5 rounded-xl transition-colors w-full sm:w-auto mx-auto mb-4">
                             @include('partials.icon', ['name' => 'arrow-right', 'size' => 16, 'class' => 'h-4 w-4'])
                             Daftar Ulang
                         </a>
@@ -84,7 +84,7 @@
                         </p>
 
                         <a href="{{ route('pendaftaran.edit-documents', $application->registration_number) }}"
-                           class="inline-flex items-center justify-center gap-2 bg-gold hover:bg-[#ecab20] text-espresso font-bold text-[15px] px-6 py-3.5 rounded-xl transition-colors w-full sm:w-auto mb-4">
+                           class="flex items-center justify-center gap-2 bg-gold hover:bg-[#ecab20] text-espresso font-bold text-[15px] px-6 py-3.5 rounded-xl transition-colors w-full sm:w-auto mx-auto mb-4">
                             @include('partials.icon', ['name' => 'upload', 'size' => 16, 'class' => 'h-4 w-4'])
                             Perbaiki Berkas
                         </a>
@@ -104,7 +104,7 @@
                             </p>
 
                             <a href="{{ route('pendaftaran.buatAkun', $application->registration_number) }}"
-                               class="inline-flex items-center justify-center gap-2 bg-espresso hover:bg-[#3a2515] text-paper font-bold text-[15px] px-6 py-3.5 rounded-xl transition-colors mb-4">
+                               class="flex items-center justify-center gap-2 bg-espresso hover:bg-[#3a2515] text-paper font-bold text-[15px] px-6 py-3.5 rounded-xl transition-colors mx-auto mb-4">
                                 @include('partials.icon', ['name' => 'user-check', 'size' => 16, 'class' => 'h-4 w-4'])
                                 Buat Akun Anak
                             </a>
@@ -114,7 +114,7 @@
                             </p>
 
                             <a href="{{ route('pendaftaran.bayar', $application->registration_number) }}"
-                               class="inline-flex items-center justify-center gap-2 bg-gold hover:bg-[#ecab20] text-espresso font-bold text-[15px] px-6 py-3.5 rounded-xl transition-colors mb-4">
+                               class="flex items-center justify-center gap-2 bg-gold hover:bg-[#ecab20] text-espresso font-bold text-[15px] px-6 py-3.5 rounded-xl transition-colors mx-auto mb-4">
                                 Bayar Sekarang
                             </a>
                         @endif
@@ -133,7 +133,7 @@
                         </p>
                     @endif
 
-                    <div class="mt-10 pt-8 border-t border-line/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="mt-10 pt-8 border-t border-line/60 flex flex-col sm:flex-row sm:items-center justify-center gap-3 sm:gap-8">
                         <a href="{{ route('cek.status') }}"
                            class="inline-flex items-center gap-1.5 text-[14px] text-muted hover:text-ink transition-colors">
                             Cek Lagi
