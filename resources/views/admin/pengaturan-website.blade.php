@@ -248,11 +248,16 @@
             const tombolHapus = event.target.closest('[data-hapus]');
             if (tombolHapus) {
                 const kartu = tombolHapus.closest('[data-testimoni]');
+                const nama = kartu.dataset.nama || 'testimoni ini';
+                if (!confirm('Yakin ingin menghapus testimoni "' + nama + '"?')) {
+                    return;
+                }
                 if (kartu.dataset.id) {
                     hapusIds.add(kartu.dataset.id);
                 }
                 kartu.remove();
                 perbaruiKosong();
+                beriToast('Testimoni "' + nama + '" akan dihapus saat perubahan disimpan.');
                 return;
             }
 

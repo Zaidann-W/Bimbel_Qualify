@@ -252,7 +252,8 @@
         <div class="space-y-3 border-t border-line px-5 py-5">
             @foreach ($testimoni as $index => $item)
                 <article data-testimoni @class(['hidden' => $item['ekstra']]) data-ekstra="{{ $item['ekstra'] ? '1' : '0' }}"
-                         class="rounded-xl border border-line bg-shell p-4 transition hover:border-bark-200">
+         data-nama="{{ $item['nama'] }}"
+         class="rounded-xl border border-line bg-shell p-4 transition hover:border-bark-200">
                     <div class="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:gap-5">
                         <div class="flex min-w-0 flex-1 items-start gap-3">
                             <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full text-[13px] font-extrabold {{ $item['avatar'] }}">{{ $item['inisial'] }}</span>
@@ -514,10 +515,14 @@
             }
 
             if (event.target.closest('[data-hapus]')) {
+                const nama = kartu.dataset.nama || 'testimoni ini';
+                if (!confirm('Yakin ingin menghapus testimoni "' + nama + '"?')) {
+                    return;
+                }
                 kartu.remove();
                 baruiHitungan();
                 tandaiBerubah();
-                beriToast('Testimoni dihapus dari daftar tayang.');
+                beriToast('Testimoni "' + nama + '" dihapus dari daftar tayang.');
                 return;
             }
 
