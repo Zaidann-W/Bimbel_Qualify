@@ -20,6 +20,8 @@
             {{-- Navbar utama sengaja tidak ditampilkan pada halaman ini. --}}
         @else
             @include('partials.header')
+            {{-- Spacer: header fixed tidak ikut alur dokumen, beri ruang setinggi header. --}}
+            <div class="h-[92px]" aria-hidden="true"></div>
         @endif
 
         <main>

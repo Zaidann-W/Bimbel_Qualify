@@ -66,7 +66,7 @@
     }
 
     section[id] {
-        scroll-margin-top: 32px;
+        scroll-margin-top: 100px;
     }
 
     :focus-visible {

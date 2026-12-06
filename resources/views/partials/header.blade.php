@@ -1,4 +1,4 @@
-<header class="bg-paper border-b border-line/70 sticky top-0 z-50">
+<header class="fixed inset-x-0 top-0 z-50 bg-paper border-b border-line/70">
     <div class="mx-auto max-w-[1400px] px-6 lg:px-12">
         <div class="flex items-center gap-6 h-[92px]">
             {{-- Logo --}}
