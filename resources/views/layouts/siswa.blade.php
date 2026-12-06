@@ -100,7 +100,7 @@
     <div class="flex min-w-0 flex-1 flex-col lg:overflow-y-auto lg:p-3">
 
         {{-- Topbar --}}
-        <header class="flex items-center gap-4 px-4 py-4 sm:px-6">
+        <header class="sticky top-0 z-10 border-b border-bark-100 bg-white flex items-center gap-4 px-4 py-4 sm:px-6">
             <button type="button" class="grid h-9 w-9 place-items-center rounded-lg border border-bark-100 bg-white text-bark-500 lg:hidden" aria-label="Buka menu">
                 <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
             </button>

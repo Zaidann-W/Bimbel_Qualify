@@ -82,7 +82,7 @@
     <div class="flex min-w-0 flex-1 flex-col lg:overflow-y-auto">
 
         {{-- Topbar --}}
-        <header class="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line bg-white px-4 py-3 sm:px-6">
+        <header class="sticky top-0 z-10 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line bg-white px-4 py-3 sm:px-6">
             <button type="button" data-sidebar-toggle aria-controls="owner-sidebar" aria-expanded="false" aria-label="Buka menu"
                     class="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-line bg-white text-bark-500 lg:hidden">
                 @include('layouts.partials.icon', ['name' => 'menu', 'class' => 'h-5 w-5'])
