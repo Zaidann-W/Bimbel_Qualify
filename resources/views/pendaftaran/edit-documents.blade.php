@@ -168,7 +168,7 @@
                     </form>
 
                     @if ($errors->any())
-                        <div class="mt-6 p-4 rounded-xl bg-ember-50 border border-ember-100 text-ember-700">
+                        <div id="server-error" class="mt-6 p-4 rounded-xl bg-ember-50 border border-ember-100 text-ember-700">
                             <ul class="list-disc list-inside text-[13px]">
                                 @foreach ($errors->all() as $error)
                                     <li>{{ $error }}</li>
@@ -176,8 +176,72 @@
                             </ul>
                         </div>
                     @endif
+
+                    <div id="client-error" class="mt-6 p-4 rounded-xl bg-ember-50 border border-ember-100 text-ember-700 hidden">
+                        <ul class="list-disc list-inside text-[13px]"></ul>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 @endsection
+
+@push('scripts')
+    <script>
+        (function () {
+            var form = document.querySelector('form[enctype="multipart/form-data"]');
+            var maksUkuran = 5 * 1024 * 1024; // 5MB
+            var kotakError = document.getElementById('client-error');
+            var daftarError = kotakError ? kotakError.querySelector('ul') : null;
+
+            if (!form || !kotakError || !daftarError) {
+                return;
+            }
+
+            function tampilkanError(pesan) {
+                daftarError.innerHTML = '<li>' + pesan + '</li>';
+                kotakError.classList.remove('hidden');
+            }
+
+            function sembunyikanError() {
+                kotakError.classList.add('hidden');
+                daftarError.innerHTML = '';
+            }
+
+            var inputBerkas = form.querySelectorAll('input[type="file"]');
+
+            inputBerkas.forEach(function (input) {
+                input.addEventListener('change', function () {
+                    var berkas = this.files[0];
+
+                    if (!berkas) {
+                        sembunyikanError();
+                        return;
+                    }
+
+                    if (berkas.size > maksUkuran) {
+                        this.value = '';
+                        tampilkanError('Ukuran berkas maksimal 5MB. File "' + berkas.name + '" terlalu besar.');
+                    } else {
+                        sembunyikanError();
+                    }
+                });
+            });
+
+            form.addEventListener('submit', function (event) {
+                for (var i = 0; i < inputBerkas.length; i++) {
+                    var berkas = inputBerkas[i].files[0];
+
+                    if (berkas && berkas.size > maksUkuran) {
+                        event.preventDefault();
+                        inputBerkas[i].focus();
+                        tampilkanError('Ukuran berkas maksimal 5MB. File "' + berkas.name + '" terlalu besar.');
+                        return;
+                    }
+                }
+
+                sembunyikanError();
+            });
+        })();
+    </script>
+@endpush
