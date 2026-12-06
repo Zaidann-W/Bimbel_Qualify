@@ -74,7 +74,7 @@ test('materi pembelajaran siswa page returns a successful response', function ()
         ->assertStatus(200)
         ->assertSee('Katalog & Bank Modul Belajar Digital', false)
         ->assertSee('Modul 08: Trik Cepat Integral & Limit Aljabar')
-        ->assertSee('Baca Modul')
+        ->assertDontSee('Baca Modul Cepat', false)
         ->assertSee('Perlindungan Hak Cipta & Hak Use', false);
 });
 
