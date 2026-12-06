@@ -38,93 +38,93 @@
                         </p>
                     </div>
 
-                    <?php /*  Data pribadi yang dapat diperbaiki wali */ ?>
-                    <div class="space-y-6">
-                        <h3 class="text-[15px] font-extrabold text-ink">Perbaiki Data Diri &amp; Orang Tua</h3>
-                        <p class="text-[13px] text-muted">
-                            Isi ulang field yang perlu diperbaiki. Kosongkan field yang tidak ingin diubah.
-                        </p>
-
-                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                            <div>
-                                <label for="nama_lengkap" class="block text-[12px] font-bold text-ink mb-1.5">
-                                    Nama Lengkap Siswa
-                                </label>
-                                <input type="text" name="nama_lengkap" id="nama_lengkap"
-                                       value="{{ old('nama_lengkap', $application->full_name) }}"
-                                       class="w-full rounded-lg border border-line bg-sand px-3 py-2 text-[13px] text-ink focus:ring-2 focus:ring-gold focus:border-gold outline-none">
-                            </div>
-
-                            <div>
-                                <label for="tanggal_lahir" class="block text-[12px] font-bold text-ink mb-1.5">
-                                    Tanggal Lahir
-                                </label>
-                                <input type="date" name="tanggal_lahir" id="tanggal_lahir"
-                                       value="{{ old('tanggal_lahir', $application->birth_date?->format('Y-m-d')) }}"
-                                       class="w-full rounded-lg border border-line bg-sand px-3 py-2 text-[13px] text-ink focus:ring-2 focus:ring-gold focus:border-gold outline-none">
-                            </div>
-
-                            <div>
-                                <label for="asal_sekolah" class="block text-[12px] font-bold text-ink mb-1.5">
-                                    Asal Sekolah
-                                </label>
-                                <input type="text" name="asal_sekolah" id="asal_sekolah"
-                                       value="{{ old('asal_sekolah', $application->school_name) }}"
-                                       class="w-full rounded-lg border border-line bg-sand px-3 py-2 text-[13px] text-ink focus:ring-2 focus:ring-gold focus:border-gold outline-none">
-                            </div>
-
-                            <div>
-                                <label for="wa_siswa" class="block text-[12px] font-bold text-ink mb-1.5">
-                                    No. WA Siswa
-                                </label>
-                                <input type="text" name="wa_siswa" id="wa_siswa"
-                                       value="{{ old('wa_siswa', $application->phone_wa) }}"
-                                       placeholder="081234567890"
-                                       class="w-full rounded-lg border border-line bg-sand px-3 py-2 text-[13px] text-ink focus:ring-2 focus:ring-gold focus:border-gold outline-none">
-                            </div>
-
-                            <div>
-                                <label for="email" class="block text-[12px] font-bold text-ink mb-1.5">
-                                    Email Wali
-                                </label>
-                                <input type="email" name="email" id="email"
-                                       value="{{ old('email', $application->email) }}"
-                                       class="w-full rounded-lg border border-line bg-sand px-3 py-2 text-[13px] text-ink focus:ring-2 focus:ring-gold focus:border-gold outline-none">
-                            </div>
-
-                            <div>
-                                <label for="alamat" class="block text-[12px] font-bold text-ink mb-1.5">
-                                    Alamat Domisili
-                                </label>
-                                <textarea name="alamat" id="alamat" rows="2"
-                                          class="w-full rounded-lg border border-line bg-sand px-3 py-2 text-[13px] text-ink focus:ring-2 focus:ring-gold focus:border-gold outline-none">{{ old('alamat', $application->address) }}</textarea>
-                            </div>
-
-                            <div>
-                                <label for="nama_wali" class="block text-[12px] font-bold text-ink mb-1.5">
-                                    Nama Orang Tua / Wali
-                                </label>
-                                <input type="text" name="nama_wali" id="nama_wali"
-                                       value="{{ old('nama_wali', $application->guardian_name) }}"
-                                       class="w-full rounded-lg border border-line bg-sand px-3 py-2 text-[13px] text-ink focus:ring-2 focus:ring-gold focus:border-gold outline-none">
-                            </div>
-
-                            <div>
-                                <label for="wa_wali" class="block text-[12px] font-bold text-ink mb-1.5">
-                                    No. WA Wali
-                                </label>
-                                <input type="text" name="wa_wali" id="wa_wali"
-                                       value="{{ old('wa_wali', $application->guardian_phone) }}"
-                                       placeholder="081234567891"
-                                       class="w-full rounded-lg border border-line bg-sand px-3 py-2 text-[13px] text-ink focus:ring-2 focus:ring-gold focus:border-gold outline-none">
-                            </div>
-
-                        </div>
-                    </div>
-
                     <form action="{{ route('pendaftaran.update-documents', $application->registration_number) }}"
                           method="POST" enctype="multipart/form-data" class="space-y-6">
                         @csrf
+
+                        <?php /*  Data pribadi yang dapat diperbaiki wali */ ?>
+                        <div class="space-y-6">
+                            <h3 class="text-[15px] font-extrabold text-ink">Perbaiki Data Diri &amp; Orang Tua</h3>
+                            <p class="text-[13px] text-muted">
+                                Isi ulang field yang perlu diperbaiki. Kosongkan field yang tidak ingin diubah.
+                            </p>
+
+                            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                                <div>
+                                    <label for="nama_lengkap" class="block text-[12px] font-bold text-ink mb-1.5">
+                                        Nama Lengkap Siswa
+                                    </label>
+                                    <input type="text" name="nama_lengkap" id="nama_lengkap"
+                                           value="{{ old('nama_lengkap', $application->full_name) }}"
+                                           class="w-full rounded-lg border border-line bg-sand px-3 py-2 text-[13px] text-ink focus:ring-2 focus:ring-gold focus:border-gold outline-none">
+                                </div>
+
+                                <div>
+                                    <label for="tanggal_lahir" class="block text-[12px] font-bold text-ink mb-1.5">
+                                        Tanggal Lahir
+                                    </label>
+                                    <input type="date" name="tanggal_lahir" id="tanggal_lahir"
+                                           value="{{ old('tanggal_lahir', $application->birth_date?->format('Y-m-d')) }}"
+                                           class="w-full rounded-lg border border-line bg-sand px-3 py-2 text-[13px] text-ink focus:ring-2 focus:ring-gold focus:border-gold outline-none">
+                                </div>
+
+                                <div>
+                                    <label for="asal_sekolah" class="block text-[12px] font-bold text-ink mb-1.5">
+                                        Asal Sekolah
+                                    </label>
+                                    <input type="text" name="asal_sekolah" id="asal_sekolah"
+                                           value="{{ old('asal_sekolah', $application->school_name) }}"
+                                           class="w-full rounded-lg border border-line bg-sand px-3 py-2 text-[13px] text-ink focus:ring-2 focus:ring-gold focus:border-gold outline-none">
+                                </div>
+
+                                <div>
+                                    <label for="wa_siswa" class="block text-[12px] font-bold text-ink mb-1.5">
+                                        No. WA Siswa
+                                    </label>
+                                    <input type="text" name="wa_siswa" id="wa_siswa"
+                                           value="{{ old('wa_siswa', $application->phone_wa) }}"
+                                           placeholder="081234567890"
+                                           class="w-full rounded-lg border border-line bg-sand px-3 py-2 text-[13px] text-ink focus:ring-2 focus:ring-gold focus:border-gold outline-none">
+                                </div>
+
+                                <div>
+                                    <label for="email" class="block text-[12px] font-bold text-ink mb-1.5">
+                                        Email Wali
+                                    </label>
+                                    <input type="email" name="email" id="email"
+                                           value="{{ old('email', $application->email) }}"
+                                           class="w-full rounded-lg border border-line bg-sand px-3 py-2 text-[13px] text-ink focus:ring-2 focus:ring-gold focus:border-gold outline-none">
+                                </div>
+
+                                <div>
+                                    <label for="alamat" class="block text-[12px] font-bold text-ink mb-1.5">
+                                        Alamat Domisili
+                                    </label>
+                                    <textarea name="alamat" id="alamat" rows="2"
+                                              class="w-full rounded-lg border border-line bg-sand px-3 py-2 text-[13px] text-ink focus:ring-2 focus:ring-gold focus:border-gold outline-none">{{ old('alamat', $application->address) }}</textarea>
+                                </div>
+
+                                <div>
+                                    <label for="nama_wali" class="block text-[12px] font-bold text-ink mb-1.5">
+                                        Nama Orang Tua / Wali
+                                    </label>
+                                    <input type="text" name="nama_wali" id="nama_wali"
+                                           value="{{ old('nama_wali', $application->guardian_name) }}"
+                                           class="w-full rounded-lg border border-line bg-sand px-3 py-2 text-[13px] text-ink focus:ring-2 focus:ring-gold focus:border-gold outline-none">
+                                </div>
+
+                                <div>
+                                    <label for="wa_wali" class="block text-[12px] font-bold text-ink mb-1.5">
+                                        No. WA Wali
+                                    </label>
+                                    <input type="text" name="wa_wali" id="wa_wali"
+                                           value="{{ old('wa_wali', $application->guardian_phone) }}"
+                                           placeholder="081234567891"
+                                           class="w-full rounded-lg border border-line bg-sand px-3 py-2 text-[13px] text-ink focus:ring-2 focus:ring-gold focus:border-gold outline-none">
+                                </div>
+
+                            </div>
+                        </div>
 
                         <div>
                             <label for="rapor_ganjil" class="block text-[13px] font-bold text-ink mb-2">
