@@ -105,7 +105,7 @@
                 </button>
 
                 <div class="flex shrink-0 items-center gap-2">
-                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gold text-[11px] font-bold text-espresso">IH</span>
+                    <img src="{{ asset('images/qualify-logo.jpeg') }}" alt="Ir. H. Hendra Gunawan — Owner" class="h-8 w-8 shrink-0 rounded-full border border-line bg-white object-cover">
                     <div class="hidden leading-tight sm:block">
                         <p class="whitespace-nowrap text-[12.5px] font-semibold text-ink">Ir. H. Hendra G.</p>
                         <p class="text-[10.5px] text-muted">Owner</p>

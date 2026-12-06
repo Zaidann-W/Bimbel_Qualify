@@ -102,8 +102,7 @@
                 <span class="hidden h-5 w-px bg-line sm:block"></span>
 
                 <span class="flex shrink-0 items-center gap-2.5 rounded-lg pr-1 text-left">
-                    <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-palegold text-[11.5px] font-bold text-espresso"
-                          title="Ust. Farhan Kamil — Branch Director / Admin">FK</span>
+                    <img src="{{ asset('images/qualify-logo.jpeg') }}" alt="Ust. Farhan Kamil — Branch Director / Admin" title="Ust. Farhan Kamil — Branch Director / Admin" class="h-9 w-9 shrink-0 rounded-full border border-line bg-white object-cover">
                     <span class="hidden leading-tight sm:block">
                         <span class="block whitespace-nowrap text-[12.5px] font-semibold text-ink">Ust. Farhan Kamil</span>
                         <span class="block text-[10.5px] text-muted">Branch Director / Admin</span>

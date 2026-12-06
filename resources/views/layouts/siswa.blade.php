@@ -16,11 +16,6 @@
     $kelasLabel = $authClassGroup === null
         ? 'Siswa'
         : trim(sprintf('Siswa %s %s %s', $authClassGroup->education_level, $authClassGroup->grade, $authClassGroup->major));
-    $initials = collect(preg_split('/\s+/', trim($displayName)))
-        ->filter()
-        ->take(2)
-        ->map(fn (string $kata) => mb_strtoupper(mb_substr($kata, 0, 1)))
-        ->implode('');
 @endphp
 <div class="flex min-h-screen p-0 lg:h-screen lg:overflow-hidden">
 
@@ -110,7 +105,7 @@
                     <p class="text-right text-[13px] font-semibold text-bark-800">{{ $displayName }}</p>
                     <p class="text-right text-[11px] text-bark-400">{{ $kelasLabel }}</p>
                 </div>
-                <div class="grid h-9 w-9 place-items-center rounded-full bg-espresso text-[12px] font-bold text-gold focus-visible:outline-none focus-visible:ring-0">{{ $initials }}</div>
+                <img src="{{ asset('images/qualify-logo.jpeg') }}" alt="Profil {{ $displayName }}" class="h-9 w-9 shrink-0 rounded-full border border-bark-200 bg-white object-cover">
             </div>
         </header>
 

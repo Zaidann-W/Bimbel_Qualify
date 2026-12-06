@@ -104,10 +104,7 @@
                         <p class="whitespace-nowrap text-[12.5px] font-semibold text-ink">Ir. Rahmat Hidayat, M.M.</p>
                         <p class="text-[10.5px] text-muted">Manajer Cabang Utama</p>
                     </div>
-                    <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-espresso text-gold"
-                          title="Ir. Rahmat Hidayat, M.M. — Manajer Cabang Utama">
-                        @include('layouts.partials.icon', ['name' => 'user', 'class' => 'h-4.5 w-4.5'])
-                    </span>
+                    <img src="{{ asset('images/qualify-logo.jpeg') }}" alt="Ir. Rahmat Hidayat, M.M. — Manajer Cabang Utama" title="Ir. Rahmat Hidayat, M.M. — Manajer Cabang Utama" class="h-9 w-9 shrink-0 rounded-full border border-line bg-white object-cover">
                 </div>
             </div>
         </header>
