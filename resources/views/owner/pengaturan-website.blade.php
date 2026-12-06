@@ -1,6 +1,6 @@
 @extends('layouts.owner')
 
-@section('title', 'Pengaturan Website')
+@section('title', 'Manajemen Testimoni')
 
 {{-- Seluruh data di halaman ini masih mock UI sesuai rancangan docs/pengaturanweb-owner.png;
      sambungkan ke modul CMS (simpan identitas, unggah logo, moderasi testimoni) begitu tersedia --}}

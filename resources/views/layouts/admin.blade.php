@@ -41,7 +41,7 @@
                     ['Manajemen Materi Ajar', 'book-open', route('admin.manajemenMateri'), 'admin.manajemenMateri', null],
                     ['Absensi & Jadwal', 'clipboard-check', route('admin.absensiJadwal'), 'admin.absensiJadwal', null],
                     ['Laporan & Pengaturan', 'file-text', route('admin.laporanPengaturan'), 'admin.laporanPengaturan', null],
-                    ['Pengaturan Website', 'sliders', route('admin.pengaturanWebsite'), 'admin.pengaturanWebsite', null],
+                    ['Manajemen Testimoni', 'sliders', route('admin.pengaturanWebsite'), 'admin.pengaturanWebsite', null],
                 ];
             @endphp
             @foreach ($nav as [$label, $icon, $href, $routeName, $badge])

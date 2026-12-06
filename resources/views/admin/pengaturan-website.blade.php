@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Pengaturan Website')
+@section('title', 'Manajemen Testimoni')
 
 @section('content')
 <form id="pengaturan-website" data-pengaturan novalidate
