@@ -67,7 +67,8 @@ class KelasController extends Controller
 
         $classGroup->delete();
 
-        return redirect()->route('admin.kelas')->with('status', 'Kelas '.$code.' berhasil dihapus.');
+        return redirect(session('_previous.url') ?: route('admin.kelas'))
+            ->with('status', 'Kelas '.$code.' berhasil dihapus.');
     }
 
     /**

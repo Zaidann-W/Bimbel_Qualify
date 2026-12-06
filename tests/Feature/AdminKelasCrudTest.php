@@ -104,6 +104,16 @@ test('admin bisa menghapus kelas tanpa siswa aktif', function () {
     $this->assertDatabaseMissing('class_groups', ['id' => $this->classId]);
 });
 
+test('hapus kelas kembali ke halaman asal saat ada halaman sebelumnya', function () {
+    $classGroup = ClassGroup::findOrFail($this->classId);
+
+    $this->withSession(['_previous.url' => route('admin.dataSiswa')])
+        ->delete(route('admin.kelas.destroy', $classGroup))
+        ->assertRedirect(route('admin.dataSiswa'));
+
+    $this->assertDatabaseMissing('class_groups', ['id' => $this->classId]);
+});
+
 test('kelas dengan siswa aktif tidak bisa dihapus', function () {
     $studentId = DB::table('students')->insertGetId([
         'full_name' => 'Bagas Pratama',
