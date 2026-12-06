@@ -513,7 +513,7 @@
                                             <p class="text-[12px] font-bold text-bark-800">{{ $pName }}</p>
                                             <span class="text-[10px] text-bark-400">{{ $pTime }}</span>
                                         </div>
-                                        <p class="mt-1 text-[13px] leading-relaxed text-bark-700 whitespace-pre-line">{{ $pesan->body }}</p>
+                                        <p class="mt-1 text-[13px] leading-relaxed text-bark-700 whitespace-pre-line break-words [overflow-wrap:anywhere]">{{ $pesan->body }}</p>
                                     </div>
                                 </div>
                             @endforeach

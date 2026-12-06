@@ -266,7 +266,7 @@
                                 <span aria-hidden="true">•</span>
                                 {{ $pesan->created_at->diffForHumans() }}
                             </p>
-                            <p class="max-w-[92%] rounded-xl rounded-br-sm bg-bark-100 px-3.5 py-2.5 text-[13px] leading-relaxed text-bark-700">
+                            <p class="max-w-[92%] rounded-xl rounded-br-sm bg-bark-100 px-3.5 py-2.5 text-[13px] leading-relaxed text-bark-700 break-words [overflow-wrap:anywhere]">
                                 {!! nl2br(e($pesan->body)) !!}
                             </p>
                         </li>
