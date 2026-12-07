@@ -28,7 +28,7 @@
                 <ul class="mt-5 space-y-4 text-[15px] text-muted">
                     <li class="flex gap-3 items-start">
                         @include('partials.icon', ['name' => 'pin', 'size' => 17, 'class' => 'shrink-0 mt-0.5 text-ink/60'])
-                        <span>Gedung Edukatif QUALIFY Lt. 1–3,<br>Jl. Pendidikan Mandiri No. 45,<br>Jakarta Selatan 12430</span>
+                        <span>Jl. Brawijaya No. 3, Sawunggaling,<br>Kec. Wonokromo, Surabaya<br>(depan pom bensin Joyoboyo)</span>
                     </li>
                     <li class="flex gap-3 items-center">
                         @include('partials.icon', ['name' => 'phone', 'size' => 17, 'class' => 'shrink-0 text-ink/60'])
