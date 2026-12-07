@@ -30,8 +30,8 @@
                     orang tua dapat mengawasi perkembangan akademik putra-putrinya secara langsung dan berkesinambungan.
                 </p>
 
-                <div class="mt-7 grid grid-cols-1 gap-3.5 sm:grid-cols-[1.5fr_1fr_1fr]">
-                    <div class="bg-paper border border-line/60 rounded-[20px] p-4 flex gap-3 items-start">
+                <div class="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-4">
+                    <div class="bg-paper border border-line/60 rounded-2xl p-4 flex gap-3 items-start sm:col-span-2">
                         <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sandgold text-espresso">
                             @include('partials.icon', ['name' => 'lightbulb', 'size' => 18])
                         </span>
@@ -44,7 +44,7 @@
                         </div>
                     </div>
 
-                    <div class="bg-paper border border-line/60 rounded-[20px] p-4 flex flex-col justify-between">
+                    <div class="bg-paper border border-line/60 rounded-2xl p-4 flex flex-col justify-between">
                         <p class="text-[30px] font-extrabold leading-none tracking-[-0.02em] text-ink">12+</p>
                         <div class="mt-2.5">
                             <p class="text-[13.5px] font-bold text-ink leading-snug">Tahun Pengalaman</p>
@@ -52,7 +52,7 @@
                         </div>
                     </div>
 
-                    <div class="bg-paper border border-line/60 rounded-[20px] p-4 flex flex-col justify-between">
+                    <div class="bg-paper border border-line/60 rounded-2xl p-4 flex flex-col justify-between">
                         <p class="text-[30px] font-extrabold leading-none tracking-[-0.02em] text-ink">94.8%</p>
                         <div class="mt-2.5">
                             <p class="text-[13.5px] font-bold text-ink leading-snug">Target Tercapai</p>
