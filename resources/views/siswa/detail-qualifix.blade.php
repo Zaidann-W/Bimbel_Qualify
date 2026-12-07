@@ -84,11 +84,11 @@
             <span>Diajukan {{ $waktuDiajukan ? $sebutDurasi($menitDari($waktuDiajukan, now())) . ' yang lalu' : '-' }}</span>
         </p>
 
-        <h1 class="mt-2.5 text-[23px] font-extrabold leading-[1.22] tracking-tight text-ink sm:text-[27px]">
+        <h1 class="mt-2.5 text-[23px] font-extrabold leading-[1.22] tracking-tight text-ink sm:text-[27px] break-words [overflow-wrap:anywhere]">
             {{ $ticket->title }}
         </h1>
 
-        <div class="mt-4 rounded-xl bg-shell px-4 py-4 text-[14px] leading-[1.75] text-muted sm:px-5 sm:py-5">
+        <div class="mt-4 rounded-xl bg-shell px-4 py-4 text-[14px] leading-[1.75] text-muted sm:px-5 sm:py-5 break-words [overflow-wrap:anywhere]">
             {!! nl2br(e($ticket->question)) !!}
         </div>
 
@@ -199,7 +199,7 @@
                                     {{ $urutan + 1 }}
                                 </span>
                             @endif
-                            <div class="min-w-0 flex-1 text-[14px] leading-[1.75] text-muted">{!! nl2br(e($paragraf)) !!}</div>
+                            <div class="min-w-0 flex-1 text-[14px] leading-[1.75] text-muted break-words [overflow-wrap:anywhere]">{!! nl2br(e($paragraf)) !!}</div>
                         </div>
                     @endforeach
                 </div>
@@ -209,9 +209,9 @@
                         <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gold text-espresso">
                             @include('layouts.partials.icon', ['name' => 'check-circle', 'class' => 'h-5 w-5'])
                         </span>
-                        <div class="min-w-0">
+                        <div class="min-w-0 flex-1">
                             <p class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-bronze">Kesimpulan</p>
-                            <p class="mt-1.5 text-[16px] font-bold leading-snug text-ink">{!! nl2br(e($kesimpulan)) !!}</p>
+                            <p class="mt-1.5 text-[16px] font-bold leading-snug text-ink break-words [overflow-wrap:anywhere]">{!! nl2br(e($kesimpulan)) !!}</p>
                         </div>
                     </div>
                 @endif
@@ -266,7 +266,7 @@
                                 <span aria-hidden="true">•</span>
                                 {{ $pesan->created_at->diffForHumans() }}
                             </p>
-                            <p class="max-w-[92%] rounded-xl rounded-br-sm bg-bark-100 px-3.5 py-2.5 text-[13px] leading-relaxed text-bark-700">
+                            <p class="max-w-[92%] rounded-xl rounded-br-sm bg-bark-100 px-3.5 py-2.5 text-[13px] leading-relaxed text-bark-700 break-words [overflow-wrap:anywhere]">
                                 {!! nl2br(e($pesan->body)) !!}
                             </p>
                         </li>

@@ -11,14 +11,6 @@
     $layoutUser = auth()->user();
     $layoutStaff = $layoutUser?->staffProfile;
     $layoutTentorName = $layoutStaff?->full_name_with_title ?? $layoutUser?->name ?? 'Tentor';
-    $layoutInitials = \Illuminate\Support\Str::of($layoutTentorName)
-        ->replaceMatches('/[.,]/', '')
-        ->explode(' ')
-        ->reject(fn (string $word): bool => in_array(\Illuminate\Support\Str::lower($word), ['kak', 'dr', 'drs', 'ir', 'prof'], true))
-        ->filter()
-        ->take(2)
-        ->map(fn (string $word): string => \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($word, 0, 1)))
-        ->implode('') ?: 'T';
 @endphp
 <div class="flex min-h-screen p-0 lg:h-screen lg:overflow-hidden">
 
@@ -27,7 +19,7 @@
 
         {{-- Logo --}}
         <div class="flex items-center gap-2.5 px-1">
-            <div class="grid h-9 w-9 place-items-center rounded-full bg-white text-sm font-bold text-bark-800">Q</div>
+            <img src="{{ asset('images/qualify-logo.jpeg') }}" alt="Logo Bimbel QUALIFY" class="h-9 w-9 shrink-0 rounded-full border border-white/20 bg-white object-cover">
             <div class="leading-tight">
                 <p class="text-[15px] font-bold tracking-wide text-white">QUALIFY</p>
                 <p class="text-[9px] font-medium uppercase tracking-[0.18em] text-bark-300">Bimbel Portal</p>
@@ -96,7 +88,7 @@
 
             <div class="ml-auto flex items-center gap-3">
                 <div class="flex items-center gap-2">
-                    <div class="grid h-9 w-9 place-items-center rounded-full bg-ember-100 text-[12px] font-bold text-ember-700 focus-visible:outline-none focus-visible:ring-0">{{ $layoutInitials }}</div>
+                    <img src="{{ asset('images/qualify-logo.jpeg') }}" alt="Profil {{ $layoutTentorName }}" class="h-9 w-9 shrink-0 rounded-full border border-bark-200 bg-white object-cover">
                     <div class="hidden leading-tight sm:block">
                         <p class="text-[13px] font-semibold text-bark-800">{{ $layoutTentorName }}</p>
                         <p class="text-[11px] text-bark-400">Tentor</p>

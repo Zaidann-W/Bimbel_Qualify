@@ -106,7 +106,7 @@
                             <a href="{{ route('pendaftaran.buatAkun', $application->registration_number) }}"
                                class="inline-flex items-center justify-center gap-2 bg-espresso hover:bg-[#3a2515] text-paper font-bold text-[15px] px-6 py-3.5 rounded-xl transition-colors mb-4">
                                 @include('partials.icon', ['name' => 'user-check', 'size' => 16, 'class' => 'h-4 w-4'])
-                                Buat Akun Orang Tua &amp; Siswa
+                                Buat Akun Anak
                             </a>
                         @else
                             <p class="text-[16px] sm:text-[17px] leading-[1.75] text-muted mb-6">

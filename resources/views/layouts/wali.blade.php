@@ -14,7 +14,7 @@
 
         {{-- Logo --}}
         <div class="flex items-center gap-2.5 px-1">
-            <div class="grid h-9 w-9 place-items-center rounded-full bg-white text-sm font-bold text-espresso">Q</div>
+            <img src="{{ asset('images/qualify-logo.jpeg') }}" alt="Logo Bimbel QUALIFY" class="h-9 w-9 shrink-0 rounded-full border border-white/20 bg-white object-cover">
             <div class="leading-tight">
                 <p class="text-[15px] font-bold tracking-wide text-white">QUALIFY</p>
                 <p class="text-[9px] font-medium uppercase tracking-[0.18em] text-bark-300">Bimbel Portal</p>
@@ -84,7 +84,7 @@
 
             <div class="ml-auto flex items-center gap-3">
                 <div class="flex items-center gap-2">
-                    <div class="grid h-9 w-9 place-items-center rounded-full bg-ember-100 text-[12px] font-bold text-ember-700">AP</div>
+                    <img src="{{ asset('images/qualify-logo.jpeg') }}" alt="Profil Wali Siswa" class="h-9 w-9 shrink-0 rounded-full border border-bark-200 bg-white object-cover">
                     <div class="hidden leading-tight sm:block">
                         <p class="text-[13px] font-semibold text-bark-800">Aisyah Putri Azzahra</p>
                         <p class="text-[11px] text-bark-400">SMA Kelas 12 IPA</p>
