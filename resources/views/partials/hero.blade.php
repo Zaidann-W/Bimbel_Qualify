@@ -73,9 +73,9 @@
 
                     <div class="relative mt-4 rounded-2xl overflow-hidden">
                         <img
-                            src="{{ asset('images/qualify-metode-penalaran-konseptual-hero.jpeg') }}"
+                            src="{{ asset('images/qualify-ruang-belajar-hero.jpg') }}"
                             alt="Siswa Bimbel QUALIFY belajar dengan metode penalaran konseptual didampingi tentor"
-                            class="block h-auto w-full"
+                            class="block aspect-[4/3] w-full object-cover"
                             width="1200"
                             height="900"
                             loading="eager"
