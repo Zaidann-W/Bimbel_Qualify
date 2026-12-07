@@ -5,7 +5,7 @@
                 <img
                     src="{{ asset('images/qualify-tentang-kami.jpeg') }}"
                     alt="Siswa-siswi Bimbel QUALIFY antusias mengikuti sesi belajar di ruang kelas"
-                    class="w-full aspect-[4/5] object-cover object-center rounded-[28px]"
+                    class="block h-auto w-full rounded-[28px]"
                     width="1200"
                     height="1600"
                     loading="lazy"
