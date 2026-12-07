@@ -71,13 +71,13 @@
                         </span>
                     </div>
 
-                    <div class="relative mt-4 rounded-2xl overflow-hidden aspect-[16/10]">
+                    <div class="relative mt-4 rounded-2xl overflow-hidden aspect-[4/3]">
                         <img
-                            src="https://images.pexels.com/photos/5212648/pexels-photo-5212648.jpeg?auto=compress&cs=tinysrgb&w=1200"
-                            alt="Sesi belajar bersama tentor di ruang kelas nyaman Bimbel QUALIFY"
-                            class="absolute inset-0 h-full w-full object-cover"
+                            src="{{ asset('images/qualify-metode-penalaran-konseptual.jpeg') }}"
+                            alt="Siswa Bimbel QUALIFY belajar dengan metode penalaran konseptual didampingi tentor"
+                            class="absolute inset-0 h-full w-full object-cover object-center"
                             width="1200"
-                            height="750"
+                            height="1600"
                             loading="eager"
                         >
                         <div class="absolute inset-0 bg-gradient-to-t from-espresso/90 via-espresso/30 to-transparent"></div>

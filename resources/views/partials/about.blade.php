@@ -3,11 +3,11 @@
         <div class="grid lg:grid-cols-[minmax(0,0.67fr)_minmax(0,1fr)] gap-8 xl:gap-12 items-center">
             <div class="relative">
                 <img
-                    src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=1200&q=80"
-                    alt="Siswa Bimbel QUALIFY belajar bersama di meja diskusi"
-                    class="w-full aspect-[3/2] object-cover rounded-[28px]"
+                    src="{{ asset('images/qualify-tentang-kami.jpeg') }}"
+                    alt="Siswa-siswi Bimbel QUALIFY antusias mengikuti sesi belajar di ruang kelas"
+                    class="w-full aspect-[4/5] object-cover object-center rounded-[28px]"
                     width="1200"
-                    height="800"
+                    height="1600"
                     loading="lazy"
                 >
             </div>
