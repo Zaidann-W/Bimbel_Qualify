@@ -9,6 +9,13 @@
             <div class="max-w-[400px] mx-auto">
 
                 <div class="bg-paper border border-line/60 rounded-[24px] p-8 sm:p-12 shadow-[0_10px_30px_-22px_rgba(42,26,14,0.35)]">
+                    <div class="flex flex-wrap items-baseline gap-2 mb-8">
+                        <span class="text-[13px] font-semibold text-muted uppercase tracking-wider">
+                            Nomor Registrasi
+                        </span>
+                        <p class="text-[18px] sm:text-[20px] font-extrabold text-gold leading-none">{{ $registration_number }}</p>
+                    </div>
+
                     <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gold text-espresso mb-6">
                         @include('partials.icon', ['name' => 'check-circle', 'size' => 32, 'stroke' => 1.9])
                     </span>
@@ -45,25 +52,18 @@
                         @include('pendaftaran.partials.status-banner', ['application' => $application])
                     @endif
 
-                    <div class="mt-8 pt-8 border-t border-line/60">
-                        <h3 class="text-[15px] font-bold text-ink mb-3">Nomor Registrasi</h3>
-                        <p class="text-3xl font-extrabold text-gold mb-2">{{ $registration_number }}</p>
-                        <p class="text-[13px] text-muted">
-                            Simpan nomor ini untuk melacak perkembangan pendaftaran Anda.
-                        </p>
-                    </div>
-                </div>
+                    <div class="mt-8 pt-6 border-t border-line/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <a href="{{ route('cek.status') }}"
+                           class="inline-flex items-center gap-1.5 text-[14px] text-muted hover:text-ink transition-colors">
+                            Cek Lagi
+                        </a>
 
-                <div class="mt-8">
-                    <a href="{{ route('cek.status') }}"
-                       class="inline-flex items-center gap-1.5 text-[14px] text-muted hover:text-ink transition-colors">
-                        Cek Status Lagi
-                        @include('partials.icon', ['name' => 'arrow-right', 'size' => 14, 'class' => 'h-3.5 w-3.5'])
-                    </a>
-                    <a href="{{ url('/') }}"
-                       class="mt-4 sm:mt-0 inline-flex items-center bg-espresso hover:bg-[#3a2515] text-paper font-bold text-[15px] px-6 py-3.5 rounded-xl transition-colors">
-                        Kembali ke Beranda
-                    </a>
+                        <a href="{{ url('/') }}"
+                           class="inline-flex items-center gap-1.5 text-[14px] font-semibold text-espresso hover:text-[#3a2515] transition-colors">
+                            Kembali ke Beranda
+                            @include('partials.icon', ['name' => 'arrow-right', 'size' => 14, 'class' => 'h-3.5 w-3.5'])
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>

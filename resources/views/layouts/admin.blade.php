@@ -13,7 +13,7 @@
 
     {{-- Sidebar --}}
     <aside id="admin-sidebar"
-           class="hidden w-[240px] shrink-0 flex-col overflow-y-auto bg-espresso px-4 py-6 lg:sticky lg:top-0 lg:flex lg:h-screen print:hidden">
+           class="hidden w-[240px] shrink-0 flex-col overflow-y-auto bg-espresso px-4 py-6 lg:fixed lg:inset-y-0 lg:left-0 lg:z-20 lg:flex lg:h-screen lg:overflow-hidden print:hidden">
 
         {{-- Logo --}}
         <div class="flex items-center gap-2.5 px-1">
@@ -86,7 +86,7 @@
     <div id="admin-backdrop" class="fixed inset-0 z-30 hidden bg-espresso/50 lg:hidden print:hidden"></div>
 
     {{-- Main column --}}
-    <div id="admin-utama" class="flex min-w-0 flex-1 flex-col lg:overflow-y-auto print:overflow-visible">
+    <div id="admin-utama" class="flex min-w-0 flex-1 flex-col lg:overflow-y-auto lg:pl-[240px] print:overflow-visible print:pl-0">
 
         {{-- Topbar --}}
         <header class="sticky top-0 z-10 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line bg-white px-4 py-3 sm:px-6 print:hidden">

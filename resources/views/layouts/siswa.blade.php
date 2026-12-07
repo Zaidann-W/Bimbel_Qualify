@@ -78,7 +78,7 @@
     </aside>
 
     {{-- Main column --}}
-    <div class="flex min-w-0 flex-1 flex-col lg:overflow-y-auto lg:p-3">
+    <div class="flex min-w-0 flex-1 flex-col lg:overflow-y-auto">
 
         {{-- Topbar --}}
         <header class="sticky top-0 z-10 border-b border-bark-100 bg-white flex items-center gap-4 px-4 py-4 sm:px-6">
@@ -95,7 +95,7 @@
             </div>
         </header>
 
-        <main class="flex-1 px-4 pb-6 sm:px-6">
+        <main class="flex-1 px-4 pb-6 pt-5 sm:px-6">
             @yield('content')
         </main>
     </div>

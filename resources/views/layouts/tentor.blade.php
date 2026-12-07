@@ -78,7 +78,7 @@
     </aside>
 
     {{-- Main column --}}
-    <div class="flex min-w-0 flex-1 flex-col lg:overflow-y-auto lg:p-3">
+    <div class="flex min-w-0 flex-1 flex-col lg:overflow-y-auto">
 
         {{-- Topbar --}}
         <header class="sticky top-0 z-10 border-b border-bark-100 bg-white flex items-center gap-4 px-4 py-4 sm:px-6">
@@ -97,7 +97,7 @@
             </div>
         </header>
 
-        <main class="flex-1 px-4 pb-6 sm:px-6">
+        <main class="flex-1 px-4 pb-6 pt-5 sm:px-6">
             @if (session('success'))
                 <div class="mb-5 flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-[13px] font-semibold text-emerald-800">
                     @include('layouts.partials.icon', ['name' => 'check-circle', 'class' => 'h-4 w-4 shrink-0 text-emerald-600'])
