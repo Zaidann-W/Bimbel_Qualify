@@ -9,11 +9,11 @@
             <div class="max-w-[400px] mx-auto">
 
                 <div class="bg-paper border border-line/60 rounded-[24px] p-8 sm:p-12 shadow-[0_10px_30px_-22px_rgba(42,26,14,0.35)]">
-                    <div class="flex flex-wrap items-baseline gap-2 mb-8">
+                    <div class="flex flex-wrap items-baseline gap-2 mb-6">
                         <span class="text-[13px] font-semibold text-muted uppercase tracking-wider">
                             Nomor Registrasi
                         </span>
-                        <p class="text-[18px] sm:text-[20px] font-extrabold text-gold leading-none">{{ $registration_number }}</p>
+                        <p class="text-[13px] font-extrabold text-gold tracking-wider leading-none">{{ $registration_number }}</p>
                     </div>
 
                     <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gold text-espresso mb-6">

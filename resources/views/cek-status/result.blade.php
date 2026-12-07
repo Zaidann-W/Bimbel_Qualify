@@ -24,11 +24,11 @@
                     @endphp
 
                     <!-- Nomor registrasi sebagai anchor visual -->
-                    <div class="flex items-baseline gap-2 mb-8">
+                    <div class="flex items-baseline gap-2 mb-6">
                         <span class="text-[13px] font-semibold text-muted uppercase tracking-wider">
                             Nomor Registrasi
                         </span>
-                        <p class="text-4xl font-extrabold text-gold leading-none">{{ $application->registration_number }}</p>
+                        <p class="text-[13px] font-extrabold text-gold tracking-wider leading-none">{{ $application->registration_number }}</p>
                     </div>
 
                     @if ($isDitolak)
@@ -120,10 +120,6 @@
                         @endif
 
                     @else
-                        <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-sand text-ink mb-6 animate-pulse">
-                            @include('partials.icon', ['name' => 'loader', 'size' => 24, 'stroke' => 2])
-                        </span>
-
                         <h2 class="text-[28px] sm:text-[32px] font-extrabold leading-tight text-ink mb-3">
                             Sedang Direview Admin
                         </h2>
