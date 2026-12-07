@@ -63,8 +63,18 @@ class PendaftaranPembayaranController extends Controller
             abort(403, 'Halaman ini hanya untuk pendaftaran yang perlu perbaikan berkas.');
         }
 
+        $currentRapors = $application->documents()
+            ->where('is_current', true)
+            ->where('type', 'rapor')
+            ->with('file')
+            ->orderBy('id')
+            ->get()
+            ->values();
+
         return view('pendaftaran.edit-documents', [
             'application' => $application,
+            'raporGanjil' => $currentRapors->get(0),
+            'raporGenap' => $currentRapors->get(1),
         ]);
     }
 
@@ -82,15 +92,27 @@ class PendaftaranPembayaranController extends Controller
         }
 
         DB::transaction(function () use ($application, $request) {
-            // Tandai dokumen lama sebagai tidak current
-            $application->documents()->where('is_current', true)->update(['is_current' => false]);
+            $currentRapors = $application->documents()
+                ->where('is_current', true)
+                ->where('type', 'rapor')
+                ->orderBy('id')
+                ->get()
+                ->values();
 
-            $typeMap = [
-                'rapor_ganjil' => 'rapor',
-                'rapor_genap' => 'rapor',
+            $existingSlots = [
+                'rapor_ganjil' => $currentRapors->get(0),
+                'rapor_genap' => $currentRapors->get(1),
             ];
 
-            foreach ($typeMap as $inputName => $docType) {
+            foreach (['rapor_ganjil', 'rapor_genap'] as $inputName) {
+                if (! $request->hasFile($inputName)) {
+                    continue;
+                }
+
+                if ($existingSlots[$inputName] !== null) {
+                    $existingSlots[$inputName]->update(['is_current' => false]);
+                }
+
                 $file = $request->file($inputName);
 
                 $path = $file->store('applications/documents', 'private');
@@ -105,7 +127,7 @@ class PendaftaranPembayaranController extends Controller
 
                 ApplicationDocument::create([
                     'application_id' => $application->id,
-                    'type' => $docType,
+                    'type' => 'rapor',
                     'file_id' => $fileModel->id,
                     'status' => 'menunggu',
                     'is_current' => true,

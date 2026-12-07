@@ -24,7 +24,7 @@
 
         {{-- Logo --}}
         <div class="flex items-center gap-2.5 px-1">
-            <img src="{{ asset('images/qualify-logo.jpeg') }}" alt="Logo Bimbel QUALIFY" width="30" height="30" class="h-[30px] w-[30px] shrink-0 rounded-full border border-white/20 bg-white object-cover">
+            <img src="{{ asset('images/qualify-logo.png') }}" alt="Logo Bimbel QUALIFY" width="30" height="30" class="h-[30px] w-[30px] shrink-0 object-contain">
             <div class="leading-tight">
                 <p class="text-[15px] font-bold tracking-wide text-white">QUALIFY</p>
                 <p class="text-[9px] font-medium uppercase tracking-[0.18em] text-bark-300">Bimbel Portal</p>
@@ -91,7 +91,7 @@
                     <p class="text-right text-[13px] font-semibold text-bark-800">{{ $displayName }}</p>
                     <p class="text-right text-[11px] text-bark-400">{{ $kelasLabel }}</p>
                 </div>
-                <img src="{{ asset('images/qualify-logo.jpeg') }}" alt="Profil {{ $displayName }}" class="h-9 w-9 shrink-0 rounded-full border border-bark-200 bg-white object-cover">
+                <img src="{{ asset('images/qualify-logo.png') }}" alt="Profil {{ $displayName }}" class="h-9 w-9 shrink-0 rounded-full border border-bark-200 bg-white object-cover">
             </div>
         </header>
 

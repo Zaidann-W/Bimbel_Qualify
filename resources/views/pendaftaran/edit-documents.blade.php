@@ -26,7 +26,7 @@
 
                     <p class="text-[16px] sm:text-[17px] leading-[1.75] text-muted mb-6">
                         Pendaftaran <span class="font-bold text-ink">{{ $application->registration_number }}</span>
-                        perlu perbaikan berkas. Silakan upload ulang rapor semester ganjil dan genap.
+                        perlu perbaikan berkas. Silakan perbarui berkas rapor yang perlu diperbaiki; berkas yang tidak diunggah ulang akan tetap menggunakan file sebelumnya.
                     </p>
 
                     <div class="rounded-xl border border-gold/30 bg-gold/10 p-4 mb-8 text-bronze">
@@ -130,6 +130,11 @@
                             <label for="rapor_ganjil" class="block text-[13px] font-bold text-ink mb-2">
                                 Rapor Semester Ganjil
                             </label>
+                            @if ($raporGanjil?->file)
+                                <p class="mb-2 text-[12px] text-muted">
+                                    File saat ini: <span class="font-semibold text-ink">{{ $raporGanjil->file->original_name }}</span> (biarkan kosong jika tidak ingin mengganti)
+                                </p>
+                            @endif
                             <input
                                 type="file"
                                 name="rapor_ganjil"
@@ -144,6 +149,11 @@
                             <label for="rapor_genap" class="block text-[13px] font-bold text-ink mb-2">
                                 Rapor Semester Genap
                             </label>
+                            @if ($raporGenap?->file)
+                                <p class="mb-2 text-[12px] text-muted">
+                                    File saat ini: <span class="font-semibold text-ink">{{ $raporGenap->file->original_name }}</span> (biarkan kosong jika tidak ingin mengganti)
+                                </p>
+                            @endif
                             <input
                                 type="file"
                                 name="rapor_genap"

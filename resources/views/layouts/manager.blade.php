@@ -15,7 +15,7 @@
 
         {{-- Logo --}}
         <div class="flex items-center gap-2.5 px-1">
-            <img src="{{ asset('images/qualify-logo.jpeg') }}" alt="Logo Bimbel QUALIFY" class="h-9 w-9 shrink-0 rounded-full border border-white/20 bg-white object-cover">
+            <img src="{{ asset('images/qualify-logo.png') }}" alt="Logo Bimbel QUALIFY" class="h-9 w-9 shrink-0 object-contain">
             <div class="leading-tight">
                 <p class="text-[15px] font-bold tracking-wide text-white">QUALIFY</p>
                 <p class="text-[9px] font-medium uppercase tracking-[0.18em] text-bark-300">Bimbel Portal</p>
@@ -102,7 +102,7 @@
                         <p class="whitespace-nowrap text-[12.5px] font-semibold text-ink">Ir. Rahmat Hidayat, M.M.</p>
                         <p class="text-[10.5px] text-muted">Manajer Cabang Utama</p>
                     </div>
-                    <img src="{{ asset('images/qualify-logo.jpeg') }}" alt="Ir. Rahmat Hidayat, M.M. — Manajer Cabang Utama" title="Ir. Rahmat Hidayat, M.M. — Manajer Cabang Utama" class="h-9 w-9 shrink-0 rounded-full border border-line bg-white object-cover">
+                    <img src="{{ asset('images/qualify-logo.png') }}" alt="Ir. Rahmat Hidayat, M.M. — Manajer Cabang Utama" title="Ir. Rahmat Hidayat, M.M. — Manajer Cabang Utama" class="h-9 w-9 shrink-0 rounded-full border border-line bg-white object-cover">
                 </div>
             </div>
         </header>

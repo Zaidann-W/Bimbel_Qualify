@@ -24,9 +24,9 @@ class PendaftaranPerbaikanDataRequest extends FormRequest
     public function rules(): array
     {
         return [
-            // Berkas dokumen tetap wajib diupload ulang.
-            'rapor_ganjil' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
-            'rapor_genap' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
+            // Berkas dokumen bersifat opsional; jika tidak diunggah ulang, file lama dipertahankan.
+            'rapor_ganjil' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
+            'rapor_genap' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
 
             // Data pribadi siswa (opsional, hanya yang diisi akan diupdate).
             'nama_lengkap' => ['nullable', 'string', 'max:150'],
